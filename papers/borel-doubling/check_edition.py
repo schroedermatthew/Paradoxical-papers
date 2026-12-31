@@ -4,7 +4,6 @@ import hashlib
 import json
 from pathlib import Path
 import re
-from urllib.parse import unquote
 
 from bs4 import BeautifulSoup
 import fitz
@@ -100,14 +99,6 @@ def check_edition():
                 soup.select_one(".date").get_text(strip=True) == edition[1], "Edition missing")
         captions = [name for text in pages for name in re.findall(r"(?m)^Figure (\d+)\.", text)]
         require(captions == list("1234567"), "Missing or repeated PDF figure caption")
-        for target in ("../clopen-matchings/offlinepaper.html",):
-            if target not in source:
-                continue
-            name = Path(target).parent.name + "/" + Path(target).name
-            require(soup.find("a", href=target) and (HERE / unquote(target)).is_file(),
-                    f"Broken HTML companion link to {name}")
-            require(any(target in (link.get("file"), link.get("uri"))
-                        for pg in doc for link in pg.get_links()), f"Missing PDF link to {name}")
         require(all(0 <= link["page"] < len(doc) for pg in doc for link in pg.get_links()
                     if link["kind"] == fitz.LINK_GOTO), "Bad PDF link")
         toc = [row for row in outline if row[0] == 1]

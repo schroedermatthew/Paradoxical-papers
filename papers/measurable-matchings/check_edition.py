@@ -15,7 +15,7 @@ HERE = Path(__file__).resolve().parent
 PDF = HERE / "Measurable-perfect-matchings.pdf"
 TITLE = "Measurable Perfect Matchings in Expanding Graphs"
 sys.dont_write_bytecode = True
-sys.path.insert(0, str(HERE.parent / "clopen-matchings"))
+sys.path.insert(0, str(HERE.parent / "renderer"))
 from build_paper import protect_math
 
 KINDS = ("Theorem", "Lemma", "Definition", "Proposition", "Corollary", "Claim")

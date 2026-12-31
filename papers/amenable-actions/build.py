@@ -10,7 +10,7 @@ from bs4 import Tag
 
 HERE = Path(__file__).resolve().parent
 sys.dont_write_bytecode = True
-sys.path.insert(0, str(HERE.parent / 'clopen-matchings'))
+sys.path.insert(0, str(HERE.parent / 'renderer'))
 import build_paper as common
 
 common.CSS += """
@@ -179,7 +179,7 @@ if __name__ == '__main__':
         compile_pdf(cli.work, report)
     report['edition_inputs'] = {
         'build.py': hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
-        '../clopen-matchings/build_paper.py': hashlib.sha256(Path(common.__file__).read_bytes()).hexdigest(),
+        '../renderer/build_paper.py': hashlib.sha256(Path(common.__file__).read_bytes()).hexdigest(),
     }
     for key, value in list(report.items()):
         if isinstance(value, str) and value.startswith(str(HERE)):

@@ -25,7 +25,7 @@ EDITIONS = {
 }
 
 sys.dont_write_bytecode = True
-sys.path.insert(0, str(BASE / 'clopen-matchings'))
+sys.path.insert(0, str(BASE / 'renderer'))
 import build_paper as common
 
 common.CSS += """
@@ -171,7 +171,7 @@ def digest(path):
 
 def inputs(folder):
     return {k: digest(folder / k) for k in (
-        '../build_weiss.py', '../clopen-matchings/build_paper.py',
+        '../build_weiss.py', '../renderer/build_paper.py',
         '../renderer/wrap_math.py',
         '../renderer/render_math.cjs')}
 

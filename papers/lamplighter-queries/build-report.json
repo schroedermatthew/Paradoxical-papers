@@ -1870,8 +1870,8 @@
   "latex_passes": 2,
   "pdf_output": "Lamplighter-queries.pdf",
   "edition_inputs": {
-    "../build_weiss.py": "59a03862ab1707780eef0f44ec40ad3789b340a4dc628056b8c2fad28969408f",
-    "../clopen-matchings/build_paper.py": "9ed5fc5df381d3994ff49b8d8b7ff66b376285d147ebb93599d73db59a14bf43",
+    "../build_weiss.py": "31de529f959186c525213e83b93d9c9c4796022762aca89d4eec4c4e21a040cb",
+    "../renderer/build_paper.py": "9ed5fc5df381d3994ff49b8d8b7ff66b376285d147ebb93599d73db59a14bf43",
     "../renderer/wrap_math.py": "be839037cce87922b0f48f673e7ad55fb5caaa68fc48dabd0a411a5c6c9f4017",
     "../renderer/render_math.cjs": "4565769cfea05ac13e688602d36dd4ec646c05ea376313234e010f51b10dce00"
   }

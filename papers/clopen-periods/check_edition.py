@@ -94,7 +94,7 @@ def check_edition():
                 soup.select_one(".date").get_text(strip=True) == edition[1], "Edition missing")
         captions = [name for text in pages for name in re.findall(r"(?m)^Figure (\d+)\.", text)]
         require(captions == list("12345"), "Missing or repeated PDF figure caption")
-        for target in ("lean/README.md", "../clopen-matchings/offlinepaper.html"):
+        for target in ("lean/README.md",):
             if target not in source:
                 continue
             name = Path(target).parent.name + "/" + Path(target).name

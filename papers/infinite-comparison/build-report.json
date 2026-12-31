@@ -79,7 +79,7 @@
   "pdf_sha256": "243a2f70028d6abb1e9dee605fbbafd38c91737afe76581bb45150e7522c22e8",
   "pdf_warnings": [],
   "edition_inputs": {
-    "build.py": "5a3f70d8af677e2bcc5bd50e81d7a0128e233139ac4f18ea3be45f1125a98ed9",
+    "build.py": "87602839793b9ed8de1505c89e33485439c8ade7680f0b4c64540cabecbb936d",
     "figures/digits.pdf": "51894ba0ed2ed22cbf2c55674298f9ac6d66b8938ee74ad0d1fa522a2f8bd13b",
     "figures/intervals.pdf": "5fb7e3b6d1c0761bf715207ed9ab0f1944c62e7459f3f7f96b8d52513f13b32c",
     "figures/labels.pdf": "2743a1e57206a362fe3e934bd71825373d003aba2c880abcf63dae8ddfc1d82d",

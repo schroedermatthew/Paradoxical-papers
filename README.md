@@ -6,7 +6,7 @@
 
 **Use of Humans:** Matthew Schroeder and Nathan Schroeder directed the work. They set the goals and the standards, and had the AI systems check one another.
 
-This repository holds 24 papers on paradoxical decompositions, perfect matchings in Borel graphs and hyperfinite equivalence relations. The numbered results of 23 of them are proved in Lean 4 with Mathlib. 
+This repository holds 23 papers on paradoxical decompositions, perfect matchings in Borel graphs and hyperfinite equivalence relations. Their numbered results are proved in Lean 4 with Mathlib.
 
 ## Matchings and decompositions
 
@@ -23,8 +23,6 @@ This repository holds 24 papers on paradoxical decompositions, perfect matchings
 | 9. [Comparison and Orbit Equivalence for Actions of Amenable Groups](papers/amenable-actions/README.md) | Borel actions of countable amenable groups have an almost unperforated type semigroup, with results on orbit equivalence. | [PDF](papers/amenable-actions/Actions-of-amenable-groups.pdf) · [Source](papers/amenable-actions/PAPER.md) · [Lean](papers/amenable-actions/lean/README.md) |
 | 10. [Measurable Perfect Matchings in Expanding Graphs](papers/measurable-matchings/README.md) | A measurable form of Tutte’s theorem for expanding graphs, with bounds for augmenting paths. | [PDF](papers/measurable-matchings/Measurable-perfect-matchings.pdf) · [Source](papers/measurable-matchings/PAPER.md) · [Lean](papers/measurable-matchings/lean/README.md) |
 | 11. [Matching Spectra of Minimal Cantor Forests with an Invariant Probability](papers/invariant-matchings/README.md) | The matching spectra when there is an invariant probability. | [PDF](papers/invariant-matchings/Invariant-matchings.pdf) · [Source](papers/invariant-matchings/PAPER.md) · [Lean](papers/invariant-matchings/lean/README.md) |
-
-The long manuscript [Clopen Perfect Matchings and Finite Paradoxical Decompositions](papers/clopen-matchings/README.md) contains earlier versions of many of these results. It has no Lean proofs.
 
 ## Hyperfiniteness and amenable actions
 

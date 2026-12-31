@@ -11,7 +11,7 @@ from bs4 import Tag
 
 HERE = Path(__file__).resolve().parent
 sys.dont_write_bytecode = True
-sys.path.insert(0, str(HERE.parent / 'clopen-matchings'))
+sys.path.insert(0, str(HERE.parent / 'renderer'))
 import build_paper as common
 
 common.CSS += """

@@ -111,7 +111,7 @@ def check_edition():
         require(captions == list("12345"), "Missing or repeated PDF figure caption")
         check_identity_arrow(doc[next(i for i, text in enumerate(pages) if re.search(r"(?m)^Figure 5\.", text))])
         for target in (
-                       "../clopen-matchings/offlinepaper.html", "../matching-spectra/offlinepaper.html",
+                       "../matching-spectra/offlinepaper.html",
                        "../invariant-matchings/offlinepaper.html"):
             if target not in source:
                 continue

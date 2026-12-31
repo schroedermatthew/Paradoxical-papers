@@ -88,7 +88,7 @@
   "pdf_sha256": "49309047da9a6f19ccc1ffefb68d7e6f5dfefd3765f5c788ecf9182a19a2840c",
   "pdf_warnings": [],
   "edition_inputs": {
-    "build.py": "2eb5dfa94c3272b27ea297fcae8898e9a5b350367019336915bdbf4416b6a6c1",
+    "build.py": "6de946bb5ff0169a7207facaad0779a79177b47dc698d990b2c96824fa02fd68",
     "figures/levels.pdf": "46b73035d49d0950ea7e6da9c9462733771ef9a3b62812eaeca7df15135010c7",
     "figures/routes.pdf": "8fcb28e3dfbc06632028f07b85ce8960be18ef9c7fe6ae5b99158c607b09b3f5",
     "figures/stars.pdf": "70ce2b0c911c12642a2ace1a8b79081ef98488f79967241726924d3a2c361cb6",

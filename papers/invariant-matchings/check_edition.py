@@ -14,7 +14,7 @@ import fitz
 HERE = Path(__file__).resolve().parent
 PDF = HERE / "Invariant-matchings.pdf"
 sys.dont_write_bytecode = True
-sys.path.insert(0, str(HERE.parent / "clopen-matchings"))
+sys.path.insert(0, str(HERE.parent / "renderer"))
 from build_paper import protect_math
 
 RESULT = r"(?:Theorem|Lemma|Definition|Proposition|Corollary)"

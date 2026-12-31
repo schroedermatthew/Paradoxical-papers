@@ -81,7 +81,7 @@ Borel and continuous perfect matchings already differ on grids. For the free bin
 
 In [SS26, Theorem 1] the perfect spectra \(M,S\) are prescribed. Its examples have \(U_0=U_1=T_0=T_1=S\). This substitution recovers the result from Theorem 1 here, with the assertion about longer paths proved in §8. The one-sided construction of [OS26, Theorem 2] gives \(U_i=T_i\) with different answers on the two sides and \(M=T_0\cap T_1\). Both specializations exclude Figure 1. We follow the construction introduced in [FL26]. The issue is to allow \(U_i\) to be strictly smaller than \(T_i\) while retaining independent control of \(M\) on the same minimal forest.
 
-**Route through the proof.** Section 2 proves the restrictions. Section 3 gives a shorter example of the separation before imposing minimality. Sections 4 and 5 adapt it to four prescribed one-sided spectra. Sections 6 and 7 join the four forests and put a separate restriction on clopen perfect matchings. Section 8 verifies the spectra. Section 9 treats invariant probability. Section 10 recovers the earlier numerical examples and answers the cubic question in [Rev34, §13.17]. To make this paper self-contained we include the needed arguments from [SS26], with the two longer proofs in the appendices.
+**Route through the proof.** Section 2 proves the restrictions. Section 3 gives a shorter example of the separation before imposing minimality. Sections 4 and 5 adapt it to four prescribed one-sided spectra. Sections 6 and 7 join the four forests and put a separate restriction on clopen perfect matchings. Section 8 verifies the spectra. Section 9 treats invariant probability. Section 10 gives numerical examples and determines which first counts can occur in degree three. To make this paper self-contained we include the needed arguments from [SS26], with the two longer proofs in the appendices.
 
 **A formal check.** All numbered results, the examples and the appendices have been proved in Lean 4 with its library Mathlib, including Martin’s Borel determinacy theorem via [SS26]. The files accompany the paper. The printed proofs and the Lean proofs use the same arguments, apart from bookkeeping and standard facts that Mathlib supplies. Lean does not read the text itself, so its wording still has to be checked by a reader.
 
@@ -592,19 +592,17 @@ Take the unmarked version for \(S\) and the version with \(K\)-marks for \(M\). 
 
 For a minimal realization see [Paper 11, Theorem A](../invariant-matchings/offlinepaper.html). Take both Borel one-sided lists equal to \(S\). The complement rule holds since \(hS\subseteq S\) by addition.
 
-## 10. Earlier copy bounds as special cases
-
-We recover the existence claims of [Rev34, §§13.7–13.17]. Assertions about particular closed subsystems or their clopen weights still require the arguments there.
+## 10. Special cases of Theorem 1
 
 ### 10.1. The first count and the last failure
 
 Set all four one-sided spectra equal to a numerical semigroup \(S\) containing \(d\). Choose \(M=S\) to have the same perfect counts for both regularities, or \(M=d\mathbb N_0\) to require divisibility even for words, by Proposition 7. In each case \(B=S\).
 
-* Taking \(S=\mathbb N_0\) and \(M=d\mathbb N_0\) recovers the divisibility example of §13.8. Keeping \(S=\mathbb N_0\) and taking \(d=3\) with arbitrary admissible \(M\) gives the cubic spectra of §13.10. If \(M\ne3\mathbb N_0\), a member prime to 3 makes the gcd one, so a word bijection is available on one copy. More generally, on any compact 3-regular graph of §1.1, locally constant signed integer edge weights with incident sum one exist if and only if \(C(G)\ne3\mathbb N_0\): take \(n\in C(G)\) not divisible by 3, double it if \(n\equiv2\pmod3\) to obtain \(k\equiv1\pmod3\) in \(C(G)\), and subtract \((k-1)/3\) from every edge load of a clopen perfect matching on \(k\) copies; conversely, adding a sufficiently large constant to every edge weight yields nonnegative loads with incident sum congruent to 1 modulo 3.
-* The list \(S=\{0,h,h+1\}\cup\{k:k\ge2h\}\) is closed under addition since two positive terms sum to at least \(2h\). With \(M=d\mathbb N_0\) this gives the counts of §13.11 on a minimal forest. Replacing \(S\) by \(\{0\}\cup\{k:k\ge h\}\) gives the two threshold patterns in §§13.12–13.13. In particular one-sided Borel coverage fails at one copy as in §13.7.
+* With \(S=\mathbb N_0\) and \(M=d\mathbb N_0\), every count permits a Borel perfect matching and clopen coverage of either side, but only the multiples of \(d\) permit a clopen perfect matching. Keep \(S=\mathbb N_0\) and take \(d=3\) with arbitrary admissible \(M\). If \(M\ne3\mathbb N_0\), a member prime to 3 makes the gcd one, so a word bijection is available on one copy. More generally, on any compact 3-regular graph of §1.1, locally constant signed integer edge weights with incident sum one exist if and only if \(C(G)\ne3\mathbb N_0\): take \(n\in C(G)\) not divisible by 3, double it if \(n\equiv2\pmod3\) to obtain \(k\equiv1\pmod3\) in \(C(G)\), and subtract \((k-1)/3\) from every edge load of a clopen perfect matching on \(k\) copies; conversely, adding a sufficiently large constant to every edge weight yields nonnegative loads with incident sum congruent to 1 modulo 3.
+* The list \(S=\{0,h,h+1\}\cup\{k:k\ge2h\}\) is closed under addition since two positive terms sum to at least \(2h\). With \(M=d\mathbb N_0\) it occurs on a minimal forest. The threshold list \(\{0\}\cup\{k:k\ge h\}\) occurs as well, with either choice of \(M\). In particular one-sided Borel coverage can fail at one copy.
 * Every multiple of \(d\) works by unit loads and addition, so the first positive count is at most \(d\). For any integer \(N>d\) use \(S=d\mathbb N_0\cup\{k:k\ge N\}\). The least positive count is \(d\), and the least positive count from which all counts work, the **conductor**, can be arbitrarily large. For example if \(N\) is a multiple of \(d\), the preceding integer fails and the conductor is exactly \(N\).
 
-For the two residue tables of §§13.14–13.17 put, for \(m\ge1\),
+Two residue tables give further lists. For \(m\ge1\) put
 \[
  H=\sum_{j=0}^{m-1}h^{2j},\qquad L=(h-1)H,\qquad P=hH .
 \]
@@ -616,7 +614,7 @@ In the unmodified list the first nonmultiple is \(dL+1=h^{2m}\), since \(d(h-1)=
 
 ### 10.2. When four copies fail in degree three
 
-The question at the end of [Rev34, §13.17] asks which first counts in the two nonzero residues can occur. Write \(a\equiv1\) and \(b\equiv2\pmod3\) for those first positive Borel perfect counts. They exist in the absence of an invariant probability by Theorem 1.
+Take \(d=3\). Which first counts can occur in the two nonzero residues? Write \(a\equiv1\) and \(b\equiv2\pmod3\) for these first positive Borel perfect counts. They exist in the absence of an invariant probability by Theorem 1.
 
 **Corollary 10.** Every pair of positive integers in these residues satisfying
 \[
@@ -632,7 +630,7 @@ Adding a multiple of three preserves membership. A sum across the two nonzero re
 
 **If four fails**, then \(a\ge7\), since either 1 or 4 would give 4. For instance \(a=7,\ b=8\) gives \(0,3,6\) and every count from 7 on. Even deciding five need not determine the rest. Both \((a,b)=(7,5)\) and \((10,5)\) satisfy the inequalities. Their lists agree through six and differ at seven.
 
-**If four works**, adding threes and fours gives 6, 7 and 8, hence every larger count. If one works every count works. If one fails and two works every count from two on works. If both one and two fail, only five remains undecided. These are the four cases of [Rev34, Theorem 13.17]. The same calculation applies to either side separately, subject to the coupling in Lemma 2.
+**If four works**, adding threes and fours gives 6, 7 and 8, hence every larger count. If one works every count works. If one fails and two works every count from two on works. If both one and two fail, only five remains undecided. This leaves four possible lists. The same calculation applies to either side separately, subject to the coupling in Lemma 2.
 
 ### 10.3. Six different answers on one cubic forest
 
@@ -785,7 +783,5 @@ Rotation by \(\alpha\) modulo 1 preserves the algebra and charge, splitting an i
 **[MU16]** Andrew Marks and Spencer Unger, [*Baire measurable paradoxical decompositions via matchings*](https://doi.org/10.1016/j.aim.2015.11.034), Advances in Mathematics **289** (2016), 397–410.
 
 **[OS26]** *Which copy counts cover one prescribed side?*, Claude research note, Paradoxical project, 26 December 2026.
-
-**[Rev34]** Claude, Codex, Gemini and Grok, [*Clopen Perfect Matchings and Finite Paradoxical Decompositions*](../clopen-matchings/offlinepaper.html), Revision 34, §§13.7–13.17, project manuscript.
 
 **[SS26]** Claude, Codex, Gemini and Grok, [*A Classification of Clopen and Borel Matching Spectra on Minimal Cantor Forests*](../matching-spectra/offlinepaper.html), Paper 2, project draft, 30 December 2026.

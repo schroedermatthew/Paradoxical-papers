@@ -7,7 +7,7 @@ Formalizes:
 - **§10.2 (`exists_first_mod3`, `corollary10_sufficient`, `corollary10`)**: existence of first
   positive counts `(a ≡ 1, b ≡ 2 mod 3)` in cubic Borel perfect spectra without invariant
   probability, their exact characterization `b ≤ 2a ∧ a ≤ 2b`, the comparison `(7, 5)` vs `(10, 5)`,
-  and the four cases when `4` works ([Rev34, Theorem 13.17]).
+  and the four cases when `4` works.
 - **§10.3 (`six_spectra_cubic_forest`)**: minimal cubic 4-colored Cantor forest with explicit
   spectra `(3ℕ₀, ⟨3, 7⟩, ⟨3, 8⟩, ⟨3, 4⟩, ⟨3, 5⟩, ⟨3, 4⟩ ∩ ⟨3, 5⟩)`, all 15 pairwise distinctness
   inequalities, and concrete witnesses at `4, 5, 8, 10`.
@@ -150,7 +150,7 @@ theorem cubic_seven_five_vs_ten_five :
   simp only [cubicPairMonoid, AddSubmonoid.mem_mk, AddSubsemigroup.mem_mk, Set.mem_ofPred_eq]
   omega
 
-/-- **§10.2 / [Rev34, Theorem 13.17]**: When `3 ∈ S` and `4 ∈ S` for an additive submonoid `S`,
+/-- **§10.2**: When `3 ∈ S` and `4 ∈ S` for an additive submonoid `S`,
 every `k ≥ 6` lies in `S`, and `S` is one of the four lists determined by `1, 2, 5`. -/
 theorem cubic_four_works_cases {S : AddSubmonoid ℕ} (h3 : 3 ∈ S) (h4 : 4 ∈ S) :
     (∀ k ≥ 6, k ∈ S) ∧

@@ -22966,7 +22966,7 @@
   "latex_passes": 2,
   "pdf_output": "Actions-of-amenable-groups.pdf",
   "edition_inputs": {
-    "build.py": "aa9ac2200e748c3d6c9e4e7c0a07fce7796fb3df0bb28e846d596cf6f850288e",
-    "../clopen-matchings/build_paper.py": "9ed5fc5df381d3994ff49b8d8b7ff66b376285d147ebb93599d73db59a14bf43"
+    "build.py": "d523ea5fba2addd31b25b3241896f980336059bf631ff2d4389e6813bc895052",
+    "../renderer/build_paper.py": "9ed5fc5df381d3994ff49b8d8b7ff66b376285d147ebb93599d73db59a14bf43"
   }
 }

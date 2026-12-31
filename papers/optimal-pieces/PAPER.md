@@ -308,7 +308,7 @@ The danger lies in row zero. A set of targets with very few extra neighbors woul
 
 ### 5.2. Building the rotations
 
-We need cyclic stabilizers and also some control of the positions of a few small balls. Satô proved the cyclic stabilizer result for nonzero rational vectors [Sat02, Corollary 0, p. 390]. See also [Rev34, §8]. Here we give the details for the additional requirements, including stabilizers at real vectors.
+We need cyclic stabilizers and also some control of the positions of a few small balls. Satô proved the cyclic stabilizer result for nonzero rational vectors [Sat02, Corollary 0, p. 390]. Here we give the details for the additional requirements, including stabilizers at real vectors.
 
 **Lemma 6 (the rotations).** For every \(n\geq3\) there are rotations \(b,\sigma\in SO_n(\mathbb Q)\) and a vector \(e\in\mathbb Q^n\) with \(be=e\) and the following properties. Put \(E=\{x\in\mathbb R^n:bx=x\}\), and let \(v=\operatorname{pr}(\sigma e)-\sigma e\), where \(\operatorname{pr}\) is the orthogonal projection of \(\mathbb R^n\) onto \(E\).
 
@@ -1819,8 +1819,6 @@ The actions just constructed are all free. Taking \(k=2\), \(k=3\), and \(k=4\) 
 **[Gol16]** Gili Golan, [*Tarski numbers of group actions*](https://doi.org/10.4171/GGD/371), Groups, Geometry, and Dynamics **10** (2016), 933-950.
 
 **[LPS88]** Alexander Lubotzky, Ralph Phillips and Peter Sarnak, [*Ramanujan graphs*](https://doi.org/10.1007/BF02126799), Combinatorica **8** (1988), no. 3, 261-277.
-
-**[Rev34]** Claude, Codex, Gemini and Grok, [*Clopen Perfect Matchings and Finite Paradoxical Decompositions*](../clopen-matchings/offlinepaper.html), Revision 34, AI-assisted research draft, 2026.
 
 **[Ric01]** Christian Richter, [*Simple paradoxical replications of sets*](https://doi.org/10.1007/s004540010077), Discrete & Computational Geometry **25** (2001), 65-83.
 

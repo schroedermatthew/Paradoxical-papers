@@ -1,7 +1,7 @@
 import Paper3.ExamplesBasic
 
 /-!
-# Paper 3, §10.1: Both `(H, L, P)` residue tables ([Rev34, §§13.14–13.17])
+# Paper 3, §10.1: Both `(H, L, P)` residue tables
 
 Defines `tableH`, `tableL`, `tableP`, `tableThresh`, and `residueTable`, proves closure under
 addition, cofiniteness, the telescoping identity `d * L + 1 = (d - 1)^(2m)`, first nonmultiple,
@@ -16,7 +16,7 @@ namespace Examples
 
 open Theorem1 Words
 
-/-! ### 4. §10.1 Both `(H, L, P)` residue tables (§§13.14–13.17) -/
+/-! ### 4. §10.1 Both `(H, L, P)` residue tables -/
 
 /-- `H = ∑_{j = 0}^{m - 1} (d - 1)^(2j)` (§10.1). -/
 def tableH (d m : ℕ) : ℕ := ∑ j ∈ Finset.range m, (d - 1) ^ (2 * j)
@@ -78,7 +78,7 @@ theorem d_mul_tableL_add_one {d m : ℕ} (hd : 3 ≤ d) :
       _ = (d * (d - 2) + 1) * (d - 1) ^ (2 * m) := by ring
       _ = (d - 1) ^ 2 * (d - 1) ^ (2 * m) := by rw [hd2]
 
-/-- Both residue tables (§10.1 / [Rev34, §§13.14–13.17]) as additive submonoids of `ℕ`! -/
+/-- Both residue tables (§10.1) as additive submonoids of `ℕ`! -/
 def residueTable {d m : ℕ} (hd : 3 ≤ d) (hm : 1 ≤ m) (variant : Bool) : AddSubmonoid ℕ where
   carrier := {n | tableThresh d m variant (n % d) ≤ n / d}
   zero_mem' := by simp [tableThresh]

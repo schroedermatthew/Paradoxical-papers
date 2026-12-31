@@ -4,7 +4,7 @@ import Paper3.Theorem1
 import Paper3.Words
 
 /-!
-# Paper 3, §§1.2, 2.4, and 10.1: Helper submonoids, Figure 1, Corollary 3, and Rev34 special cases
+# Paper 3, §§1.2, 2.4, and 10.1: Helper submonoids, Figure 1, Corollary 3, and special cases of Theorem 1
 
 Formalizes:
 - Helper additive submonoids (`mulMonoid`, `threshMonoid`, `rev34_13_11_monoid`, `conductorMonoid`).
@@ -12,7 +12,7 @@ Formalizes:
   `admissibleFive_same_sides`).
 - **§1.2 (Figure 1)**: `example_fig1`.
 - **§2.4 (Corollary 3)**: `corollary3_sufficient` and full-generality `corollary3`.
-- **§10.1 (Rev34 §§13.7–13.13)**: `rev34_divisibility`, `rev34_cubic_M`, `rev34_13_11_realized`,
+- **§10.1**: `rev34_divisibility`, `rev34_cubic_M`, `rev34_13_11_realized`,
   `rev34_threshold_realized`, and `rev34_arbitrary_conductor`, exposing all six spectra (and the
   word spectrum `W = dℕ₀` where claimed).
 -/
@@ -196,9 +196,9 @@ theorem corollary3 {d : ℕ} (hd : 3 ≤ d)
     exact ⟨V, Fin (d + 1), inferInstance, inferInstance, inferInstance, inferInstance, G,
       hC, hR, hNo, hCP, hCS0, hBP⟩
 
-/-! ### 3. §10.1 Rev34 special cases (§§13.7–13.13) -/
+/-! ### 3. §10.1 Special cases of Theorem 1 -/
 
-/-- **§10.1 / [Rev34, §13.8]**: For every `d ≥ 3`, there is a minimal `d`-regular `(d + 1)`-colored
+/-- **§10.1**: For every `d ≥ 3`, there is a minimal `d`-regular `(d + 1)`-colored
 Cantor forest with no invariant probability having `C₀ = C₁ = B₀ = B₁ = B = ℕ₀` and `C = W = dℕ₀`! -/
 theorem rev34_divisibility {d : ℕ} (hd : 3 ≤ d) :
     ∃ (V : Type) (_ : TopologicalSpace V) (_ : MeasurableSpace V) (_ : BorelSpace V)
@@ -223,7 +223,7 @@ theorem rev34_divisibility {d : ℕ} (hd : 3 ≤ d) :
     hCP, by simpa using hCS0, by simpa using hCS1, by simpa using hBS0, by simpa using hBS1,
     by simpa using hBP, hW⟩
 
-/-- **§10.1 / [Rev34, §13.10]**: For `d = 3` and any additive submonoid `M` containing `3`,
+/-- **§10.1**: For `d = 3` and any additive submonoid `M` containing `3`,
 there is a minimal cubic 4-colored Cantor forest with `C₀ = C₁ = B₀ = B₁ = B = ℕ₀`, `C = M`,
 and `1 ∈ wordSpectrum G` whenever `M ≠ 3ℕ₀`! -/
 theorem rev34_cubic_M
@@ -263,7 +263,7 @@ theorem rev34_cubic_M
     · rw [h] at hdn; exact (hndvd hdn).elim
   rw [hW, h1]; exact one_dvd 1
 
-/-- **[Rev34, §13.11]** list `S = {0, d - 1, d} ∪ [2(d - 1), ∞)` as an `AddSubmonoid ℕ`. -/
+/-- **§10.1**: The list `S = {0, d - 1, d} ∪ [2(d - 1), ∞)` as an `AddSubmonoid ℕ`. -/
 def rev34_13_11_monoid (d : ℕ) : AddSubmonoid ℕ where
   carrier := {k | k = 0 ∨ k = d - 1 ∨ k = d ∨ 2 * (d - 1) ≤ k}
   zero_mem' := Or.inl rfl
@@ -272,7 +272,7 @@ def rev34_13_11_monoid (d : ℕ) : AddSubmonoid ℕ where
     first | exact Or.inl rfl | exact Or.inr (Or.inl (by omega)) |
             exact Or.inr (Or.inr (Or.inl (by omega))) | exact Or.inr (Or.inr (Or.inr (by omega)))
 
-/-- **§10.1 / [Rev34, §13.11]**: Realizes `C = W = dℕ₀` and `C₀ = C₁ = B₀ = B₁ = B = {0, d-1, d} ∪ [2(d-1), ∞)`
+/-- **§10.1**: Realizes `C = W = dℕ₀` and `C₀ = C₁ = B₀ = B₁ = B = {0, d-1, d} ∪ [2(d-1), ∞)`
 on a minimal `d`-regular `(d + 1)`-colored Cantor forest with no invariant probability. -/
 theorem rev34_13_11_realized {d : ℕ} (hd : 3 ≤ d) :
     let S : Set ℕ := {k | k = 0 ∨ k = d - 1 ∨ k = d ∨ 2 * (d - 1) ≤ k}
@@ -309,7 +309,7 @@ theorem rev34_13_11_realized {d : ℕ} (hd : 3 ≤ d) :
   exact ⟨V, inferInstance, inferInstance, inferInstance, G, hC, hF, hR, hMin, hNo,
     hCP, hW, hCS0, hCS1, hBS0, hBS1, by rw [hBP, Set.inter_self]; rfl⟩
 
-/-- **[Rev34, §§13.7, 13.12–13.13]**: Threshold `S = {0} ∪ [d - 1, ∞)` realized as
+/-- **§10.1**: Threshold `S = {0} ∪ [d - 1, ∞)` realized as
 `C₀ = C₁ = B₀ = B₁ = B = S` with `M = dℕ₀` (giving `W = dℕ₀`) or `M = S` (giving `W = ℕ₀`);
 in particular 1-copy Borel coverage fails (`1 ∉ B₀ ∧ 1 ∉ B₁`)! -/
 theorem rev34_threshold_realized {d : ℕ} (hd : 3 ≤ d)
