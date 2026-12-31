@@ -1,0 +1,7 @@
+PASS 216 symmetric interval tests and wrong-length controls
+PASS 207974 deepest-leaf triples, 14596 failures for other leaves
+PASS 743904 ordered reciprocal pairs counted by slot kind
+PASS 120 level budgets including propagation and extra-debit controls
+PASS 144 threshold lists and 465 valid pairs among 900 cubic pairs
+PASS four cubic lists containing 4, two omitting 4, Figure 1
+PASS six distinct spectra, residue starts [(7, 14), (16, 8), (4, 8), (10, 5), (10, 8)]

@@ -1,0 +1,17 @@
+name = "paper4"
+defaultTargets = ["Paper4"]
+allowNonModules = true
+packagesDir = "../../prescribed-coverage/lean/.lake/packages"
+
+[[require]]
+name = "paper1"
+path = "../../prescribed-coverage/lean"
+
+[[lean_lib]]
+name = "Paper4"
+
+[leanOptions]
+linter.deprecated = false
+linter.unusedTactic = false
+linter.unusedSectionVars = false
+linter.style.haveILetI = false

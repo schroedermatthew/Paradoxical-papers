@@ -1,0 +1,11 @@
+1555 paths, 495312 median choices, 210 cutoff recurrences
+103680 two-vertex patches, 655 equal-sum pairs
+29260 reserved pairs, 72790 integer median steps for 2 <= n <= 30
+72355 signed median record steps for 2 <= n <= 30
+276 earlier-step dependencies and 12 signed palette thresholds
+5914 increasing rooted trees through eight vertices
+46 ordered pairs of opposite crossings at radii one to three
+35 signed score increases, binary and final-arrival controls
+15886 local allocations for 2 <= n <= 5, binary stalls at 2 and 3
+730 binary allocations, 8 weighted transitions, 32 tree heights and 65 depth roundings for the 2/5 bound
+PASS including negative controls. Finite checks only.

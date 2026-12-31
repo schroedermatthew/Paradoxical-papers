@@ -1,0 +1,10 @@
+name = "paper3"
+defaultTargets = ["Paper3"]
+allowNonModules = true
+
+[[require]]
+name = "paper2"
+path = "../../matching-spectra/lean"
+
+[[lean_lib]]
+name = "Paper3"

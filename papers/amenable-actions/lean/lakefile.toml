@@ -1,0 +1,17 @@
+name = "paper9"
+defaultTargets = ["Paper9"]
+allowNonModules = true
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.37.1"
+
+[[require]]
+name = "paper8"
+path = "../../infinite-comparison/lean"
+
+[[lean_lib]]
+name = "Paper9"
+
+

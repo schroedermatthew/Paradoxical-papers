@@ -1,0 +1,9 @@
+{
+  "name": "paradoxical-papers-build",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Optional offline MathML regeneration for the research note",
+  "dependencies": {
+    "katex": "0.18.7"
+  }
+}

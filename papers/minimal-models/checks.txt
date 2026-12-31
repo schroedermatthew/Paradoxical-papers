@@ -1,0 +1,7 @@
+4095 nonempty subsets of 1-12, each at five values of q
+35 divisor pairs through 12 and 2990 signed triples
+253482 selections and 1250654 ordered prefix pairs for h=0-4
+390 lifted paths for k=1-12 and h=0-4
+12996 monotone rows and 442692 signed balances with or without a reserve
+1089 two-vertex feedback systems with one reserved arrow per vertex
+PASS including negative controls

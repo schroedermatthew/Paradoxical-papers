@@ -1,0 +1,21 @@
+name = "invariant_sampling"
+defaultTargets = ["InvariantSampling"]
+allowNonModules = true
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.37.1"
+
+[[require]]
+name = "paper1"
+path = "../../prescribed-coverage/lean"
+
+[[require]]
+name = "occasional_bounds"
+path = "../../occasional-bounds/lean"
+
+[[lean_lib]]
+name = "InvariantSampling"
+
+

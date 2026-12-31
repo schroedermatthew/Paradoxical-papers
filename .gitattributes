@@ -1,0 +1,6 @@
+# Preserve the byte representation used by the paper and review manifests.
+* -text
+*.pdf binary
+*.docx binary
+*.png binary
+*.zip binary

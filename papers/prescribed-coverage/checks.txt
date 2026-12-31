@@ -1,0 +1,6 @@
+Partition tests, positive and zero coefficients: 38355 28811
+Constants of Lemma 4.1 and formulas for the distances passed
+Layer, path packing, schedule and coding thresholds passed
+Free-group samples of sizes 1 through 4: 3213
+Matched source, HTML, LaTeX and PDF hashes. 53 pages, 55 PDF bookmarks, 56 HTML contents links.
+2448 rendered formulas, 19 bibliography keys, 23 result labels, 6 figures.

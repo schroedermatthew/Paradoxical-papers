@@ -1,0 +1,11 @@
+name = "paper6"
+defaultTargets = ["Paper6"]
+allowNonModules = true
+packagesDir = "../../prescribed-coverage/lean/.lake/packages"
+
+[[require]]
+name = "paper5"
+path = "../../clopen-periods/lean"
+
+[[lean_lib]]
+name = "Paper6"

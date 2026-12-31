@@ -1,0 +1,11 @@
+552 ordered color comparisons, reciprocal stars and terminal extensions
+18 fixed-list pivot balances and terminal multiplicities
+22 legacy list and depth cases, 880 reciprocal masses
+890 nonempty reduced words on finite balls and 2 finite distance colorings
+4096 events checked for prefix consistency, splits and both translations
+64 successive rational restrictions preserving support and invariance
+172 legacy leaf-deletion checks
+3660 forbidden matrices up to row permutation for sizes 1 through 5
+All associativity triples at t = 2 in degrees 4 and 5
+260 block constructions through degree 24, thresholds through 500 copies
+PASS including permutation, projection, mixing, deletion, mass, slot, load and target controls

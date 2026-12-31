@@ -1,0 +1,8 @@
+6300 copy pairs for thresholds 1-5 and periods 1-6
+180 cases of iteration at both starting counts
+697 word refinements and 4856 left translations
+676 shortened cylinders refined to common depth
+51 oriented trees, 8164 binary flows and 671 basis pairs
+339 cycle systems on five vertices and 137295 signed marginals
+451 exterior configurations and 20251 ordered pairs for k=2-12
+PASS including negative controls

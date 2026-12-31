@@ -1,0 +1,80 @@
+# Lean proofs for *Hyperfiniteness from a normal series in a locally finite kernel*
+
+This folder contains Lean 4 proofs of the results in [the paper](../PAPER.md), by the same arguments. They use only Lean’s three standard axioms, `propext`, `Classical.choice` and `Quot.sound`.
+
+## Proof map
+
+All names below are in `FiniteSeries`. Start with `Printed.theorem1` and `Printed.theorem2`. [Combined](FiniteSeries/Combined.lean) joins the algebra and the Borel proof. The earlier `theorem2_of_uniform` is now an intermediate implication. For the mixed groups, start with `Model.proposition5` and `Model.corollary6` in [MixedTheorems](FiniteSeries/MixedTheorems.lean). Read [Packing](FiniteSeries/Packing.lean) for the overlap bound and [Exhaustion](FiniteSeries/Exhaustion.lean) for the final orbit exhaustion.
+
+| Manuscript | Lean source and declaration | Scope |
+| --- | --- | --- |
+| §1, assumptions and (1) | [Words](FiniteSeries/Words.lean), `LocallyFinite`, [Series](FiniteSeries/Series.lean), `Series`, [Ratio](FiniteSeries/Ratio.lean), `Paint.logStar`, `Paint.slow_iff` | Normal series over a well-ordered interval. The order of the quotient image and reciprocal-integer lower-limit tests are equivalent to the tower form used in the induction. |
+| §§1, 5 and 6, (1), (7), (8) | [RealThresholds](FiniteSeries/RealThresholds.lean), `Paint.ratio_real`, `Paint.diverges_real` | Equivalence with arbitrarily late values below every positive real threshold and divergence to infinity of the real ratios. |
+| §1, deduction of Theorem 1 | [Blocks](FiniteSeries/Blocks.lean), `Paint.closure_block`, [FC](FiniteSeries/FC.lean), `Paint.order_bound`, `Paint.fc_slow` | Lift a finite set of conjugates in the factor, form a finite normal closure, multiply its conjugates and bound the height. |
+| Theorem 1 | [Combined](FiniteSeries/Combined.lean), `theorem1`, [Printed](FiniteSeries/Printed.lean), `Printed.theorem1`, [Solvable](FiniteSeries/Solvable.lean), `theorem1_solvable` | Hyperfiniteness under the FC factor hypothesis, also for the reversed derived series. |
+| Theorem 2 | [Printed](FiniteSeries/Printed.lean), `Printed.theorem2`, [Combined](FiniteSeries/Combined.lean), `theorem2_full`, [Series](FiniteSeries/Series.lean), `theorem2_partition` | Hyperfiniteness and the exact overlap bound. The partition statement also applies separately to a single alphabet. |
+| Theorem 2, real radii and dimension | [RealBalls](FiniteSeries/RealBalls.lean), `Balls.overlap_real`, [Dimension](FiniteSeries/Dimension.lean), `Balls.AsdimLE`, `Printed.theorem2_dimension` | Real balls meet the stated number of cells. At every scale a Borel partition into at most the same number of sets has uniformly bounded components. |
+| §2.1 | [Rank](FiniteSeries/Rank.lean), `Paint.label`, `Paint.rank`, [Palette](FiniteSeries/Palette.lean), `Paint.initial` | Finite orbit minima, countable independent pieces, and a greedy coloring respecting the subgroup. |
+| §2.2, (3) | [Record](FiniteSeries/Record.lean), `Paint.reduce`, [Tower](FiniteSeries/Tower.lean), `Paint.first_step`, `Paint.second_step`, `Paint.descend` | Finite binary records and two steps per tower level. Local rules also preserve local constancy. |
+| §2.3, (4) | [Chain](FiniteSeries/Chain.lean), `Paint.decompose`, `Paint.chain_step`, [Width](FiniteSeries/Width.lean), `Paint.wide`, [Factor](FiniteSeries/Factor.lean), `Paint.successor` | Finite error set, representative count, successive subgroups and reduction across one factor. |
+| §2.3, Lemma 3 | [Series](FiniteSeries/Series.lean), `Series.earlier`, `lift_series`, `lemma3`, `Series.uniform`, [Cosets](FiniteSeries/Cosets.lean), `lemma3_index` | Limit step and transfinite induction, the printed index sum and the bound fixed before K. |
+| §2.4, Corollary 4 | [Neighborhood](FiniteSeries/Neighborhood.lean), `Paint.neighborhood`, `Paint.local_rank`, [Clopen](FiniteSeries/Clopen.lean), `corollary4` | Independent clopen cover, locally constant greedy coloring, same reductions and exact final count without a standard Borel assumption. |
+| §3.1, polynomial growth | [Lower](FiniteSeries/Lower.lean), `Growth.expand`, [Collect](FiniteSeries/Collect.lean), `Growth.nilpotent`, [Virtual](FiniteSeries/Virtual.lean), `Growth.virtual`, `polynomial` | Collect one letter at a time, count lower-level errors, and pass to a finite extension. |
+| §3.1, subgroup finite generation | [Normalize](FiniteSeries/Normalize.lean), `Growth.grow_set`, [CyclicStep](FiniteSeries/CyclicStep.lean), `Growth.cyclic_step`, `Growth.finite_step`, [Subgroups](FiniteSeries/Subgroups.lean), `Growth.virtual_subgroups` | Close the remaining letters under conjugation by one chosen letter with errors from lower central levels. Lift generators through cyclic and finite quotients. |
+| §3.1, commutative case | [Abelian](FiniteSeries/Abelian.lean), `Alphabet.abelian`, [Series](FiniteSeries/Series.lean), `theorem2_abelian` | Explicit integer multiplier and exponent by commutative collection. |
+| §3.2, equation (5) | [Growth](FiniteSeries/Growth.lean), `Balls.doubling` | Doubling scale from the polynomial estimate, including exponent zero. |
+| §3.2, finite subgroups | [Kernel](FiniteSeries/Kernel.lean), `Balls.finite_K`, `Balls.conjugate_K`, `Balls.enlarge` | Finiteness, monotonicity, conjugation, enlargement. |
+| §3.2, greedy construction | [Greedy](FiniteSeries/Greedy.lean), `Balls.net` | Measurable insertion, invariance, coverage and internal collisions. |
+| §3.3, cells and diameter | [Partition](FiniteSeries/Partition.lean), `Balls.Net.select`, `Balls.Net.bounded` | First move, Borel partition by finite subgroup orbits and diameter bound. |
+| §3.3, quotient packing | [Packing](FiniteSeries/Packing.lean), `Balls.Net.collision_of_intersection`, `Balls.Net.pack`, `Balls.partition_of_uniform` | The disjoint right translates give the exact \(5^{b+1}\) bound. |
+| §4, increasing generating sets | [Words](FiniteSeries/Words.lean), `Alphabet.exhaust`, `Alphabet.words` | Symmetric sets, decreasing action distances and exhaustion. |
+| §4.1 | [Basic](FiniteSeries/Basic.lean), `first_piece`, [Cover](FiniteSeries/Cover.lean), `Balls.cover` | First equal consecutive lists and the common cell label on short paths. |
+| §4.2, Borel components | [Components](FiniteSeries/Components.lean), `Balls.components`, `Balls.diameter` | Finite walks, measurable reachability, moving a path to the cover. |
+| §4.2, equation (6) | [Charge](FiniteSeries/Charge.lean), `Balls.later`, `Balls.charge`, [Step](FiniteSeries/Step.lean), `Balls.step` | Saturated neighborhoods, distinct witnesses and the exact separation inequality. |
+| §4.2, tail intersections | [Exhaustion](FiniteSeries/Exhaustion.lean), `finite_failures`, `tails`, `Sequence.hyperfinite` | The cumulative bound, eventual agreement and the increasing finite Borel exhaustion. |
+| §5.1, (7)–(8) | [Tests](FiniteSeries/Tests.lean), `Paint.from_ball`, `Paint.from_stepwise` | Both earlier tests imply (1) for a single layer. |
+| §5.1, lamp example | [Wreath](FiniteSeries/Wreath.lean), `Wreath.travel`, `Wreath.generates`, [WreathGroup](FiniteSeries/WreathGroup.lean), `Wreath.membership`, [WreathCount](FiniteSeries/WreathCount.lean), `Wreath.size`, `Wreath.locally_finite`, `Wreath.ball_test` | The shift and all lamps at zero generate the restricted wreath product. Every word of length at most n has lamp support in \([-n,n]\). The generated subgroup in (7) has order at most \(60^{2n+1}\) and satisfies the test. |
+| §5.1, finite extensions | [SeriesGeneration](FiniteSeries/SeriesGeneration.lean), `Rows.subnormal_fg` | All subgroups are finitely generated along a finite series with finite or cyclic factors. |
+| §5.2, rationalized derived factors | [Rational](FiniteSeries/Rational.lean), `Rational.finite_rank`, [Comparison](FiniteSeries/Comparison.lean), `Rational.quotient_comparison` | Each finitely generated subgroup has a finite-index solvable subgroup with finite-dimensional rationalized abelianizations of all derived subgroups. The proof uses tensor products over the integers. |
+| §§5.2 and 6.4, examples | [ComparisonCases](FiniteSeries/ComparisonCases.lean), `finite_quotient`, `finite_rank_example`, `heisenberg_nonabelian` | A finite nonsolvable virtually nilpotent group, a concrete application of the comparison, and the Heisenberg obstruction. |
+| §6.1, primes and lamps | [Lamps](FiniteSeries/Lamps.lean), `Lamps.sixty`, `Lamps.not_virtual`, [Support](FiniteSeries/Support.lean), `Lamps.card_box`, `Lamps.local_finite`, `Lamps.lamps_fc`, `Lamps.choose_prime` | Finite support estimates, conjugacy, fast-growing odd primes and the obstruction from a shifted alternating group. |
+| §6.1, dihedral rows | [Model](FiniteSeries/Model.lean), `Model.gen`, `Model.window`, [Far](FiniteSeries/Far.lean), `Model.far`, [Near](FiniteSeries/Near.lean), `Model.window_finite` | The row projection above twice the radius is generated by commuting involutions, and the remaining rows use finitely many sites. |
+| §§6.1 and 6.4, semidirect products | [World](FiniteSeries/World.lean), `Model.group`, `Model.bounded`, [Membership](FiniteSeries/Membership.lean), `Model.membership`, `Model.rows_supported` | Finite generation, countability, and equality of the generated subgroup with the product of the translated reflection layer and the restricted lamp sum acted on by the quotient. |
+| §6.1, normal layers | [Projection](FiniteSeries/Projection.lean), `Model.locally_finite`, `Model.fc`, [Metabelian](FiniteSeries/Metabelian.lean), `Model.metabelian`, [Realization](FiniteSeries/Realization.lean), `Model.disjoint_lamps` | The kernel is locally finite, the reflection subgroup is normal and metabelian, and the lamp quotient has finite conjugacy classes. |
+| §§6.1–6.2, Proposition 5 | [Examples](FiniteSeries/Examples.lean), `Model.sites`, `Model.cyclic_case`, [Mixed](FiniteSeries/Mixed.lean), `Mixed.proposition5_of_layers`, [MixedTheorems](FiniteSeries/MixedTheorems.lean), `Model.proposition5` | The explicit cyclic group is finitely generated and every Borel action is hyperfinite. There is no solvable subgroup of finite index, both alternative kernel tests fail and the whole natural kernel fails (1). |
+| §6.2, polynomial growth | [OrbitGrowth](FiniteSeries/OrbitGrowth.lean), `Rows.poly_step`, [OrbitFinite](FiniteSeries/OrbitFinite.lean), `Rows.orbit_finite` | A direct growth argument gives finite positive orbits for the two projected generators. |
+| §6.2, remaining quotient types | [Subnormal](FiniteSeries/Subnormal.lean), `Rows.small_torsion`, `Rows.small_over`, [QuotientTests](FiniteSeries/QuotientTests.lean), `Rows.quotient_step`, `Rows.candidate_extension`, `Rows.for_kernel` | Induction through finite and cyclic factors and lifting through a torsion-free kernel. Actual quotient groups and locally finite normal kernels are included. |
+| §6.2, full reflection image | [FullImage](FiniteSeries/FullImage.lean), `Model.full_orbit`, `Model.image_finite` | Both directions of each orbit generate a finite image under every candidate projection. |
+| §6.2, tests and ratios | [Fast](FiniteSeries/Fast.lean), `Paint.site`, [Rows](FiniteSeries/Rows.lean), `Rows.translated`, [Candidates](FiniteSeries/Candidates.lean), `Rows.witnesses`, `Rows.excludes`, [Divergence](FiniteSeries/Divergence.lean), `Model.divergence`, [NativeQuotients](FiniteSeries/NativeQuotients.lean), `Model.defining_quotient` | Periodic differences force the strict quadratic height bound. Each ratio tends to infinity. The natural projections themselves meet the quotient condition. |
+| §6.3, shift transfer | [Coding](FiniteSeries/Coding.lean), `Coding.transfer`, [ShiftSpace](FiniteSeries/ShiftSpace.lean), `Coding.shift_properties`, `Coding.tail_count`, `Coding.continuous_transfer` | An equivariant shift embedding and finite pullbacks from a given measurable classification by eventual equality. The coding theorem itself is external. |
+| §6.4, Corollary 6 | [Heisenberg](FiniteSeries/Heisenberg.lean), `Heisenberg.generators`, `Heisenberg.torsion_free`, `Heisenberg.obstruction`, [MixedTheorems](FiniteSeries/MixedTheorems.lean), `Model.corollary6` | The explicit Heisenberg extension satisfies all the conclusions of Proposition 5 and has no virtually abelian quotient with locally finite kernel. |
+| §7, scope | [IntegerLamps](FiniteSeries/IntegerLamps.lean), `integer_lamps` | The restricted sum of integer lamps has a single element generating an infinite subgroup. |
+
+## Mixed examples and quotient tests
+
+`Model.membership` proves both directions of the group description in §§6.1 and 6.4. The integer translations move the two reflection generators and the lamp at zero. The dummy row zero is always trivial. The formal witnesses use a fixed choice of primes satisfying the strict threshold. The shift is the identity homomorphism on the infinite cyclic quotient or the first coordinate on the Heisenberg quotient. The action of either quotient is realized inside the full configuration group. The membership theorem restricts it to the indicated subgroup.
+
+`Rows.Candidate` includes the three alternatives in §5.1. A polynomial bound for one finite generating alphabet implies the finite-set version by `Rows.candidate_polynomial`. The other branch permits a torsion-free kernel over any finite subnormal series with cyclic or finite factors. A polycyclic-by-finite group uses its cyclic series and one final finite factor, with the identity map in `Rows.identity_over`. A further torsion-free normal subgroup is allowed by `Rows.candidate_extension`. The nilpotence and Hirsch length restrictions on that subgroup can be dropped for this obstruction.
+
+`Mixed.alternative` is an earlier sufficient condition using finite generation of the reflection image. The final statements do not assume this. A repeated pair of forward translates suffices for the tests. The stronger finiteness assertion for the whole reflection layer follows separately by using the inverse shift as well.
+
+## Bookkeeping
+
+The formalization uses a well-founded linear order with endpoints for the series. The covering relation gives successor pairs. Heights are least tower bounds with seed one. The real threshold lemma proves the lower-limit interpretation. Finite sets of representatives can discard duplicates. Inversion converts the left cosets in the library into right cosets for the index in Lemma 3.
+
+A homomorphism \(\pi\) represents the projection. Only its kernel and the images of finite balls enter the argument. The local hypothesis quantifies over words in each alphabet. Thus the action is always on the original space, and a subgroup may have smaller word balls than the ambient group. The packing proof accepts an arbitrary color bound fixed before the invariance subgroup is selected. The series argument supplies the exact bound in the manuscript. This uses exactly the uniformity needed in §3.2. A polynomial bound is given with an integer multiplier at every positive integral radius. Increasing a big-O constant to account for finitely many initial radii gives this form.
+
+A cell is an element of the quotient by a Borel setoid. Finite sets of quotient values automatically discard repeated orbit points and repeated cells. The overlap proof first uses integral radii and then enlarges each real radius to an integer one. The dimension bound uses the component formulation in §4.1 directly. Stages and colors start at zero, so the first term of the sequence corresponds to stage one in print.
+
+## Build and check
+
+Use Lean 4.37.1 and Mathlib v4.37.1 at the revision in [lake-manifest.json](lake-manifest.json). Keep the folders of the other papers in place, since the projects refer to each other by relative paths. In this folder run
+
+```sh
+lake exe cache get
+lake build FiniteSeries
+lake env lean --run ../../../tools/check_lean_imports.lean FiniteSeries
+lake env lean --run ../../../tools/check_lean.lean FiniteSeries
+```
+
+The [last command](../../../tools/check_lean.lean) sends every declaration of these projects through the Lean kernel again and lists the axioms.

@@ -1,0 +1,31 @@
+Finite checks for the eighth draft
+1. Reserve and unmatched points: 663 random packings of n+1 copies into n, n = 1..5, up to 80 targets; 34 matchings with unmatched points.
+2. Common germ systems, extension and conjugacy: S3 (83 chains, 1746 pairs), dihedral of order 8 (157 chains, 5769 pairs), S4 (1349 chains, 112041 pairs), C2 x C2 x C2 (133 chains, 4821 pairs).
+Theorem 9. Splicing cycles and preserving old edges in 210 cases.
+3. Exhaustion of the shift: 5 groups of order 16 to 24, 30 chains of subgroups, 33048 membership tests.
+4. Most minimal overgroups of a subgroup: C2, C4, C8, C16 times S3 gives [8, 8, 8, 8] and dihedral groups of order 8, 16, 32, 64 give [5, 9, 17, 33]
+5. Splitting: 3012 marked subsets on nested classes of heights 8, 12 and 16, including 2196 equalities in (11).
+6. Sweep: 472 cyclic examples, 54496 valid shape and center tests, 3 examples charging an exposed level.
+6a. Smoothing: 2296 zero-sum score lists with heights 1 to 3, 896 attachments in the descending steps.
+6b. Smoothing after capture: 165 count tests with short classes and both signs of excess.
+Lemma 29 and Proposition 31. Reserve sizes and 1164600 rate checks.
+7. Relations of Section 9.3 for Z x L: 131072 points, three stages, uniform depths [2, 4, 5] of 6, largest part of a class that leaves it 0.250, 0.062, 0.000.
+9. Finite normal subgroups in Theorem G(c): 12 groups, five stages, 20496 elements, orders at the last stage [16, 32].
+10. Bits over open sets: 16150 pairs with equal values, 5129 pairs with different values before the condition holds.
+12. Stars at one fixed point and two interchanged points: minima [4, 3, 3], one four-point list with five specified vacancies works at all three.
+13. Translation of a generator: 2807 pairs for p = 2, 3, 5 and k = 1, 2, 3.
+15. Counts on class-size strata: 14 distinct pairs from 36 labelled moves, all 64 subsets, classes of sizes 1, 2 and 3.
+Proposition 23. On 7200 points in three stages, 237600 pair checks, 384 separations traced to nonzero columns, 6444 in column zero.
+Lemma 27. Ten numberings of the 30 subgroups of S4, 570 starts, 1765 transitions, 575 forced at the first high state, 646 by least number.
+Theorem F. 414720 finite choices on the coset spaces of S3, 17136 absent successors, including 2016 with other eligible candidates.
+Section 8. Two boundary strips, 15810 records for radii 0 to 3 and widths 0 to 2.
+Section 10. Repeated digits, 2478 finite mask tests on cyclic groups of orders 1 to 4.
+Section 3. Of 512 two-entry tables, 178 admit a covering assignment.
+Earlier examples retained for regression testing only
+5. Splitting along a closed set: 400 random diagrams, 383640 comparisons of a path with the others that have its tail, up to 8 paths in C, 6466 label changes on used edges.
+6. Random partitions with stabilizers: 5721 exact pairwise probabilities, the bound was strict in 2809. Pointwise union bound: 1677 cases.
+8. Rows and columns for Z x C2 x C2: 256000 points, rows [2, 3, 2], three stages, 92630 points added, 1792000 pairs, 9716 separations traced back, last column separates at most 2 times.
+11. Passing from one stabilizer to another: S4 with 30 subgroups in 11 classes, 1200 transitive actions, 10971 steps, different ways to the end in 1 of them.
+14. Finite list rule: 17280 single steps across all list and state orders at the trivial state of the Klein four group.
+All tests passed. Each of the 26 test functions detected its changed rule.
+Finite tests only.

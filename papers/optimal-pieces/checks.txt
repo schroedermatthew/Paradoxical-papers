@@ -1,0 +1,12 @@
+16 pairs of letters, blocks of dimension 3, 4 and 5. Squared norm ratios in dimension 5: 1, 57332/24125, 113298687556/47119140625
+169 matrices of rank one and 2197 traceless matrices over F_13, both weights
+2380 quadruples and 561 pairs of images under short words are independent
+5 relations for B edges with controls, the point T, the cubic at 13 angles
+Interpolation bounds, walk lengths and angles for 2 to 12 rows
+13120 walks of 1 to 8 runs over four colors, 3546 with at least three runs of the largest color, 209920 choices of two marks
+14224 trees with up to four targets of degree three and three marks, 27 of them completely forced, 472 obstructed controls
+31254 pairs of labels near the center for five rows
+Piece totals for 2 to 12 copies in dimensions 3, 4 and 5, margins of the criterion
+PASS including negative controls
+Matched source, HTML, LaTeX and PDF hashes. 65 pages, 79 PDF bookmarks, 80 HTML contents links.
+4690 rendered formulas, 15 bibliography keys, 23 result labels, 5 figures.

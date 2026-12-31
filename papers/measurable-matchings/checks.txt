@@ -1,0 +1,19 @@
+1. Measurable matchings
+  Proposition 3: 5000 periodic sets of removed integers, 9266 finite components, and rotations of a finite circle.
+  One unmatched vertex: 12000 graphs, 63920 nonempty families, the largest with 14 vertices, 5038 cases of Lemma 5(d).
+  Several unmatched vertices: 8000 graphs, 93925 choices of n and l, 640585 good and 179305 bad tails, the bound (10) is attained 7760 times.
+  The inequality for a and b in the proof of Proposition 8 on a grid of 29161 points.
+  Two sides: 18331 steps of (23) in 20000 graphs, 10352 of them with growth.
+  Proposition 10: 5776 enlarged sets, 227641 pairs of sets with a common component, 981 of them with more than one vertex, 16940 pairs outside the hypothesis with different components.
+  Regular graphs: 34 vertex-transitive graphs, 20876 choices of a set and of odd components.
+2. Regular cuts, distance layers and neighborhoods
+  Proposition 11: 24000 sets in regular graphs, 413 of them odd with a small cut, tested to four layers.
+  Proposition 10: bounds on neighborhoods of exceptional sets in 1500 graphs.
+3. Proposition 11, improved spectral bounds
+  Spectral identities and contraction for degrees 3 through 10000.
+  Cubic core inequalities for all 30 labeled cases, lambda = 132561/1708750 = 0.077577761522.
+4. Later families, components and parity
+  Lemma 6: 4261 rooted graphs, 95160 time intervals, 162174 retained tails, 6399 nonempty families, 2955 at the size bound.
+  Omitting newly reached vertices breaks 23249 component tests.
+  Proposition 13: 32768 parity assignments on a 15-vertex binary tree. Omitting its parent edge fails 16384 times.
+ALL CHECKS PASSED

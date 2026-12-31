@@ -1,0 +1,15 @@
+name = "paper11"
+defaultTargets = ["Paper11"]
+allowNonModules = true
+
+[[require]]
+name = "paper3"
+path = "../../one-sided-matchings/lean"
+
+[[lean_lib]]
+name = "Paper11"
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+linter.unusedSectionVars = false
