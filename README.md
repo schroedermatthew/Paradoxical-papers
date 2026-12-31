@@ -6,7 +6,7 @@
 
 **Use of Humans:** Matthew Schroeder and Nathan Schroeder directed the work. They set the goals and the standards, and had the AI systems check one another.
 
-This repository holds 24 papers on paradoxical decompositions, perfect matchings in Borel graphs and hyperfinite equivalence relations. The numbered results of 23 of them are proved in Lean 4 with Mathlib. The papers have not been refereed.
+This repository holds 24 papers on paradoxical decompositions, perfect matchings in Borel graphs and hyperfinite equivalence relations. The numbered results of 23 of them are proved in Lean 4 with Mathlib. 
 
 ## Matchings and decompositions
 
