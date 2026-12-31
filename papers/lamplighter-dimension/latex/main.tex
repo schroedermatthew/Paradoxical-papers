@@ -92,7 +92,7 @@ Thus two moves with the same start and end have the same height. This includes f
 Write \(\rho(x,y)\) for the minimum length of a move sending \(x\) to \(y\), and set it to infinity on different orbits. We use positive integer scales \(s\) and write \(B(x,s)\) for the closed ball. A partition is Borel if its equivalence relation is Borel. Our cells will be the fibers of Borel maps. A family of cells may cover a Borel subset of \(X\), with the same requirement there. A family is \(s\)-separated if distinct cells have distance greater than \(s\).
 
 
-{\color{pine}\bfseries Theorem A.} Fix an integer \(s\ge1\) and \(0<\epsilon\le 1/2\). Put \(u=s/\epsilon\). There are \(M\ge1\) Borel partitions \(\mathcal P_i\) and Borel functions \(p_i:X\to\{0,\ldots,G\}\) satisfying
+{\leavevmode\color{pine}\bfseries Theorem A.} Fix an integer \(s\ge1\) and \(0<\epsilon\le 1/2\). Put \(u=s/\epsilon\). There are \(M\ge1\) Borel partitions \(\mathcal P_i\) and Borel functions \(p_i:X\to\{0,\ldots,G\}\) satisfying
 \[
  M\le C\epsilon^{-1}u^2\log(u+1),\qquad
  D\le Cu^2,\qquad G\le Cu,
@@ -108,7 +108,7 @@ where \(D\) bounds every cell diameter and \(C\) is absolute. For every \(x\), a
 Here \(\mathcal P_i[x]\) is the cell containing \(x\). The same indices work for all the moves at \(x\).
 
 
-{\color{pine}\bfseries Theorem B.} There is a cover of \(X\) by \(O(s^2\log(s+1))\) Borel \(s\)-separated families of sets of diameter \(O(s^2)\). On every nonempty free action, any cover by \(M\) such families of diameter at most \(D<\infty\), even without Borel requirements, satisfies
+{\leavevmode\color{pine}\bfseries Theorem B.} There is a cover of \(X\) by \(O(s^2\log(s+1))\) Borel \(s\)-separated families of sets of diameter \(O(s^2)\). On every nonempty free action, any cover by \(M\) such families of diameter at most \(D<\infty\), even without Borel requirements, satisfies
 \[
   M\ge\lceil s/3\rceil+1,\qquad
   D+s/2\ge c\,s^2/\log^2(2M)
@@ -116,7 +116,7 @@ Here \(\mathcal P_i[x]\) is the cell containing \(x\). The same indices work for
 for an absolute \(c>0\).
 
 
-{\color{pine}\bfseries Theorem C.} On every nonempty free action, the first line of (1) alone on a fraction at least \(1-\epsilon\) of the list at each point forces
+{\leavevmode\color{pine}\bfseries Theorem C.} On every nonempty free action, the first line of (1) alone on a fraction at least \(1-\epsilon\) of the list at each point forces
 \[
                  D\ge \frac{1}{576}(s/\epsilon)^2
                  \qquad (0<\epsilon\le1/2).
@@ -128,7 +128,7 @@ This holds for every nonempty finite list, without regularity assumptions.
 In particular, polynomially many families force diameter at least of order \(s^2/\log^2(s+1)\). Requiring half the partitions to succeed at each point forces quadratic diameter, even if list length is unrestricted.
 
 
-{\color{pine}\bfseries Theorem D.} Fix \(s\ge1\), \(0<\epsilon<1\) and a positive integer \(P\). A finite nonempty list of Borel functions with values in \(\{0,\ldots,P-1\}\) satisfying the second line of (1) on a fraction at least \(1-\epsilon\) of the list at every point exists for every action under consideration exactly when
+{\leavevmode\color{pine}\bfseries Theorem D.} Fix \(s\ge1\), \(0<\epsilon<1\) and a positive integer \(P\). A finite nonempty list of Borel functions with values in \(\{0,\ldots,P-1\}\) satisfying the second line of (1) on a fraction at least \(1-\epsilon\) of the list at every point exists for every action under consideration exactly when
 \[
                               \epsilon P>2s .
 \]
@@ -166,7 +166,7 @@ The probabilities in our construction concern finite sets of independent labels.
 For a Borel graph with finite neighbor lists of this kind, take a countable basis of a Polish topology giving the Borel structure on \(X\). Color each point by the first basic open set containing it and none of its distinct neighbors. Finiteness gives existence and the list tests give a countable proper Borel coloring. Processing one color at a time and admitting points with no previously admitted neighbor gives a maximal Borel independent set.
 
 
-{\color{pine}\bfseries Lemma 1.} Fix positive integers \(N,K\). At the points of \(X\) put independent labels with a common law on a finite alphabet. For each \(x\) let \(A_x\) be an event determined by the labels on a finite set \(U_x\). Assume that the supports \(U_x\), the reverse lists \(V_y=\{x:y\in U_x\}\) and the blocks of a partition into finite blocks are given by Borel lists. Assume also that for every Borel labeling the set of \(x\) where \(A_x\) occurs is Borel. Suppose each support meets at most \(N\) supports counting indices, including itself when nonempty, and meets at most \(K\) blocks. If
+{\leavevmode\color{pine}\bfseries Lemma 1.} Fix positive integers \(N,K\). At the points of \(X\) put independent labels with a common law on a finite alphabet. For each \(x\) let \(A_x\) be an event determined by the labels on a finite set \(U_x\). Assume that the supports \(U_x\), the reverse lists \(V_y=\{x:y\in U_x\}\) and the blocks of a partition into finite blocks are given by Borel lists. Assume also that for every Borel labeling the set of \(x\) where \(A_x\) occurs is Borel. Suppose each support meets at most \(N\) supports counting indices, including itself when nonempty, and meets at most \(K\) blocks. If
 \[
                          \Pr(A_x)(4N)^K<1
 \]
@@ -281,7 +281,7 @@ The earlier proof of Theorem A chose competing centers within each horizontal or
 In this subsection let \(d\) instead denote distance on a horizontal orbit, measured by the minimum total number of edits on \([-m,m]\). Suppose every point is within an integer radius \(r\ge s\) of a set \(Z\) of centers. Every finite-radius ball is finite, since each lamp count ranges over a finite interval. For \(\beta>0\) give the centers independent integer delays with \(\Pr(D_z\ge j)=e^{-\beta j}\) for nonnegative integers \(j\). At \(y\) let \(c(y)\) maximize \(\min(D_z,r)-d(y,z)\), breaking ties in a fixed order. A center within \(r\) scores at least \(-r\), so every winner is within \(2r\). Random shifts for decompositions go back, in particular, to [MPX].
 
 
-{\color{pine}\bfseries Lemma 2.} Fix \(y\). Use untruncated scores \(D_z-d(y,z)\) on the nonempty finite set \(Z\cap B_d(y,3r)\). Let \(J(y)\) be the set of centers whose score is within \(2s\) of the maximum. Then
+{\leavevmode\color{pine}\bfseries Lemma 2.} Fix \(y\). Use untruncated scores \(D_z-d(y,z)\) on the nonempty finite set \(Z\cap B_d(y,3r)\). Let \(J(y)\) be the set of centers whose score is within \(2s\) of the maximum. Then
 \[
                        \mathbb E|J(y)|\le e^{\beta(2s+1)} .
 \]
@@ -487,7 +487,7 @@ Within one cell the normalized lamps differ by at most \(vL\) in total. A tour o
 We write \(\|\mu-\nu\|_{\mathrm{TV}}\) for half the sum of the absolute differences of the masses. The following argument converts control on an orbit into estimates for single lamp coordinates.
 
 
-{\color{pine}\bfseries Lemma 3.} Suppose that to each \(x\in W\) we assign a probability measure \(\lambda_x\) supported on \(B(x,R)\). Let \(b\ge1\) be an integer and \(0<\eta\le1/2\). If
+{\leavevmode\color{pine}\bfseries Lemma 3.} Suppose that to each \(x\in W\) we assign a probability measure \(\lambda_x\) supported on \(B(x,R)\). Let \(b\ge1\) be an integer and \(0<\eta\le1/2\). If
 \[
            \rho(x,y)\le b\quad\Longrightarrow\quad
            \|\lambda_x-\lambda_y\|_{\mathrm{TV}}\le\eta ,

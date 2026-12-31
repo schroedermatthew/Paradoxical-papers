@@ -122,7 +122,7 @@ class Illustrated(common.TexConverter):
                     'References') else ''
                 return (before+'\n\\'+level+'*{'+label+'}\n\\addcontentsline{toc}{'+level+'}{'+label+'}\n')
             if node.name == 'strong' and result(node.parent):
-                return '{\\color{pine}\\bfseries '+self.children(node)+'}'
+                return '{\\leavevmode\\color{pine}\\bfseries '+self.children(node)+'}'
         return super().convert(node)
 
 def typeset(*args):

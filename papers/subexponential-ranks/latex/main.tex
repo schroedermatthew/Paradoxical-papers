@@ -108,16 +108,16 @@ We say the test for \(w,\sigma\) \textbf{succeeds} at \(x\in A\) inside \(A\) wh
 \]
 
 
-{\color{pine}\bfseries Theorem A.} The following conditions are equivalent.
+{\leavevmode\color{pine}\bfseries Theorem A.} The following conditions are equivalent.
 
 
-{\color{pine}\bfseries (a)} The graph admits eventual ranks.
+{\leavevmode\color{pine}\bfseries (a)} The graph admits eventual ranks.
 
 
-{\color{pine}\bfseries (b)} There is a cost unbounded on every infinite forward path.
+{\leavevmode\color{pine}\bfseries (b)} There is a cost unbounded on every infinite forward path.
 
 
-{\color{pine}\bfseries (c)} There is a nonempty countable list of costs such that every nonempty subset \(A\) of a single component contains a point where some listed cost and some direction pass (2) inside \(A\).
+{\leavevmode\color{pine}\bfseries (c)} There is a nonempty countable list of costs such that every nonempty subset \(A\) of a single component contains a point where some listed cost and some direction pass (2) inside \(A\).
 
 
 The list in (c) is chosen once for the graph. The point, cost and direction may all depend on \(A\), and the cap comes last. No Borel way of making those three choices from \(A\) is assumed. Each component is countable by local finiteness. In particular, all subsets tested in (c) are Borel.
@@ -129,7 +129,7 @@ An immediate consequence is that pointwise subexponential growth of all forward 
 In the opposite direction, if (1) fails, every nonempty countable list of costs has a common witness to failure. There is one nonempty subset of a component in which at every vertex, for every listed cost and each direction, some cap and some rational \(\lambda>1\) give at least \(\lambda^n\) extendible prefixes at infinitely many lengths \(n\). Indeed the negation of (c) gives such a subset with all tests failing. For each failure there are a cap and a \(\delta>0\) with \(1+N_{i,n}\ge 2^{\delta n}\) infinitely often. Choose a rational \(1<\lambda<2^{\delta/2}\). When \(\delta n\ge 2\) we have \(2^{\delta n}\ge 2\lambda^n\), which absorbs the extra one. Neither the cap nor \(\lambda\) needs to be uniform.
 
 
-{\color{pine}\bfseries Theorem B.} For each positive integer \(K\) there is an acyclic Borel directed graph of in-degree and out-degree at most two without eventual ranks, in which every vertex starts at most
+{\leavevmode\color{pine}\bfseries Theorem B.} For each positive integer \(K\) there is an acyclic Borel directed graph of in-degree and out-degree at most two without eventual ranks, in which every vertex starts at most
 \[
                              2^{\lceil n/K\rceil}                   \tag{3}
 \]
@@ -163,7 +163,7 @@ We use the finite-section case of Lusin--Novikov [T] to list neighbors by counta
 \addcontentsline{toc}{section}{2. Costs and ranks}
 
 
-{\color{pine}\bfseries Lemma 1.} On any Borel domain with the induced graph, eventual ranks in a fixed direction exist exactly when some Borel cost is unbounded on every infinite path in that direction.
+{\leavevmode\color{pine}\bfseries Lemma 1.} On any Borel domain with the induced graph, eventual ranks in a fixed direction exist exactly when some Borel cost is unbounded on every infinite path in that direction.
 
 
 \textbf{Proof.} Fix the direction. Given ranks, take the least positive time \(w(x)\) from which every outgoing edge at \(x\) has a strict increase at every later time. This is a finite Borel function by the neighbor enumeration and (1). A path with \(w\le i\) throughout would increase strictly forever in the finite range at time \(i\).
@@ -193,10 +193,10 @@ In particular, the ranks in Theorem A can always be taken in \([-m(m+1),0]\) at 
 We first give a way to mark a sparse subset of prescribed vertices along the rays of a single Borel map. Different rays can merge.
 
 
-{\color{pine}\bfseries Lemma 2.} Let \(P:Y\to Y\) be Borel on a standard Borel space, with no repeated vertex on any forward ray and at most \(d\) preimages per vertex. Given \(L\ge2\), there is an integer \(J=J(d,L)\) such that for any Borel \(S\subseteq Y\) there is a Borel \(M\subseteq S\) with the following properties.
+{\leavevmode\color{pine}\bfseries Lemma 2.} Let \(P:Y\to Y\) be Borel on a standard Borel space, with no repeated vertex on any forward ray and at most \(d\) preimages per vertex. Given \(L\ge2\), there is an integer \(J=J(d,L)\) such that for any Borel \(S\subseteq Y\) there is a Borel \(M\subseteq S\) with the following properties.
 
 
-{\color{pine}\bfseries (i)} From every point of \(S\), some vertex at offsets \(0,\ldots,J\) along \(P\) lies in \(M\).
+{\leavevmode\color{pine}\bfseries (i)} From every point of \(S\), some vertex at offsets \(0,\ldots,J\) along \(P\) lies in \(M\).
 
 
 \textbf{(ii)} Every segment of \(n\) consecutive vertices along \(P\) contains at most \(n/L+2\) points of \(M\).
@@ -299,7 +299,7 @@ This is a finite positive Borel integer, using only finitely many caps and succe
 \addcontentsline{toc}{section}{4. One cost that every infinite path must exceed}
 
 
-{\color{pine}\bfseries Proposition 3.} If (2) holds throughout a Borel domain for one cost and one direction, there is a Borel cost on that domain unbounded on every infinite path in that direction. In particular it admits eventual ranks in that direction.
+{\leavevmode\color{pine}\bfseries Proposition 3.} If (2) holds throughout a Borel domain for one cost and one direction, there is a Borel cost on that domain unbounded on every infinite path in that direction. In particular it admits eventual ranks in that direction.
 
 
 \textbf{Proof.} Continue with the notation of Section 3. Starting with \(U_0=\varnothing\), at step \(i\) use Lemma 2 for \(P_i\) on \(D_i\), with spacing \(L_i\) and available set
@@ -410,7 +410,7 @@ We prove (c) implies (a) in Theorem A. A task is a pair consisting of a listed c
 Write \(P_q(x,A)\) when task \(q\) passes (2) at \(x\) inside \(A\). We use the same formula off \(A\), where all counts vanish.
 
 
-{\color{pine}\bfseries Lemma 4.} For Borel \(A\) the predicate \(P_q(x,A)\) is Borel in \(x\). If \(D\subseteq A\), success inside \(A\) implies success inside \(D\). For an edge \(x\to_\sigma y\) of the chosen direction with \(x\in A\),
+{\leavevmode\color{pine}\bfseries Lemma 4.} For Borel \(A\) the predicate \(P_q(x,A)\) is Borel in \(x\). If \(D\subseteq A\), success inside \(A\) implies success inside \(D\). For an edge \(x\to_\sigma y\) of the chosen direction with \(x\in A\),
 \[
              P_q(x,A)\ \Longrightarrow\ P_q(y,A).                   \tag{9}
 \]
@@ -445,7 +445,7 @@ Equivalently \(x\in K_\xi\) just when each task fails there in every \(K_\beta\)
 We first prove a general fact allowing countably many requests for witnesses at one parameter value. A request can introduce finitely many further requirements. Think of a requirement as saying that a vertex must belong to a set, that a path must continue, or that a test must fail.
 
 
-{\color{pine}\bfseries Lemma 5.} Let \(J\) be a countable set of requirements with a distinguished member \(a_0\). For \(a\in J\), \(n\in\mathbb N\) and finite \(U\subseteq J\), let \(R(a,n,U,x)\) be Borel in the parameter \(x\) of a standard Borel space. It says that \(U\) answers request \(n\) of \(a\) at \(x\). Suppose for every countable ordinal \(\xi\) we have sets \(F_\xi(x)\subseteq J\) with these properties.
+{\leavevmode\color{pine}\bfseries Lemma 5.} Let \(J\) be a countable set of requirements with a distinguished member \(a_0\). For \(a\in J\), \(n\in\mathbb N\) and finite \(U\subseteq J\), let \(R(a,n,U,x)\) be Borel in the parameter \(x\) of a standard Borel space. It says that \(U\) answers request \(n\) of \(a\) at \(x\). Suppose for every countable ordinal \(\xi\) we have sets \(F_\xi(x)\subseteq J\) with these properties.
 
 
 
@@ -477,7 +477,7 @@ Take \(S\) to be the union of the increasing finite sets and \(x\) the sequence 
 This also gives the familiar boundedness assertion for trees [M]. In a Borel family of well-founded rooted trees on a countable alphabet, all root ranks are strictly below one countable ordinal. Indeed let requirements be node names, with the root distinguished and missing names isolated. The rank of a node is the supremum over its children of the child's rank plus one, with zero at a leaf. Use \(F_\xi\) for nodes of rank at least \(\xi\). Every request asks for a child in the answer set. A node of rank at least \(\xi+1\) has a child of rank at least \(\xi\). Without a uniform bound, Lemma 5 would therefore give one tree and a set containing its root in which every node has a child. A node of least rank in the set rules this out.
 
 
-{\color{pine}\bfseries Lemma 6.} Under condition (c), \(K_\eta=\varnothing\) for some countable \(\eta\).
+{\leavevmode\color{pine}\bfseries Lemma 6.} Under condition (c), \(K_\eta=\varnothing\) for some countable \(\eta\).
 
 
 \textbf{Proof.} Suppose instead every countable stage is nonempty. Use \(x\in X\) as the parameter of Lemma 5. Name the points of its component by finite strings of neighbor indices for the undirected graph, making an undefined step stay put. The empty string names \(x\). Each name evaluates Borelly in \(x\), and every neighbor of a named vertex has a name. We allow different names for the same point.
@@ -553,7 +553,7 @@ Here is an obstruction to eventual ranks that persists when each edge is replace
 \addcontentsline{toc}{subsection}{6.1. A balanced level set}
 
 
-{\color{pine}\bfseries Lemma 7.} Let \(T_0,T_1\) preserve a probability \(\mu\), and let \(u\) be a measurable integer function. Put
+{\leavevmode\color{pine}\bfseries Lemma 7.} Let \(T_0,T_1\) preserve a probability \(\mu\), and let \(u\) be a measurable integer function. Put
 \[
          \delta=\max_{b=0,1}\mu\{x:u(T_bx)\le u(x)\}.
 \]
@@ -584,7 +584,7 @@ Let \(\Gamma\) be the free group on \(s_0,s_1\). Use the interval shift on \([0,
 The free part \(X_*\) in each case is invariant Borel and conull. For the interval shift, being fixed by a given nonidentity element forces equality of two distinct coordinates, a null event. For the binary shift and \(g\ne 1\), choose \(n\) disjoint pairs \(a,ga\), each time avoiding only finitely many values for \(a\). A fixed point has equal bits in each pair. This event has probability \(2^{-n}\) by independence for every \(n\). Take the countable union of the fixed point sets over \(g\ne1\).
 
 
-{\color{pine}\bfseries Lemma 8.} On either free part, for every measurable \(R\subseteq X_*\), writing \(p=\mu(R)\), one has
+{\leavevmode\color{pine}\bfseries Lemma 8.} On either free part, for every measurable \(R\subseteq X_*\), writing \(p=\mu(R)\), one has
 \[
        \max_{b=0,1}\mu(T_b^{-1}R\triangle R)
                                \ge (2-\sqrt3)p(1-p).                \tag{12}
@@ -681,7 +681,7 @@ Consider a group generated by \(t,a\) with a homomorphism to \(\mathbb Z\) givin
 Their graph has at most two successors and two predecessors, and a nonempty forward path cannot return to its start because its group word has positive height. Its components are the orbits since \(a=t^{-1}(ta)\). Theorem A therefore applies directly to these two inequalities.
 
 
-{\color{pine}\bfseries Corollary 9.} Suppose a nonempty countable list of costs is given. At every point with two distinct successors, suppose there is one listed cost and one of the two outgoing edges such that, for every cap, the extendible prefixes starting with that edge have subexponential growth in the whole space. Then there are eventual ranks for the two moves.
+{\leavevmode\color{pine}\bfseries Corollary 9.} Suppose a nonempty countable list of costs is given. At every point with two distinct successors, suppose there is one listed cost and one of the two outgoing edges such that, for every cap, the extendible prefixes starting with that edge have subexponential growth in the whole space. Then there are eventual ranks for the two moves.
 
 
 \textbf{Proof.} Let \(A\) be a nonempty subset of one orbit. If no point of \(A\) has two successors in \(A\), at most one forward path of each length is possible inside \(A\). Otherwise take such a point \(x\), and let \(y\) be the successor on its chosen edge. At any cap \(i\), prepend \(x\) to the extendible paths from \(y\) inside \(A\). These give distinct extendible paths at cap \(\max(i,w(x))\) through the chosen edge, with length increased by one. The bound there gives (2) at \(y\) for every cap with the same cost. Apply Theorem A. \(\square\)
@@ -699,7 +699,7 @@ The same proof works on a locally finite acyclic directed graph if, at each poin
 A Borel equivalence relation is hyperfinite if it is an increasing union of Borel equivalence relations with finite classes. We compare this property of the component relation with (1).
 
 
-{\color{pine}\bfseries Proposition 10.} Hyperfiniteness of the component relation implies eventual ranks for an acyclic locally finite Borel directed graph. It suffices even to have an increasing sequence of finite-class Borel equivalence relations covering the edges. The converse fails even on a graph with no two-edge directed paths.
+{\leavevmode\color{pine}\bfseries Proposition 10.} Hyperfiniteness of the component relation implies eventual ranks for an acyclic locally finite Borel directed graph. It suffices even to have an increasing sequence of finite-class Borel equivalence relations covering the edges. The converse fails even on a graph with no two-edge directed paths.
 
 
 \textbf{Proof.} A hyperfinite exhaustion of the components covers all edges. Given only such a cover \(E_n\), let \(w(x)\) be the first stage at which every outgoing neighbor lies in \(E_n[x]\). This is finite and Borel by the finite neighbor search. On a path with \(w\le i\) all consecutive vertices are \(E_i\)-equivalent. A path inside a finite class cannot be infinite since acyclicity rules out repeated vertices. Apply Lemma 1.

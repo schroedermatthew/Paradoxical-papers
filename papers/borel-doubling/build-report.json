@@ -2,7 +2,7 @@
   "source": "PAPER.md",
   "html_output": "offlinepaper.html",
   "latex_output": "latex/main.tex",
-  "built_at_utc": "2026-12-31T08:02:13.675725+00:00",
+  "built_at_utc": "2026-12-31T20:55:49.726781+00:00",
   "status": "passed",
   "math_syntax_errors": [],
   "pdf_compiled": true,
@@ -108,7 +108,7 @@
   "latex_compiled": true,
   "latex_sections_follow_source_numbering": true,
   "html_sha256": "76eb5b0968f77ff33ee447942e0a7b3268f8250b6a2d56d64d72c0997c72b6ac",
-  "latex_sha256": "a86810f69be3e3332d343507d3e95afb62539b7b07b36ac3f03d9c2b20369855",
-  "pdf_sha256": "832640fc9a4e3f9670f077f2746af8c47c8f11af80b4a45b93aa83e52618b524",
+  "latex_sha256": "51eb083fa8ab73ed15ca6fdf70ddf56ffec73184a7aa23281d70f49c8360867d",
+  "pdf_sha256": "b5b4c5e8de620e28ee3e50dd129cf56e8a31c6f8e1fbb981190b6ad861f125dd",
   "pdf_warnings": []
 }

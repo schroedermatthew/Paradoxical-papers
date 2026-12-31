@@ -103,7 +103,7 @@ def result(node):
 class PaperTex(common.TexConverter):
     def convert(self, node):
         if isinstance(node, Tag) and node.name == 'strong' and result(node.parent):
-            return '{\\color{pine}\\bfseries ' + self.children(node) + '}'
+            return '{\\leavevmode\\color{pine}\\bfseries ' + self.children(node) + '}'
         return super().convert(node)
 
 

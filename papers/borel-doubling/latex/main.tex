@@ -36,6 +36,7 @@
 \def\@oddhead{\small\sffamily\color{pine}Finite Borel doubling\hfil\thepage}%
 \let\@evenhead\@oddhead\def\@oddfoot{}\let\@evenfoot\@oddfoot}
 \makeatother
+\newcommand{\headingroom}{\par\penalty0\relax\ifdim\dimexpr\pagegoal-\pagetotal\relax<9\baselineskip\newpage\fi}
 \pagestyle{paper}
 \begin{document}
 \thispagestyle{empty}
@@ -94,7 +95,7 @@ with \(g\in\Gamma\) and fixed input and output labels \(a,b\) on that piece. We 
 The action is \textbf{finitely paradoxical} on \(X\) if \(2X\preceq_B X\). More generally \(k\) copies admit \textbf{doubling} if \(2kX\preceq_B kX\). The threshold is the least positive such \(k\), or infinity if there is none.
 
 
-{\color{pine}\bfseries Theorem A (exact Borel thresholds).} For each \(n\geq2\) there is a free minimal action by homeomorphisms of \(F_\infty\), the free group on countably infinitely many generators, on a Cantor space \(K_n\) such that
+{\leavevmode\color{pine}\bfseries Theorem A (exact Borel thresholds).} For each \(n\geq2\) there is a free minimal action by homeomorphisms of \(F_\infty\), the free group on countably infinitely many generators, on a Cantor space \(K_n\) such that
 \[
  (n+1)K_n\sim_c nK_n,\qquad
  (k+1)K_n\npreceq_B kK_n\quad(1\leq k<n).
@@ -125,7 +126,7 @@ In Euclidean space a positive result holds. Li [Li26, Theorem 1.1] proves that f
 For an action by homeomorphisms and a finite symmetric generating set \(S\), join \(x\) to each distinct \(sx\), ignoring loops and repetitions. This is the \textbf{orbit graph}. Its square joins distinct points of distance at most two. A Borel perfect matching is a Borel partition into adjacent pairs. A map has radius at most \(R\) if it moves each point at most \(R\) graph steps. For Borel maps this is equivalent to using words of length at most \(R\) on a finite Borel partition. Take the first word giving the required image.
 
 
-{\color{pine}\bfseries Theorem B (pairing every point).} Let a finitely generated group act by homeomorphisms on a nonempty compact metrizable space \(K\) without an invariant Borel probability. Fix any finite symmetric generating set.
+{\leavevmode\color{pine}\bfseries Theorem B (pairing every point).} Let a finitely generated group act by homeomorphisms on a nonempty compact metrizable space \(K\) without an invariant Borel probability. Fix any finite symmetric generating set.
 
 
 (a) The square of the orbit graph has a Borel perfect matching on the whole space. If \(K\) is zero-dimensional the word carrying each point to its partner can be chosen of Baire class one, that is, a pointwise limit of continuous choices of words.
@@ -143,7 +144,7 @@ The conclusions of (a) and (c) hold for a countable group with a suitable finite
 A \textbf{finite Borel compression} is a Borel injection of the space into itself given by finitely many group moves whose omitted set meets every orbit. A set meeting every orbit is a \textbf{complete section}. A packing of two copies into one gives a compression on restricting to the first copy. The image of the second contains a point from every orbit. A matching leaves no point unused.
 
 
-{\color{pine}\bfseries Theorem C (the compression tests).} For Borel actions with a finite symmetric generating set, finite Borel compression is equivalent to a Borel partition into one-sided infinite simple rays with a uniform bound on successive distances. For the two test actions of Theorem A let \(r_X,r_{\mathcal T}\) be their least compression radii, allowing infinity. Then
+{\leavevmode\color{pine}\bfseries Theorem C (the compression tests).} For Borel actions with a finite symmetric generating set, finite Borel compression is equivalent to a Borel partition into one-sided infinite simple rays with a uniform bound on successive distances. For the two test actions of Theorem A let \(r_X,r_{\mathcal T}\) be their least compression radii, allowing infinity. Then
 \[
  3\le r_X\le r_{\mathcal T}\le2r_X,\qquad r_X\ge4\quad(n\ge3).
 \]
@@ -176,6 +177,7 @@ Sections 11--15 treat the possible omissions of a compression. In particular, on
 
 
 
+\headingroom
 \hypertarget{2-what-the-absence-of-a-probability-buys}{}
 \section*{2. What the absence of a probability buys}
 \addcontentsline{toc}{section}{2. What the absence of a probability buys}
@@ -243,7 +245,7 @@ K. Slutsky uses the same separation of convex sets in his solution of the Borel 
 An action on \(K\) is topologically amenable if for each finite \(E\subseteq\Gamma\) and each \(\delta>0\) there is a continuous choice of probabilities \(p_x\in\ell^1(\Gamma)\) with \(\|p_{gx}-g p_x\|_1<\delta\) for all \(g\in E,x\in K\). Here the group translates the probabilities on the left.
 
 
-{\color{pine}\bfseries Proposition 1.} Suppose the compact action of Section 2.2 is topologically amenable. Then \(K\sim_B mK\) for every \(m\ge2\), with one piece of \(K\) an \(F_\sigma\) and the others \(G_\delta\). Keep topological amenability but allow an invariant probability. If \(B\subseteq K\) is Borel and \(nB\sim_B(n+1)B\) for some \(n\), then \(B\sim_B mB\) for every \(m\ge2\).
+{\leavevmode\color{pine}\bfseries Proposition 1.} Suppose the compact action of Section 2.2 is topologically amenable. Then \(K\sim_B mK\) for every \(m\ge2\), with one piece of \(K\) an \(F_\sigma\) and the others \(G_\delta\). Keep topological amenability but allow an invariant probability. If \(B\subseteq K\) is Borel and \(nB\sim_B(n+1)B\) for some \(n\), then \(B\sim_B mB\) for every \(m\ge2\).
 
 
 \textbf{Proof.} Let \(\mathcal A\) be a countable family of Borel subsets of \(K\) containing a base of open sets. Include all translates. Map each point \(p\) to the pair \(e(p)\) consisting of \(p\) and its membership bits for these sets. In \(K\times\{0,1\}^{\mathcal A}\) take \(X\) to be the closure of this graph. It is nonempty, compact and metrizable. The diagonal action on the first coordinate and on the indices of the bits leaves \(X\) invariant. The maps \(e\) and the first projection \(\pi\) commute with the actions.
@@ -483,6 +485,7 @@ Part (iii) asks for a finite-piece Borel injection of the space into itself miss
 
 
 
+\headingroom
 \hypertarget{4-two-universal-tests-for-compression}{}
 \section*{4. Two universal tests for compression}
 \addcontentsline{toc}{section}{4. Two universal tests for compression}
@@ -715,6 +718,7 @@ These choices are made successively. The target \(P_j\) involves only earlier le
 
 
 
+\headingroom
 \hypertarget{6-forcing-the-play-to-be-free}{}
 \section*{6. Forcing the play to be free}
 \addcontentsline{toc}{section}{6. Forcing the play to be free}
@@ -868,6 +872,7 @@ To see the sign explicitly, replace minus the sum over blank slots by plus the s
 
 
 
+\headingroom
 \hypertarget{7-the-threshold-survives}{}
 \section*{7. The threshold survives}
 \addcontentsline{toc}{section}{7. The threshold survives}
@@ -1052,6 +1057,7 @@ Consequently the unit of \(C(K_n)\rtimes_r F_\infty\) is properly infinite for e
 
 
 
+\headingroom
 \hypertarget{8-pairing-in-two-steps}{}
 \section*{8. Pairing in two steps}
 \addcontentsline{toc}{section}{8. Pairing in two steps}
@@ -1181,6 +1187,7 @@ The partitions can also be made compatible under divisibility if we allow a diff
 
 
 
+\headingroom
 \hypertarget{9-infinite-orbits-and-arbitrarily-long-lists}{}
 \section*{9. Infinite orbits and arbitrarily long lists}
 \addcontentsline{toc}{section}{9. Infinite orbits and arbitrarily long lists}
@@ -1462,7 +1469,7 @@ For each \(y\in D\), at least one \(g^{-1}y\) with \(g\in S\) is a point of disc
 Give each orbit the graph distance for the generators \(\sigma_c\). For a complete section \(A\), let \(d_A(x)\) be the shortest length of a word moving \(x\) into \(A\). In \(X_n\), \(d_A(x_v)\) is the tree distance from \(v\) to the nearest vertex whose rooted type belongs to \(A\). Every word lifts to a walk and every tree path reads as a word, even if different vertices have the same rooted type.
 
 
-{\color{pine}\bfseries Theorem 2 (distance to omissions).} Let \(F\) be a finite Borel compression of \(Y=X_n\) or \(\mathcal T_n\), with omitted set \(D\). There are \(x_*\in Y\) and an integer \(C\) such that for every sequence of nonnegative integers \(a_0,a_1,\ldots\) with
+{\leavevmode\color{pine}\bfseries Theorem 2 (distance to omissions).} Let \(F\) be a finite Borel compression of \(Y=X_n\) or \(\mathcal T_n\), with omitted set \(D\). There are \(x_*\in Y\) and an integer \(C\) such that for every sequence of nonnegative integers \(a_0,a_1,\ldots\) with
 \[
              a_0=0,\qquad |a_{j+1}-a_j|\le1,
 \]
@@ -1611,6 +1618,7 @@ All these restrictions are necessary for a finite Borel compression. The coverin
 
 
 
+\headingroom
 \hypertarget{13-growth-and-the-exceptional-set}{}
 \section*{13. Growth and the exceptional set}
 \addcontentsline{toc}{section}{13. Growth and the exceptional set}
@@ -1643,7 +1651,7 @@ Choose the incoming colors first, taking up to two positive values at \(t\) and 
 \addcontentsline{toc}{subsection}{13.2. Growth of a complete section}
 
 
-{\color{pine}\bfseries Proposition 3.} Let \(A\) be any Borel complete section of \(X_n\) or \(\mathcal T_n\). Put \(q=2n\). For every positive summable sequence \((w_r)_{r\ge1}\) there is a point \(x_*\) such that, for some \(c>0\),
+{\leavevmode\color{pine}\bfseries Proposition 3.} Let \(A\) be any Borel complete section of \(X_n\) or \(\mathcal T_n\). Put \(q=2n\). For every positive summable sequence \((w_r)_{r\ge1}\) there is a point \(x_*\) such that, for some \(c>0\),
 \[
     |B_r(x_*)\cap A|\ge c\,w_r q^r\quad(r\text{ sufficiently large}),\qquad
     \lim_{r\to\infty}|B_r(x_*)\cap A|^{1/r}=q.
@@ -1690,7 +1698,7 @@ For arrays use the inverse image of \(A\) under \(\Phi\), pulling the injection 
 For \(Y=X_n\) or \(\mathcal T_n\), \(n\ge2\), call a compression of \emph{radius at most \(r\)} one whose moves have word length at most \(r\). We allow the identity.
 
 
-{\color{pine}\bfseries Proposition 4.} There is an invariant comeager \(G_\delta\) set \(C\subseteq Y\) on which two copies of \(C\) can be mapped bijectively onto \(C\) by single generators on finitely many relatively clopen pieces. The complement \(M=Y\setminus C\) is a dense meager \(F_\sigma\) set. For every \(r\ge1\), \(Y\) has a finite Borel compression of radius at most \(r\) if and only if \(M\) does.
+{\leavevmode\color{pine}\bfseries Proposition 4.} There is an invariant comeager \(G_\delta\) set \(C\subseteq Y\) on which two copies of \(C\) can be mapped bijectively onto \(C\) by single generators on finitely many relatively clopen pieces. The complement \(M=Y\setminus C\) is a dense meager \(F_\sigma\) set. For every \(r\ge1\), \(Y\) has a finite Borel compression of radius at most \(r\) if and only if \(M\) does.
 
 
 \textbf{Proof.} Join each point to its distinct neighbors under the generators, omitting loops. We first find an invariant comeager \(G_\delta\) set \(Z\) on which the components are regular trees of degree \(q\), where \(q=2n+1\) for \(X_n\) and \(q=4n+1\) for \(\mathcal T_n\).
@@ -1832,7 +1840,7 @@ Suppose all \(n\) incoming arrows at a vertex are good. Their flows are nonnegat
 \addcontentsline{toc}{subsection}{14.2. Successive meetings}
 
 
-{\color{pine}\bfseries Lemma 5 (successive meetings).} For any Borel selector on rooted types satisfying propagation, there is a probability space carrying a sequence \(e_0,e_1,\ldots\) of consecutive good selected arrows in completed physical trees. For each realization these arrows lie on one directed path in a single tree. At level \(j+1\), all \(n\) incoming arrows to the tail of \(e_{j+1}\) are selected and good. They can be indexed starting with \(e_j\) so each has the same law as \(e_j\) for any Borel observation of the rooted colored edge. No independence is asserted. In particular
+{\leavevmode\color{pine}\bfseries Lemma 5 (successive meetings).} For any Borel selector on rooted types satisfying propagation, there is a probability space carrying a sequence \(e_0,e_1,\ldots\) of consecutive good selected arrows in completed physical trees. For each realization these arrows lie on one directed path in a single tree. At level \(j+1\), all \(n\) incoming arrows to the tail of \(e_{j+1}\) are selected and good. They can be indexed starting with \(e_j\) so each has the same law as \(e_j\) for any Borel observation of the rooted colored edge. No independence is asserted. In particular
 \[
                             \Pr[p(e_j)>0]\longrightarrow 1.
 \]
@@ -1929,6 +1937,7 @@ A path with only zero selected flows would decrease the nonnegative integer dist
 
 
 
+\headingroom
 \hypertarget{15-how-far-must-a-compression-move-points}{}
 \section*{15. How far must a compression move points?}
 \addcontentsline{toc}{section}{15. How far must a compression move points?}
@@ -2155,7 +2164,7 @@ For the rest of this argument use the exchanged paths of Section 15.3. Put all w
 \textbf{Mark} a vertex if both inputs are positive, one carries a last arrival and a middle arrival on the other takes an excursion. We allow additional traversals. The mark only requires this meeting. The reversal test of Section 14 realizes the specified paths at every lift of the marked type. At depth \(r\) below \(y\) we count the \(2^r\) vertices whose directed path of length \(r\) ends at \(y\) in the actual tree. Their rooted types need not in general be distinct.
 
 
-{\color{pine}\bfseries Proposition 6 (two fifths at every depth).} Suppose \(X_2\) admits a Borel compression of radius at most three. Fix a Borel choice of words of length at most three and perform the exchanges of Section 15.3. There is a single tree \(T\) such that for every integer \(r\ge0\) some vertex \(y_r\) of \(T\) has at least
+{\leavevmode\color{pine}\bfseries Proposition 6 (two fifths at every depth).} Suppose \(X_2\) admits a Borel compression of radius at most three. Fix a Borel choice of words of length at most three and perform the exchanges of Section 15.3. There is a single tree \(T\) such that for every integer \(r\ge0\) some vertex \(y_r\) of \(T\) has at least
 \[
                        \left\lceil\frac{2\cdot 2^r}{5}\right\rceil
 \]

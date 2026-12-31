@@ -90,7 +90,7 @@ We use the terminology of Elek and Tim\'{a}r [ET, Definitions 1.1 and 7.1]. The 
 We identify a partition with its equivalence relation. A \textbf{finite relation} is a Borel subequivalence relation of \(E\) with finite classes. We never require the number of classes to be finite. A \textbf{random finite relation} \(J\) on a standard Borel probability space \((\Omega,\mathbb P)\) is a Borel subset of \(\Omega\times X\times X\) such that every section \(J^\omega\) is a finite relation. We often omit the superscript. Random sequences use a single probability space. An increasing sequence satisfies \(F_n^\omega\subseteq F_{n+1}^\omega\) for every outcome and every \(n\). We can always intersect the given equivalence relations with \(E\) without changing tests on related pairs.
 
 
-{\color{pine}\bfseries Theorem A.} The following conditions on \(G\) are equivalent.
+{\leavevmode\color{pine}\bfseries Theorem A.} The following conditions on \(G\) are equivalent.
 
 
 
@@ -162,7 +162,7 @@ For \(t\ge0\) put
 For \(u,v\ge0\) we have \(\Phi(u)-\Phi(v)=(u-v)/((1+u/2)(1+v/2))\). Thus this increasing function is at most the identity and is 1-Lipschitz.
 
 
-{\color{pine}\bfseries Lemma 1.} Given a kernel \(p\), a positive integer \(r\) and \(\eta>0\), there is a random finite relation \(J\) such that
+{\leavevmode\color{pine}\bfseries Lemma 1.} Given a kernel \(p\), a positive integer \(r\) and \(\eta>0\), there is a random finite relation \(J\) such that
 \[
    \mathbb P[(x,y)\notin J]
        \le \Phi(\partial p(x,y))+\eta
@@ -288,7 +288,7 @@ There is a parallel problem for partitions. Let \(b_B(r,D)\) be the infimum, ove
 For a finite nonempty \(Y\), let \(b_Y(r,D)\) be the corresponding minimum over probability distributions on partitions of \(Y\) into sets of diameter at most \(D\). All distances are measured in \(X\). The extrema in the finite problems exist by compactness of finite products of probability simplices.
 
 
-{\color{pine}\bfseries Theorem B.} If \(E\) is u-amenable for \(d\), then for all positive integers \(r,S,D\),
+{\leavevmode\color{pine}\bfseries Theorem B.} If \(E\) is u-amenable for \(d\), then for all positive integers \(r,S,D\),
 \[
  \begin{aligned}
         a_B(r,S)&=a(r,S)=\sup_Y a_Y(r,S),\\
@@ -334,7 +334,7 @@ Take the countable product of these laws independently of \(J\). For each class 
 For bounded-degree graphs we use the probability-row formulation of combinatorial Property A, namely \(\inf_S a(1,S)=0\). Summing along paths gives the corresponding assertion at every fixed test radius. By definition \(\inf_S a_B(1,S)=0\) means uniform Borel amenability.
 
 
-{\color{pine}\bfseries Corollary 2.} A bounded-degree Borel graph is uniformly Borel amenable if and only if it is strictly Borel amenable and has Property A.
+{\leavevmode\color{pine}\bfseries Corollary 2.} A bounded-degree Borel graph is uniformly Borel amenable if and only if it is strictly Borel amenable and has Property A.
 
 
 \textbf{Proof.} Uniform Borel amenability gives both conditions by dropping, respectively, the support constraint and the measurability constraint. Under strict Borel amenability, Theorem B gives equality of the two infima at each support radius. Property A makes their infimum over the radii zero. \(\square\)
@@ -352,7 +352,7 @@ Compare [ET, Proposition 7.1], where finitely many Borel packings give a coverin
 The following inequalities do not require amenability. They also give a finite sampling version when a common support radius is available.
 
 
-{\color{pine}\bfseries Proposition 3.} Under the metric assumptions of Section 2,
+{\leavevmode\color{pine}\bfseries Proposition 3.} Under the metric assumptions of Section 2,
 \[
  \begin{aligned}
         a_B(r,D)&\le 2b_B(r,D),\\
@@ -410,7 +410,7 @@ Let \(E\) now be any countable Borel equivalence relation on a nonempty standard
 Choose a metric \(d\) as in Section 2 with finite-distance relation \(E\). By Lusin--Novikov list the class of each point Borelly, allowing repetitions and filling missing entries with the point itself. Charge a move from \(x\) to a distinct class member \(y\) the larger of the first positive index at which \(x\) lists \(y\) and the first at which \(y\) lists \(x\). Use minimum total path cost, with the empty path allowed and infinite distance between classes. The cost is symmetric. For each bound the path test is Borel by searching over finite strings of indices. Radius-zero balls have size one. If radius-\(n\) balls have size at most \(M\), a radius-\((n+1)\) ball is contained in the union of the radius-\(n\) ball at its center and those at the first \(n+1\) listed points. Indeed every first step costs at least one. Thus \((n+2)M\) is a uniform bound at the next radius.
 
 
-{\color{pine}\bfseries Proposition 4.} Borel amenability of \(E\) is equivalent to the existence of a sequence of random finite relations \(J_n\) with
+{\leavevmode\color{pine}\bfseries Proposition 4.} Borel amenability of \(E\) is equivalent to the existence of a sequence of random finite relations \(J_n\) with
 \[
                  \mathbb P[(x,y)\notin J_n]\longrightarrow 0
                            \qquad(xEy).
@@ -457,7 +457,7 @@ Given a sequence \(p_j\), \(j\ge1\), witnessing Borel amenability, define \(f_p(
 This is finite since the ball is finite, and Borel by countable tests.
 
 
-{\color{pine}\bfseries Theorem C.} The following statements are equivalent.
+{\leavevmode\color{pine}\bfseries Theorem C.} The following statements are equivalent.
 
 
 
@@ -507,7 +507,7 @@ The criterion is independent of the auxiliary metric, by condition 1. Under u-am
 The converse from partitions to kernels uses joint measurability in (6). The following example also shows why the hypothesis of Theorem B matters. We first construct a gap between finite and Borel optimization. Then we show what can go wrong if one allows an arbitrary probability space, Borel relations at each outcome and measurable events for individual pairs.
 
 
-{\color{pine}\bfseries Example 5.} There is a four-regular Borel forest for which, for every \(n\ge1\),
+{\leavevmode\color{pine}\bfseries Example 5.} There is a four-regular Borel forest for which, for every \(n\ge1\),
 \[
    \sup_Y b_Y(1,2^{n+1})\le 2^{-n},
    \qquad b_B(1,2^{n+1})\ge 1/2.

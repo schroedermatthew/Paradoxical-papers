@@ -144,7 +144,7 @@ These are right Reiter probabilities. Write \(m_{j,x}\) for the image of \(\mu_j
 \]
 Then the conclusion of Theorem B holds. In particular Borel non-domination suffices for hyperfiniteness in this case.
 
-**Proof.** Here are the details of the passage from (5) to condition 3 on countably many pieces, following Bounding, Section 2.1. For each \(i\), positive rational \(\beta\) and positive integer \(N\), let \(Y\) consist of the points where the maximum in (5) is at least \(\beta\) for every \(j\ge N\). These sets are Borel by finite sample tests and cover \(X\). The lower limit in (5) is constant on an orbit, since changing \(x\) to \(hx\) changes every class mass by at most the displayed translation error.
+**Proof.** Here are the details of the passage from (5) to condition 3 on countably many pieces. For each \(i\), positive rational \(\beta\) and positive integer \(N\), let \(Y\) consist of the points where the maximum in (5) is at least \(\beta\) for every \(j\ge N\). These sets are Borel by finite sample tests and cover \(X\). The lower limit in (5) is constant on an orbit, since changing \(x\) to \(hx\) changes every class mass by at most the displayed translation error.
 
 Fix a nonempty piece \(Y\) and choose an integer \(q\ge1\) with \(1/(q+1)<\beta\). For radius \(r\), choose \(j\ge N\) so late that the error for every \(h\) of length at most \(r\) is strictly less than \(\beta-1/(q+1)\). At \(y\in Y\) take \(p(y)=gy\) from the first sample address \(g\) naming a maximizing \(K_i\)-class. This is Borel and has finite fibers since only finitely many group moves are used.
 

@@ -2,13 +2,13 @@
   "source": "PAPER.md",
   "html_output": "offlinepaper.html",
   "latex_output": "latex/main.tex",
-  "built_at_utc": "2026-12-31T07:58:07.271461+00:00",
+  "built_at_utc": "2026-12-31T20:23:11.296877+00:00",
   "status": "passed",
   "math_syntax_errors": [],
   "pdf_compiled": true,
-  "source_sha256": "ac65ffbf3ce2c132401f9d9745090229010c45d629a94d42c6026dae0603179f",
-  "expected_math_count": 4576,
-  "inline_math_count": 4457,
+  "source_sha256": "cc4bb6b2965cae0cc59ffcb9be161a385c33e1ff0990f9b6a582e217c619f8b8",
+  "expected_math_count": 4574,
+  "inline_math_count": 4455,
   "display_math_count": 119,
   "source_math_delimiters_consumed": true,
   "math_locations": [
@@ -22873,16 +22873,6 @@
       "display": false
     },
     {
-      "line": 1610,
-      "column": 753,
-      "display": false
-    },
-    {
-      "line": 1610,
-      "column": 809,
-      "display": false
-    },
-    {
       "line": 1640,
       "column": 122,
       "display": false
@@ -22896,7 +22886,7 @@
   "non_ascii_math_characters": [],
   "math_syntax_check": "passed: local KaTeX strict rendering",
   "katex_version": "0.18.7",
-  "mathml_expressions": 4576,
+  "mathml_expressions": 4574,
   "heading_ids": {
     "comparison-and-orbit-equivalence-for-actions-of-amenable-groups": "Comparison and Orbit Equivalence for Actions of Amenable Groups",
     "abstract": "Abstract",
@@ -22954,14 +22944,14 @@
   "runtime_scripts": false,
   "external_stylesheets": false,
   "browser_layout_verified": false,
-  "latex_inline_math_count": 4457,
+  "latex_inline_math_count": 4455,
   "latex_display_math_count": 119,
   "latex_math_preserved_verbatim": true,
   "latex_compiled": true,
   "latex_sections_follow_source_numbering": true,
-  "html_sha256": "7ec7b1e4e3a6cf8648019afe164186ed25237f272097391423647e74bb97cc7a",
-  "latex_sha256": "7f700e6fe04dc9c05c06a41c77ed2acd5ad1c1d19b4bfb65dcc6ed444719d7b6",
-  "pdf_sha256": "aff9b3ac4a11a743f33ba3b8452895a8e1cec6868b00daca371bb286c2f0444c",
+  "html_sha256": "7185f29bff2e9604c7cb8c5980d38e92a05b6cc68fa166d4c6fe91b1679f9a16",
+  "latex_sha256": "cbe23325018e09f57834d46bd9541fe1b29a1443cdadd2fb32e9ba40fb4ec227",
+  "pdf_sha256": "11b4006fccbca70f5d9a8d0625cd6dbdb39e54940b62057e731773f7d25e9cae",
   "pdf_warnings": [],
   "latex_passes": 2,
   "pdf_output": "Actions-of-amenable-groups.pdf",

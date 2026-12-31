@@ -36,6 +36,7 @@
 \def\@oddhead{\small\sffamily\color{pine}Matching spectra with an invariant probability\hfil\thepage}%
 \let\@evenhead\@oddhead\def\@oddfoot{}\let\@evenfoot\@oddfoot}
 \makeatother
+\newcommand{\headingroom}{\par\penalty0\relax\ifdim\dimexpr\pagegoal-\pagetotal\relax<9\baselineskip\newpage\fi}
 \pagestyle{paper}
 \begin{document}
 \thispagestyle{empty}
@@ -121,7 +122,7 @@ An additive submonoid of \(\mathbb N_0\) contains zero and is closed under addit
 \addcontentsline{toc}{subsection}{1.2. The classification}
 
 
-{\color{pine}\bfseries Theorem A (invariant classification).} For minimal forests as in \S{}1.1 with an invariant probability the possible spectra are exactly
+{\leavevmode\color{pine}\bfseries Theorem A (invariant classification).} For minimal forests as in \S{}1.1 with an invariant probability the possible spectra are exactly
 \[
  C=C_0=C_1=M,\qquad B_0=T_0,\qquad B_1=T_1,\qquad B=T_0\cap T_1,
 \]
@@ -137,10 +138,10 @@ Every such triple is realized with \(d+1\) colors. In this realization all Borel
 Here Baire class one means a pointwise limit of continuous maps to the finite discrete instruction set. The approximating maps need not themselves define matchings. With just \(d\) colors any one color would match everyone. Thus the color bound is sharp whenever \(1\notin M\).
 
 
-{\color{pine}\bfseries Corollary B.} The same classification holds if minimality is dropped and the invariant probability is required to have full support.
+{\leavevmode\color{pine}\bfseries Corollary B.} The same classification holds if minimality is dropped and the invariant probability is required to have full support.
 
 
-{\color{pine}\bfseries Corollary C (discarding a null set).} For the forest and probability constructed in Theorem A let \(q=\gcd T_0=\gcd T_1\). On {\color{pine}\bfseries every} invariant conull Borel subset of \(V\), all three Borel spectra are contained in \(q\mathbb N_0\). There is {\color{pine}\bfseries one} invariant dense conull \(G_\delta\) on which all three equal \(q\mathbb N_0\). On that set each multiple of \(q\) admits a perfect matching with relatively clopen instructions.
+{\leavevmode\color{pine}\bfseries Corollary C (discarding a null set).} For the forest and probability constructed in Theorem A let \(q=\gcd T_0=\gcd T_1\). On {\leavevmode\color{pine}\bfseries every} invariant conull Borel subset of \(V\), all three Borel spectra are contained in \(q\mathbb N_0\). There is {\leavevmode\color{pine}\bfseries one} invariant dense conull \(G_\delta\) on which all three equal \(q\mathbb N_0\). On that set each multiple of \(q\) admits a perfect matching with relatively clopen instructions.
 
 
 In the opening example \(h=3\). Tripling any positive even number gives an even number at least six. Tripling a member of the right list gives a member of the left list. All multiples of four belong to both. This checks every hypothesis. Here \(q=2\), so two copies suffice for a perfect matching on the common set in Corollary C. The whole space is also invariant and conull, but two copies cannot cover its right side.
@@ -171,6 +172,7 @@ Kun and T\'{o}th [KT25, Theorems 1.1 and 1.4] prescribe the finite dimension of 
 
 
 
+\headingroom
 \hypertarget{2-necessary-conditions-and-a-reduction}{}
 \section*{2. Necessary conditions and a reduction}
 \addcontentsline{toc}{section}{2. Necessary conditions and a reduction}
@@ -214,7 +216,7 @@ Sum the measures of the domains and ranges of the colors. Each side is counted \
 \addcontentsline{toc}{subsection}{2.3. A common divisor and two finite sets}
 
 
-{\color{pine}\bfseries Lemma 1.} Under the hypotheses on the three monoids in Theorem A we have
+{\leavevmode\color{pine}\bfseries Lemma 1.} Under the hypotheses on the three monoids in Theorem A we have
 \[
  q=\gcd T_0=\gcd T_1,\qquad q\mid d,\qquad
  E_s=q\mathbb N_0\setminus T_s\ \text{finite}.
@@ -253,7 +255,7 @@ A list of \(d\) vectors is \textbf{full} if it sums to \(\mathbf w\). It is \tex
 \addcontentsline{toc}{subsection}{3.1. Reading an integer from a table}
 
 
-{\color{pine}\bfseries Lemma 2.} Suppose \(f:E\to\mathbb N_0\) sums to \(k\) on every full list and to at least \(k\) on every list admissible on side \(s\). Then \(k\in T_s\). With just the block \(\mathbf g\) and the full-list equalities, \(k\in M\).
+{\leavevmode\color{pine}\bfseries Lemma 2.} Suppose \(f:E\to\mathbb N_0\) sums to \(k\) on every full list and to at least \(k\) on every list admissible on side \(s\). Then \(k\in T_s\). With just the block \(\mathbf g\) and the full-list equalities, \(k\in M\).
 
 
 \textbf{Proof.} For \(u+v\le\mathbf w\) compare the full lists beginning with \(u,v,\mathbf w-u-v\) and \(u+v,0,\mathbf w-u-v\), padding with zeros. This gives \(f(u)+f(v)=f(u+v)+f(0)\). Thus \(f(v)-f(0)\) is additive whenever the sum stays inside the box. Subtract a coordinate unit \(\mathbf e_b\) at a positive entry of \(v\) and induct on the sum of its coordinates. The induction starts at zero and gives integers \(t=f(0)\), \(\pi_b=f(\mathbf e_b)-t\) with
@@ -367,7 +369,7 @@ Finite disjoint unions of filling pairs are filling. In a clopen set meeting sev
 \addcontentsline{toc}{subsection}{4.2. A Cantor space with a minimal homeomorphism}
 
 
-{\color{pine}\bfseries Lemma 3.} There are a countable subfield \(\mathbb F\subseteq\mathbb R\), a Cantor space \(P\), a minimal homeomorphism \(\Lambda\) of \(P\), a probability \(\nu_P\) on the clopen sets of \(P\) with values in \(\mathbb F\), and charges \(\mu_P,\mu_K\) with values in \(\Gamma\), all three invariant under \(\Lambda\), such that
+{\leavevmode\color{pine}\bfseries Lemma 3.} There are a countable subfield \(\mathbb F\subseteq\mathbb R\), a Cantor space \(P\), a minimal homeomorphism \(\Lambda\) of \(P\), a probability \(\nu_P\) on the clopen sets of \(P\) with values in \(\mathbb F\), and charges \(\mu_P,\mu_K\) with values in \(\Gamma\), all three invariant under \(\Lambda\), such that
 \[
  \mu_P(P)=0,\qquad \mu_K(P)=-d\,\mathbf 1,
 \]
@@ -409,7 +411,7 @@ Fix these objects and a point \(p_*\in P\) for the rest of the paper. The homeom
 \addcontentsline{toc}{subsection}{4.3. Products}
 
 
-{\color{pine}\bfseries Lemma 4.} Let \(Y\) be a compact zero-dimensional metrizable space and \(\nu_Y\) a finitely additive function on its clopen sets with rational values, positive on every nonempty clopen set. On \(Y\times P\) let
+{\leavevmode\color{pine}\bfseries Lemma 4.} Let \(Y\) be a compact zero-dimensional metrizable space and \(\nu_Y\) a finitely additive function on its clopen sets with rational values, positive on every nonempty clopen set. On \(Y\times P\) let
 \[
  \nu=\nu_Y\otimes\nu_P,\qquad \mu=\kappa+a\,(\nu_Y\otimes\mu'),
 \]
@@ -430,7 +432,7 @@ Take \(U'=U_1\cup(B\times V')\). \(\square\)
 \addcontentsline{toc}{subsection}{4.4. Adding a matching}
 
 
-{\color{pine}\bfseries Lemma 5.} Suppose a forest on a compact zero-dimensional metrizable space is presented by finitely many named clopen matchings. Let \(A,B\) be disjoint nonempty clopen sets carrying filling pairs of equal totals. Then the homeomorphisms \(f:A\to B\) that carry one pair to the other form a nonempty completely metrizable space in the topology of uniform convergence of \(f\) and \(f^{-1}\). Those whose addition as a new matching keeps the graph a forest are dense in it. Parallel edges count as a cycle.
+{\leavevmode\color{pine}\bfseries Lemma 5.} Suppose a forest on a compact zero-dimensional metrizable space is presented by finitely many named clopen matchings. Let \(A,B\) be disjoint nonempty clopen sets carrying filling pairs of equal totals. Then the homeomorphisms \(f:A\to B\) that carry one pair to the other form a nonempty completely metrizable space in the topology of uniform convergence of \(f\) and \(f^{-1}\). Those whose addition as a new matching keeps the graph a forest are dense in it. Parallel edges count as a cycle.
 
 
 \textbf{Proof.} We give the argument of [OS26, Lemma B.1] with the extra mass constraint. The space is nonempty by rule 2 of \S{}4.1. Store a map and its inverse as a single involution interchanging \(A,B\) and fixing their complement. In the uniform metric of continuous self-maps of the compact space, the involution and the prescribed images are closed conditions. This metric controls both directions. The image of a fixed clopen eventually agrees with its image under the limit, by uniform convergence of inverses and separation from the complement. Thus preserving the pair is a closed condition and the space is complete. Name each matching by the involution that exchanges its ends and fixes the remaining points. A walk may use this letter only on the ends of that matching. A reduced walk never immediately retraces an edge. Its word gives a homeomorphism between clopen sets, by finite composition.
@@ -489,7 +491,7 @@ and one of \((\gamma_1,k)\) of the sets \(U_N(\gamma_1,k)=\{(\gamma_1,k)\}\cup\{
 and \(A_2\) the rest of \(D\).
 
 
-{\color{pine}\bfseries Lemma 6.} The following facts hold.
+{\leavevmode\color{pine}\bfseries Lemma 6.} The following facts hold.
 
 
 
@@ -584,7 +586,7 @@ and let \(\chi(r)=\beta_{r-h}+\cdots+\beta_r\) be the total weight of the blocks
 Put \(N_0=h^{2m}\), \(N_j=dh^{2m-j}\) for \(1\le j\le2m\), and \(N=\sum_jN_j\). Among the ordered full lists of \S{}6.3, let \(\pi(c,z)\) be the proportion whose first \(h\) entries form a terminal star in the cell \((c,z)\). It does not depend on \(i\).
 
 
-{\color{pine}\bfseries Proposition 7.} For \(i=0,1\) there is a Borel measure \(\nu_i\) on \(H'_i\), of total mass \(N\), with the following properties.
+{\leavevmode\color{pine}\bfseries Proposition 7.} For \(i=0,1\) there is a Borel measure \(\nu_i\) on \(H'_i\), of total mass \(N\), with the following properties.
 
 
 
@@ -603,12 +605,12 @@ Put \(N_0=h^{2m}\), \(N_j=dh^{2m-j}\) for \(1\le j\le2m\), and \(N=\sum_jN_j\). 
 Number the marks as \(r(2)=0\), \(r(2t+1)=t\), \(r(2t+2)=-t\) for \(t\ge1\), and write \(\Theta_i(c,z,n)\) for the slice at \(r(n)\).
 
 
-{\color{pine}\bfseries Corollary 8.} Put \(m_n(c,z)=\pi(c,z)\chi(r(n))\). This is the mass of \(\Theta_i(c,z,n)\) for both \(i\). It is a positive rational number, and
+{\leavevmode\color{pine}\bfseries Corollary 8.} Put \(m_n(c,z)=\pi(c,z)\chi(r(n))\). This is the mass of \(\Theta_i(c,z,n)\) for both \(i\). It is a positive rational number, and
 \[
  \sum_{n\ge2}m_n(c,z)=d\,\pi(c,z),\qquad
  \sum_{n\ge2}(2n-2)\,m_n(c,z)=\pi(c,z)\Bigl(2\chi(0)+\sum_{t\ge1}(8t+2)\chi(t)\Bigr)
 \]
-are rational. Transport \(\bar\nu_i/(d\,\pi(c,z))\) from \(\bar\Theta_i(c,z)\) to \(Q_i(c,z)\) by \(\iota\) and call the result \(\bar\nu^{(i)}_\infty\). It is a rational probability on the clopen sets of \(Q_i(c,z)\), positive on the nonempty ones. For every clopen \(V\subseteq Q_i(c,z)\) and {\color{pine}\bfseries every} \(n\ge2\) the lift of \(V\) to the slice \(n\) has mass \(m_n(c,z)\,\bar\nu^{(i)}_\infty(V)\). For every clopen \(U\subseteq\Theta_i(c,z)\) we have \(\nu_i(U)=\sum_n\nu_i(U\cap\Theta_i(c,z,n))\), and for all large \(n\) the set \(U\cap\Theta_i(c,z,n)\) is the lift of \(U\cap Q_i(c,z)\).
+are rational. Transport \(\bar\nu_i/(d\,\pi(c,z))\) from \(\bar\Theta_i(c,z)\) to \(Q_i(c,z)\) by \(\iota\) and call the result \(\bar\nu^{(i)}_\infty\). It is a rational probability on the clopen sets of \(Q_i(c,z)\), positive on the nonempty ones. For every clopen \(V\subseteq Q_i(c,z)\) and {\leavevmode\color{pine}\bfseries every} \(n\ge2\) the lift of \(V\) to the slice \(n\) has mass \(m_n(c,z)\,\bar\nu^{(i)}_\infty(V)\). For every clopen \(U\subseteq\Theta_i(c,z)\) we have \(\nu_i(U)=\sum_n\nu_i(U\cap\Theta_i(c,z,n))\), and for all large \(n\) the set \(U\cap\Theta_i(c,z,n)\) is the lift of \(U\cap Q_i(c,z)\).
 
 
 For \(d=3,4,5,6\) the bracket in the second sum is \(\tfrac{1177}{90}\), \(\tfrac{1790}{81}\), \(\tfrac{25207}{810}\), \(\tfrac{32165}{729}\). The proofs of Proposition 7 and Corollary 8 follow the four auxiliary lemmas below.
@@ -648,7 +650,7 @@ At each step the color in slot 1 is the color just used in slot \(d\) at the pre
 For an entry \((c,v)\) and \(0\le j<2m\) let \(f_j(c,v)\) be the total \(\omega_j\)-weight of forward slots at level \(j\) holding \((c,v)\). A list is counted once for each such slot. Let \(b_{j+1}(c,v)\) be the same for backward slots at level \(j+1\). For an ordered list \(F\) let \(\psi(F)\) record the colors and the last blocks of the vectors in its first \(h\) entries.
 
 
-{\color{pine}\bfseries Lemma 9.} The weights have four properties.
+{\leavevmode\color{pine}\bfseries Lemma 9.} The weights have four properties.
 
 
 
@@ -681,7 +683,7 @@ For part 4 the moves at level \(2m\) are between the two lists \(G_a(L,u^+)\) an
 \addcontentsline{toc}{subsection}{6.4. The block weights}
 
 
-{\color{pine}\bfseries Lemma 10.} We have \(\sum_k\beta_k=1\) and \(\beta_k=\beta_{-k-h}\). Hence \(\chi(-r)=\chi(r)\) and \(\sum_r\chi(r)=d\). For \(r\ge h\) we have \(\chi(r+1)=\chi(r)/9\). All these numbers are rational.
+{\leavevmode\color{pine}\bfseries Lemma 10.} We have \(\sum_k\beta_k=1\) and \(\beta_k=\beta_{-k-h}\). Hence \(\chi(-r)=\chi(r)\) and \(\sum_r\chi(r)=d\). For \(r\ge h\) we have \(\chi(r+1)=\chi(r)/9\). All these numbers are rational.
 
 
 \textbf{Proof.} As \(k\) runs over \(\mathbb Z\), the integer \(2k+h\) runs over the even integers if \(d\) is odd and over the odd integers if \(d\) is even. The sums of \(3^{-|n|}\) over these are \(1+2/8=5/4\) and \(2\cdot\tfrac13\cdot\tfrac98=3/4\). The symmetry holds because \(2(-k-h)+h=-(2k+h)\). It maps the blocks containing \(x_r\) onto those containing \(x_{-r}\). Each block contains \(d\) marks, so \(\sum_r\chi(r)=d\sum_k\beta_k\). If \(r\ge h\), the blocks containing \(x_r\) have \(k\ge0\), where \(\beta_{k+1}=\beta_k/9\). \(\square\)
@@ -707,7 +709,7 @@ For part 4 the moves at level \(2m\) are between the two lists \(G_a(L,u^+)\) an
 These choices can all be drawn independently in advance, one for the root and one for each possible vertex, entering slot and entering mark. The vertex can be addressed by the reduced word of colors leading to it. Use only the choices called for, reading from the root outwards. Each entry of the marked tree is measurable by this finite recursion. Let \(\nu_i\) be \(N\) times its law. All marks are finite, so \(\nu_i(Z_i)=0\). Forgetting them recovers \(\bar\nu_i\).
 
 
-{\color{pine}\bfseries Lemma 11 (invariance).} \(\nu_i\) is invariant under old edges.
+{\leavevmode\color{pine}\bfseries Lemma 11 (invariance).} \(\nu_i\) is invariant under old edges.
 
 
 \textbf{Proof.} Fix the unmarked tree. Write \(w(k,p)=\beta_k/d!\). Under this row law the mass of rows with a specified mark \(x_r\) at a given slot is \(\chi(r)/d\), since for each \(k=r-h,\ldots,r\) exactly \((d-1)!\) bijections qualify. The entering rule assigns a compatible row its weight divided by \(\chi(r)/d\). Thus for prescribed rows \(\rho_v\) on a finite connected set \(C\) containing the root, the probability is zero if marks disagree along an edge and otherwise equals
@@ -721,7 +723,7 @@ where \(x_{r_e}\) is the common mark on edge \(e\). Indeed each vertex other tha
 If \(C\) contains both ends of the edge across which we reroot, this expression is unchanged. Such finite prescriptions determine the row law. Any finite observation can be enlarged to include both ends and the paths between the observed vertices, then summed over the countably many completions. Thus marking before or after rerooting gives the same conditional law. Integrate over the invariant unmarked measure to obtain invariance of \(\nu_i\). \(\square\)
 
 
-{\color{pine}\bfseries Lemma 12 (the missing mark).} Condition the random marked tree on its root being a terminal. Then the missing mark of the root is independent of the unmarked tree, and it equals \(x_r\) with probability \(\chi(r)/d\).
+{\leavevmode\color{pine}\bfseries Lemma 12 (the missing mark).} Condition the random marked tree on its root being a terminal. Then the missing mark of the root is independent of the unmarked tree, and it equals \(x_r\) with probability \(\chi(r)/d\).
 
 
 \textbf{Proof.} Given any unmarked tree with a terminal root, the extra slot is fixed. Its mark has the slot law computed in Lemma 11. This is the same for every such tree. \(\square\)
@@ -870,7 +872,7 @@ Summed over the cells, \(R_1,J_0,A_0\) have totals \((d,d\mathbf 1)\), the sets 
 The terminals of a slice must be joined to the cycle of the same index. So two of the maps must respect the slices, and they must be continuous at infinity.
 
 
-{\color{pine}\bfseries Lemma 13.} Fix a cell \((c,z)\), and \(i,e\in\{0,1\}\). Let \(A=A_e(c,z)\) with slices \(A_n\) and part at infinity \(A_\infty\), identified with \(P\times Q_0(c,z)\). Let \(J=\tilde\Theta_i(c,z)\) with slices \(J_n\) and part at infinity \(J_\infty=Q_i(c,z)\times P\). Let \(g_\infty:A_\infty\to J_\infty\) be a homeomorphism that carries \(\nu_P\otimes\bar\nu^{(0)}_\infty\) to \(\bar\nu^{(i)}_\infty\otimes\nu_P\) and \(\mu_P\otimes\bar\nu^{(0)}_\infty\) to \(\bar\nu^{(i)}_\infty\otimes\mu_P\).
+{\leavevmode\color{pine}\bfseries Lemma 13.} Fix a cell \((c,z)\), and \(i,e\in\{0,1\}\). Let \(A=A_e(c,z)\) with slices \(A_n\) and part at infinity \(A_\infty\), identified with \(P\times Q_0(c,z)\). Let \(J=\tilde\Theta_i(c,z)\) with slices \(J_n\) and part at infinity \(J_\infty=Q_i(c,z)\times P\). Let \(g_\infty:A_\infty\to J_\infty\) be a homeomorphism that carries \(\nu_P\otimes\bar\nu^{(0)}_\infty\) to \(\bar\nu^{(i)}_\infty\otimes\nu_P\) and \(\mu_P\otimes\bar\nu^{(0)}_\infty\) to \(\bar\nu^{(i)}_\infty\otimes\mu_P\).
 
 
 
@@ -1042,6 +1044,7 @@ Thus \(T_s\subseteq B_s(Y)\) and \(B_s(Y)\cap E_s=\varnothing\). If \(q=1\) thes
 
 
 
+\headingroom
 \hypertarget{9-a-test-for-every-nonmultiple}{}
 \section*{9. A test for every nonmultiple}
 \addcontentsline{toc}{section}{9. A test for every nonmultiple}
@@ -1126,7 +1129,7 @@ In the unreserved remainder of \(H_1\) choose a closed nowhere dense set \(F\) o
 We need a group of charge values that can record which part of \(L\) lies in a given clopen. Enlarge the first charge group to \(G_1=\mathbb F^{\mathcal F}\), including \(\Gamma\) coordinatewise. Let \(G_2\) be the \(\mathbb F\)-vector space of locally constant functions \(L\to\mathbb F\), the field being given the discrete topology for this definition. Each function has finite range. Both groups are countable, since a compact metrizable space with a clopen base has only countably many clopens. Write \(1_L\) for the constant one in \(G_2\).
 
 
-{\color{pine}\bfseries Lemma 14 (charges on the new coordinate).} There are a probability \(\rho\) on \(Z\) with clopen values in \(\mathbb F\) and charges \(\zeta,\theta\) in \(G_1,G_2\) such that the triple is filling in the sense of \S{}4.1 and
+{\leavevmode\color{pine}\bfseries Lemma 14 (charges on the new coordinate).} There are a probability \(\rho\) on \(Z\) with clopen values in \(\mathbb F\) and charges \(\zeta,\theta\) in \(G_1,G_2\) such that the triple is filling in the sense of \S{}4.1 and
 \[
  \rho(Z_\pm)=1/2,\qquad \zeta(Z_\pm)=0,\qquad
  \theta(Z_\pm)=\pm(2\epsilon)^{-1}1_L .
@@ -1155,6 +1158,7 @@ Choose the least length \(n\) resolving \(A\). Then \(n\ge1\). The left side is 
 
 
 
+\headingroom
 \hypertarget{10-choosing-the-stars}{}
 \section*{10. Choosing the stars}
 \addcontentsline{toc}{section}{10. Choosing the stars}
@@ -1199,7 +1203,7 @@ The fixed maps meet these conditions. For every \(j\), (5) and (6) give
 since the mass profile of \(V_j\) is \(a+c_jt\), the first charge of either section is \(b\), and \(\zeta\) vanishes on each half. Thus the required totals agree in (9). The two centers add equal masses and equal first charges to the two sides.
 
 
-{\color{pine}\bfseries Lemma 15.} The triples in (8) are filling, including on every clopen subspace used for an arm. On \(O_0\) this remains true after replacing \(\Theta\) by \(\Theta+r\Delta\) for any \(r\in\mathbb F\).
+{\leavevmode\color{pine}\bfseries Lemma 15.} The triples in (8) are filling, including on every clopen subspace used for an arm. On \(O_0\) this remains true after replacing \(\Theta\) by \(\Theta+r\Delta\) for any \(r\in\mathbb F\).
 
 
 \textbf{Proof.} In the given nonempty clopen take a nonempty rectangle \(B\times C\) avoiding \(\varpi_*\) in its second coordinate and avoiding \(L\) when the extra term is used. This is possible because the excluded closed sets are nowhere dense. Shrink it until its mass is below both the desired mass and the mass to be left over. Reserve half its mass. Outside the rectangle take a clopen of the desired mass less the reserve, by taking whole rectangles in succession and splitting the last one in the \(Z\) coordinate with Lemma 14. All divisions are by positive elements of \(\mathbb F\). For the reserve use \(B\times C'\) with \(C'\subseteq C\). Its triple is
@@ -1231,7 +1235,7 @@ The product forest together with the two fixed arms is a forest, since the fixed
 \addcontentsline{toc}{subsection}{10.3. Moving between all product slices}
 
 
-{\color{pine}\bfseries Lemma 16.} A dense countable intersection of open subsets of \(\mathcal H\) gives minimal graphs.
+{\leavevmode\color{pine}\bfseries Lemma 16.} A dense countable intersection of open subsets of \(\mathcal H\) gives minimal graphs.
 
 
 \textbf{Proof.} Take \(j=p+1\), so \(c_j\ne c_1\). Only \(u_j\) and the fixed \(u_1\) will be needed. A closed union of components that meets \(Y'\times\{\varpi\}\) contains this whole slice by minimality of \(Y'\). A component starting at a center reaches such a slice in one step.
@@ -1291,7 +1295,7 @@ For a bounded probability law with distribution function \(P(x)\), its quantile 
 Indeed, for fixed \(x\) the two sets of parameters whose quantiles are at most \(x\) are initial intervals of lengths \(P(x),Q(x)\). Integrating the measure of their symmetric difference first in \(x\) or first in \(u\) gives the formula. In particular any coupling bounds \(\mathsf W\) from above, since at any threshold the probability of opposite outcomes is at least the absolute difference of the two probabilities. The triangle inequality follows directly from the quantiles.
 
 
-{\color{pine}\bfseries Lemma 17 (flat distributions).} Let \(S\) have a finite distribution in \([-R,R]\) with mean \(a_0\). Let \(U\) be independent and uniform on \([0,N]\), with \(N>2R\). Then
+{\leavevmode\color{pine}\bfseries Lemma 17 (flat distributions).} Let \(S\) have a finite distribution in \([-R,R]\) with mean \(a_0\). Let \(U\) be independent and uniform on \([0,N]\), with \(N>2R\). Then
 \[
  \mathsf W\bigl({\rm law}(U+S),{\rm law}(U+a_0)\bigr)
        =\frac{\operatorname{Var}(S)}{N}\le\frac{R^2}{N}.
@@ -1317,7 +1321,7 @@ In particular two mixtures with possibly different shift distributions bounded b
 \addcontentsline{toc}{subsection}{11.2. Realizing a coupling by homeomorphisms}
 
 
-{\color{pine}\bfseries Lemma 18.} Consider a prescribed pair of nonempty clopen sets \(U\to V\) for an unfixed arm, with equal triples using the adjusted source charge when required. Suppose both pieces have locally constant real heights. For any \(\eta>0\) the arm can be chosen on this pair so that the mean absolute height difference is below the quantile distance of the two normalized height laws plus \(\eta\).
+{\leavevmode\color{pine}\bfseries Lemma 18.} Consider a prescribed pair of nonempty clopen sets \(U\to V\) for an unfixed arm, with equal triples using the adjusted source charge when required. Suppose both pieces have locally constant real heights. For any \(\eta>0\) the arm can be chosen on this pair so that the mean absolute height difference is below the quantile distance of the two normalized height laws plus \(\eta\).
 
 
 \textbf{Proof.} Partition by height. The probabilities are in \(\mathbb F\). On the unit interval lay out the source probabilities in order of height, then independently lay out the target probabilities in order. Intersections of these intervals give the common quantile coupling. Each entry is in \(\mathbb F\) because interval endpoints are finite sums in the field. If the product coupling has cost \(C\), mix in a rational proportion strictly between zero and \(\min(1,\eta/(C+1))\) of this coupling. All entries become positive while the cost increases by less than \(\eta\).
@@ -1338,7 +1342,7 @@ The positive perturbation in this proof permits a charge of arbitrary size on a 
 For a clopen set \(U_*\subseteq O_0\) let \(f=1_{U_*}\) on \(O_0\), and set \(w=f1_L\), zero outside \(L\). Orient each arm from its center to its endpoint, on both sides. For a potential \(P\) write \(\partial_{u_j}P=P\circ u_j-P|_{O_0}\), and use the corresponding convention on \(O_1\).
 
 
-{\color{pine}\bfseries Lemma 19.} For a dense countable intersection of open sets in \(\mathcal H\), for every such \(U_*\) and every \(\delta>0\) there is a locally constant real potential \(P\), constant on each \(Y'\times\{\varpi\}\), with
+{\leavevmode\color{pine}\bfseries Lemma 19.} For a dense countable intersection of open sets in \(\mathcal H\), for every such \(U_*\) and every \(\delta>0\) there is a locally constant real potential \(P\), constant on each \(Y'\times\{\varpi\}\), with
 \[
  \sum_{j=1}^d\int_{O_0}|\partial_{u_j}P-c_jw|\,d\nu
  +\sum_{j=1}^d\int_{O_1}|\partial_{v_j}P|\,d\nu<\delta .
@@ -1422,7 +1426,7 @@ The new maps respect all the prescribed pairs, giving density in the original ne
 \addcontentsline{toc}{section}{12. Why every nonmultiple fails}
 
 
-{\color{pine}\bfseries Proposition 20.} For \(q>1\) there is a choice of the arms giving a minimal forest with an invariant probability such that every Borel matching covering either side on \(k\) copies has \(q\mid k\). In fact on \(L\) the first \(p\) arms have total load \(k/q\) almost everywhere.
+{\leavevmode\color{pine}\bfseries Proposition 20.} For \(q>1\) there is a choice of the arms giving a minimal forest with an invariant probability such that every Borel matching covering either side on \(k\) copies has \(q\mid k\). In fact on \(L\) the first \(p\) arms have total load \(k/q\) almost everywhere.
 
 
 \textbf{Proof.} Apply the Baire category theorem in the nonempty completely metrizable space \(\mathcal H\). Intersect the dense open conditions for absence of cycles in \S{}10.2, minimality in Lemma 16 and all the approximations of Lemma 19. Fix one tuple in the intersection. In particular the graph is fixed before a count, a side or a matching is chosen.
@@ -1459,6 +1463,7 @@ In the opening example Proposition 20 gives \(l_1+l_2=l_3+l_4=k/2\) almost every
 
 
 
+\headingroom
 \hypertarget{13-verification-of-all-six-spectra}{}
 \section*{13. Verification of all six spectra}
 \addcontentsline{toc}{section}{13. Verification of all six spectra}

@@ -85,6 +85,7 @@ PREAMBLE = r"""
 \def\@oddhead{\small\sffamily\color{pine}Finite Borel doubling\hfil\thepage}%
 \let\@evenhead\@oddhead\def\@oddfoot{}\let\@evenfoot\@oddfoot}
 \makeatother
+\newcommand{\headingroom}{\par\penalty0\relax\ifdim\dimexpr\pagegoal-\pagetotal\relax<9\baselineskip\newpage\fi}
 \pagestyle{paper}
 \begin{document}
 \thispagestyle{empty}
@@ -127,7 +128,7 @@ class Illustrated(common.TexConverter):
                         '\\par\\smallskip\\raggedright\\small\\color{ink}'
                         + self.children(node.em) + '\\end{minipage}\\par\\smallskip\n\n')
             if node.name == 'strong' and result(node.parent):
-                return '{\\color{pine}\\bfseries ' + self.children(node) + '}'
+                return '{\\leavevmode\\color{pine}\\bfseries ' + self.children(node) + '}'
         return super().convert(node)
 
 
@@ -138,6 +139,9 @@ def typeset(*args):
     tex = re.sub(r'\\\]\n{2,}(?=[a-z])', lambda m: '\\]\n', tex)
     tex = tex.replace(r'\begin{document}', PREAMBLE)
     tex = tex.replace(r'\LARGE\bfseries ', r'\LARGE\color{ink}\bfseries ')
+    # The link target between two headings in a row would allow a page break there.
+    heading = r'\\hypertarget\{[^\n]*\n\\(?:sub)*section\*[^\n]*\n\\addcontentsline[^\n]*\n\n*'
+    tex = re.sub(r'(?m)^(?:' + heading + r'){2,}', lambda m: '\\headingroom\n' + m[0], tex)
     return tex.replace(r'\end{abstract}', r'\end{abstract}' + '\n' +
                        r'{\small\setlength{\parskip}{0pt}\setlength{\baselineskip}{10pt}'
                        r'\tableofcontents}\clearpage')

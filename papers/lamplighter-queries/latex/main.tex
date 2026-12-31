@@ -100,7 +100,7 @@ An algorithm may use private randomness independent of the input. Each query nam
 Fixing the private seed gives a strategy on finite answer histories. It either returns an output or names the next address. Its previous queries are determined by the seed and the previous answers. A finite run records the answer at each query and ends when the strategy returns. Thus the event of a given length and output with all queries in a prescribed set is measurable by induction on the length, using countability of the addresses. For the tail events below we may count only terminating runs. The discarded set is null.
 
 
-{\color{pine}\bfseries Theorem 1.} Suppose \(n=\lfloor1/(2048\delta)\rfloor\ge4\), with \(\delta>0\). Take any cyclic reading or rank of defect at most \(\delta\). The following conclusions hold for every algorithm approximating it.
+{\leavevmode\color{pine}\bfseries Theorem 1.} Suppose \(n=\lfloor1/(2048\delta)\rfloor\ge4\), with \(\delta>0\). Take any cyclic reading or rank of defect at most \(\delta\). The following conclusions hold for every algorithm approximating it.
 
 
 
@@ -121,7 +121,7 @@ Conversely, for \(0<\delta\le1\) one deterministic integer rule on a fixed set \
 \]
 
 
-{\color{pine}\bfseries Corollary 2.} Minimize over targets of the stated defect and algorithms approximating them. For either task, as \(\delta\) tends to zero,
+{\leavevmode\color{pine}\bfseries Corollary 2.} Minimize over targets of the stated defect and algorithms approximating them. For either task, as \(\delta\) tends to zero,
 \[
   \inf\mathbb E R=\Theta(\delta^{-2}),\qquad
   \log(1+\inf\mathbb E Q)
@@ -182,7 +182,7 @@ Start with a deterministic rule on finitely many bits. Allow its error against t
 \]
 
 
-{\color{pine}\bfseries Lemma 3.} From the deterministic approximation one obtains a function \(f\) of its output with \(|f|=1\), variance \(V=1-|\mathbb E f|^2\ge0.99\), and
+{\leavevmode\color{pine}\bfseries Lemma 3.} From the deterministic approximation one obtains a function \(f\) of its output with \(|f|=1\), variance \(V=1-|\mathbb E f|^2\ge0.99\), and
 \[
         \|f(h\,\cdot)-f\|_2^2\le4(8n\delta+2\eta)
              \qquad(0\le j,r<n).
@@ -231,7 +231,7 @@ Induction on the number of bits gives \(f=\sum_D b_D w_D\), with zero coefficien
 Parseval's identity gives total mass one. Write \(\|\cdot\|_{\rm TV}\) for half the sum of absolute differences of probability masses.
 
 
-{\color{pine}\bfseries Lemma 4.} For each of the moves \(h\) above, \(\|\lambda-h\lambda\|_{\rm TV}<0.236\), where \(h\lambda\) is the law of \(hD\).
+{\leavevmode\color{pine}\bfseries Lemma 4.} For each of the moves \(h\) above, \(\|\lambda-h\lambda\|_{\rm TV}<0.236\), where \(h\lambda\) is the law of \(hD\).
 
 
 \textbf{Proof.} The functions \(w_{hD}\) evaluated at \(hx\) equal \(w_D(x)\). Reindex the expansion of \(f\) by \(D\mapsto hD\), writing \(c_{hD}=b_D\). On the union of the two finite supports the coefficients \(b_D-c_D\) thus expand \(f(hx)-f(x)\) in the products evaluated at \(hx\). The constant term cancels. By invariance, Parseval and Cauchy--Schwarz,
@@ -256,7 +256,7 @@ Divide by \(2V\). Since \(n\delta\le1/2048\), Lemma 3 bounds the quotient by \(\
 Left multiplication by \(a_j^r\) changes just the \(j\)-th lamp by \(r\). This allows an entropy estimate even when some auxiliary information is retained. All entropies below use natural logarithms and finite probability spaces.
 
 
-{\color{pine}\bfseries Lemma 5.} Suppose \((Z,H,S)\) has finite support, with \((Z,H)\in W\) and \(S\) any auxiliary variable. Assume that adding \(r\) to \(Z_j\) while keeping all other coordinates, including \(S\), unchanged moves the joint law by at most \(1/4\) in total variation for \(0\le j,r<n\). Then
+{\leavevmode\color{pine}\bfseries Lemma 5.} Suppose \((Z,H,S)\) has finite support, with \((Z,H)\in W\) and \(S\) any auxiliary variable. Assume that adding \(r\) to \(Z_j\) while keeping all other coordinates, including \(S\), unchanged moves the joint law by at most \(1/4\) in total variation for \(0\le j,r<n\). Then
 \[
  \mathcal H(Z,H\mid S)\ge (n/2)\log(n/2),
  \qquad \mathbb E |(Z,H)|\ge 3n(n-1)/16 .
@@ -306,7 +306,7 @@ Fix a deterministic tree of depth at most \(q\ge1\) computing \(f\), with no rep
 Since \(\sum_i d_i\le q\), we have \(|J|\le2^{18}q^3\).
 
 
-{\color{pine}\bfseries Lemma 6.} If \(|f|=1\) and \(V\ge0.99\), then a set \(D\) sampled from its nonempty spectral law satisfies
+{\leavevmode\color{pine}\bfseries Lemma 6.} If \(|f|=1\) and \(V\ge0.99\), then a set \(D\) sampled from its nonempty spectral law satisfies
 \[
                |D|\le q\quad\text{almost surely},\qquad
                \Pr[D\cap J=\varnothing]<1/250 .

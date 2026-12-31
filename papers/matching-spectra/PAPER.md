@@ -550,9 +550,7 @@ Suppose a matching covers side 0 on \(k\) copies. Its loads \(\ell\) sum to \(k\
 
 Now return to the setting of Theorem 1, with no invariant probability. For each side \(i\), let \(U_i\) and \(T_i\) denote the counts for clopen and Borel coverage of side \(i\), respectively. Each list is a numerical semigroup by addition and Proposition 2. Put \(h=d-1\) and \(hA=\{ha:a\in A\}\).
 
-**Companion results.** The draft *Which copy counts cover one prescribed side?* treats the two regularities separately. For either one, every pair of numerical semigroups containing \(d\) and satisfying the complement rule in both directions occurs.
-
-The note *Borel perfect matchings without clopen coverage of either side* and [Paper 3, Theorem 1](../one-sided-matchings/offlinepaper.html) give a simultaneous realization on a single minimal forest. Its conditions on the four numerical semigroups and the additive submonoid \(M=C(G)\) are
+**Companion results.** [Paper 3, Theorem 1](../one-sided-matchings/offlinepaper.html) gives a simultaneous realization on a single minimal forest. Its conditions on the four numerical semigroups and the additive submonoid \(M=C(G)\) are
 \[
  \begin{aligned}
  &d\in M\subseteq U_i\subseteq T_i,\\
@@ -560,7 +558,7 @@ The note *Borel perfect matchings without clopen coverage of either side* and [P
  \end{aligned}
  \qquad(i=0,1).
 \]
-The Borel perfect list is then \(T_0\cap T_1\), since injections in both directions give a Borel perfect matching by the construction of §2.1.
+The Borel perfect list is then \(T_0\cap T_1\), since injections in both directions give a Borel perfect matching by the construction of §2.1. In particular, for either regularity alone every pair of numerical semigroups containing \(d\) and satisfying the complement rule in both directions occurs. Take \(U_i=T_i\) and \(M=d\mathbb N_0\).
 
 For example, Paper 3 takes \(d=3\), \(M=3\mathbb N_0\), \(U_0=\langle3,4,5\rangle\), \(U_1=\langle2,3\rangle\) and \(T_0=T_1=\mathbb N_0\). A Borel perfect matching exists on one copy although no clopen matching covers either side. On two copies only side 1 admits clopen coverage. On four copies either side can be covered by a clopen matching, but no single clopen matching covers both. The companion results await human verification. The proof of Theorem 1 uses none of these companion results.
 
