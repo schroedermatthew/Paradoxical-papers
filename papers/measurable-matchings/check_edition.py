@@ -59,7 +59,6 @@ def check_source(source):
     cites = set(re.findall(rf"\[({KEY})\b", body))
     require(cites == set(refs), f"Check bibliography keys {set(refs) ^ cites}")
     body = re.sub(rf"\[{KEY}\b[^\]]*\]", "", body)
-    body = body.replace("Theorem W of revisions 24 and 25", "the historical theorem")
     declarations = re.findall(rf"^\*\*({RESULT} {LABEL})\b", body, re.M)
     require(declarations and len(set(declarations)) == len(declarations),
             "Missing or repeated result labels")

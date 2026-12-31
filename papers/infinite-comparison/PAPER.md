@@ -1165,7 +1165,7 @@ Both fibers contain closed cubes of every finite dimension. Vary \(c(t)\), \(0\l
 
 ## 11. What adding the lattice translations changes
 
-Consider the group and action proposed as a test in [Gem26, Section 2.6]. Use the free matrix group \(F_2=\langle U,W\rangle\) from Section 10 and put
+Use the free matrix group \(F_2=\langle U,W\rangle\) from Section 10 and put
 \[
  L=\mathbb Z^{(\mathbb Z^2)},\qquad
  \Gamma_0=(L\rtimes\mathbb Z^2)\rtimes F_2,\qquad
@@ -1257,8 +1257,6 @@ A more specific question is whether the growth bound in Theorem A(a) can be repl
 ## References
 
 **[BP26]** Paolo Boldrini and Akshara Prasad, [*Topologically free minimal actions without dynamical comparison*](https://arxiv.org/abs/2607.01896v2), arXiv:2607.01896v2 (2026).
-
-**[Gem26]** Gemini, *Research report on the open problems in Section 17 of Clopen Perfect Matchings, revision 28*, Paradoxical project, AI report, December 2026. See the accompanying revision 29 review for corrections.
 
 **[GGKN23]** Eusebio Gardella, Shirly Geffen, Julian Kranz and Petr Naryshkin, [*Classifiability of crossed products by nonamenable groups*](https://doi.org/10.1515/crelle-2023-0012), Journal für die reine und angewandte Mathematik **797** (2023), 285–312. Cited by the numbering of [arXiv:2201.03409v3](https://arxiv.org/abs/2201.03409v3).
 

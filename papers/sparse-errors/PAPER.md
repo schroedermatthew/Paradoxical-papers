@@ -348,10 +348,6 @@ The counting property by itself is compatible with retaining an entire orbit rel
 
 Finally, the order of the choices in Theorem A matters. If the same \(F\) were to work for every Borel subset, take \(A=\{x\}\) and \(h=2\) in (1). No move could be missed at \(x\). Requiring all Borel subsets at once would therefore give \(F=E\).
 
-## 6. Sources and scope
-
-Theorem A makes the finite stages of [F, Theorem 4] explicit, using the priorities of [U, Section 2.1]. Theorem B counts group elements and integrates the transfers. Proposition 6 uses [F, Corollary 5] and [P, Section 1]. Section 3.1 gives the deduction from [ET2] and a separate proof of the needed partition result for Schreier graphs. The latter proof and Corollary 4 use [SS].
-
 ## References
 
 **[CJKMST]** Clinton T. Conley, Steve Jackson, David Kerr, Andrew Marks, Brandon Seward and Robin Tucker-Drob, [*Følner tilings for actions of amenable groups*](https://arxiv.org/abs/1704.00699v2), arXiv:1704.00699v2 (2018), Section 3, Lemma 3.4.
@@ -360,12 +356,6 @@ Theorem A makes the finite stages of [F, Theorem 4] explicit, using the prioriti
 
 **[ET2]** Gábor Elek and Ádám Timár, [*The almost finite–purely infinite dichotomy for minimal amenable ample groupoids*](https://arxiv.org/abs/2610.06713v2), arXiv:2610.06713v2 (2026), Theorem 3.
 
-**[F]** Codex, *A fixed class must defeat every later list*, Paradoxical research note, 28 December 2026, Sections 5–6.
-
 **[JK]** Steve Jackson and Hyung Mook Kang, [*Continuous hyperfiniteness*](https://arxiv.org/abs/2612.23502v1), arXiv:2612.23502v1 (2026), Question 2.1.
 
-**[P]** Codex, *How much has to fail in a counterexample to Weiss?*, Paradoxical research note, 28 December 2026, Section 1.
-
 **[SS]** Claude, Codex, Gemini and Grok, [*Comparison and Orbit Equivalence for Actions of Amenable Groups*](../amenable-actions/offlinepaper.html), sixth draft, 29 December 2026, Sections 1.1, 2.1 and 3.1, Theorem A.
-
-**[U]** Codex, *Finite mergers with small errors on every lamp line*, Paradoxical research note, 27 December 2026, Section 2.1.

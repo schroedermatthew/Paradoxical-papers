@@ -8,7 +8,7 @@ namespace PadicSeparation
 variable {p : ℕ} [Fact p.Prime] [MeasurableSpace ℤ_[p]] {μ : Measure ℤ_[p]}
 
 /-- The same exceptional set serves every exponent a and the height
-N¹², degree 2N bound in [A, §1]. -/
+N¹², degree 2N bound in §5. -/
 theorem other_multipliers (h : Estimates μ) :
     ∃ E : Set ℚ_[p], dimH E = 0 ∧ ∀ x ∉ E, x ≠ 0 →
       (∀ a : ℝ, 0 ≤ a → NLog (fun n => V a n (integralPart x))) ∧

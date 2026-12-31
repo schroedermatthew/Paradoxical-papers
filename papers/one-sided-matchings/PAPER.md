@@ -79,7 +79,7 @@ Marks [Mar16, Theorems 3.7–3.8] constructs regular acyclic Borel graphs with n
 
 Borel and continuous perfect matchings already differ on grids. For the free binary shift of \(\mathbb Z^n\), \(n\ge2\), with the usual generators, combine [GJKS23, Theorem 3.1.3] and [GJKS24, Theorem 6.1]. On a grid with clopen sides, however, translation by the first generator would pair every vertex on side 0 with a distinct vertex on side 1, and its inverse would account for all of side 1. The clopen sides in our problem matter. A positive one-sided theorem under expansion is [LMW26, Theorem 4.2]. It also requires a presentation by compact open bisections of a fiberwise supramenable ample groupoid. Figure 1 shows that the finite clopen presentation and expansion alone do not suffice.
 
-In [SS26, Theorem 1] the perfect spectra \(M,S\) are prescribed. Its examples have \(U_0=U_1=T_0=T_1=S\). This substitution recovers the result from Theorem 1 here, with the assertion about longer paths proved in §8. The one-sided construction of [OS26, Theorem 2] gives \(U_i=T_i\) with different answers on the two sides and \(M=T_0\cap T_1\). Both specializations exclude Figure 1. We follow the construction introduced in [FL26]. The issue is to allow \(U_i\) to be strictly smaller than \(T_i\) while retaining independent control of \(M\) on the same minimal forest.
+In [SS26, Theorem 1] the perfect spectra \(M,S\) are prescribed. Its examples have \(U_0=U_1=T_0=T_1=S\). This substitution recovers the result from Theorem 1 here, with the assertion about longer paths proved in §8. One can also take \(U_i=T_i\) with different answers on the two sides and \(M=T_0\cap T_1\). Both specializations exclude Figure 1. The issue is to allow \(U_i\) to be strictly smaller than \(T_i\) while retaining independent control of \(M\) on the same minimal forest.
 
 **Route through the proof.** Section 2 proves the restrictions. Section 3 gives a shorter example of the separation before imposing minimality. Sections 4 and 5 adapt it to four prescribed one-sided spectra. Sections 6 and 7 join the four forests and put a separate restriction on clopen perfect matchings. Section 8 verifies the spectra. Section 9 treats invariant probability. Section 10 gives numerical examples and determines which first counts can occur in degree three. To make this paper self-contained we include the needed arguments from [SS26], with the two longer proofs in the appendices.
 
@@ -95,7 +95,7 @@ The **load** \(\ell(e)\) is the number of matched pairs over the edge \(e\). At 
 
 **Proof.** Replace \(\ell(e)\) by \(c-\ell(e)\). At the old sources the new sums are \(dc-k\), necessarily nonnegative. At the old targets, which become the new sources, the new sums are at least \(dc-k\). Trimming to the first \(dc-k\) units at each new source and applying the block construction gives a matching of the same regularity covering side \(1-i\) on \(dc-k\) copies with loads at most \(c\). All the tests are finite. \(\square\)
 
-Taking \(c=k\) gives the complement rule of [OS26, Proposition 1]. For example a source with loads \(2,1,0\) on three copies becomes a receiver with capacities \(1,2,3\). A former target with loads \(0,1,1\) offers \(3,2,2\) in reverse. It keeps \(3,2,1\) to cover its six copies.
+Taking \(c=k\) gives the complement rule of Theorem 1, since \(dk-k=hk\). For example a source with loads \(2,1,0\) on three copies becomes a receiver with capacities \(1,2,3\). A former target with loads \(0,1,1\) offers \(3,2,2\) in reverse. It keeps \(3,2,1\) to cover its six copies.
 
 ### 2.2. Why one list is redundant
 
@@ -246,7 +246,7 @@ Choose a nonempty vector \(\mathbf g\) of positive generators of \(M\) in additi
 \]
 We call an entry of \(E\) a visible vector. The word visible distinguishes this finite coordinate from the extra marks in \(K\).
 
-Following the unequal sums in [OS26, §3], use \(d\) distinct colors from \(1,\ldots,d+1\) and give each edge a visible vector. A **full** list has vector sum \(\mathbf w\). At a nonterminal vertex on side \(i\) require equality in blocks \(\mathbf a_i,\mathbf g\) and allow the sum in block \(\mathbf a_{1-i}\) to be any vector at most that block. Inequalities are coordinatewise. Call this list admissible on side \(i\). At a terminal allow any \(h\) entries of distinct colors with vector sum at most \(\mathbf w\). The deficit is the difference from \(\mathbf w\). Write \(z\) for the last block of the deficit.
+Use \(d\) distinct colors from \(1,\ldots,d+1\) and give each edge a visible vector. A **full** list has vector sum \(\mathbf w\). At a nonterminal vertex on side \(i\) require equality in blocks \(\mathbf a_i,\mathbf g\) and allow the sum in block \(\mathbf a_{1-i}\) to be any vector at most that block. Inequalities are coordinatewise. Call this list admissible on side \(i\). At a terminal allow any \(h\) entries of distinct colors with vector sum at most \(\mathbf w\). The deficit is the difference from \(\mathbf w\). Write \(z\) for the last block of the deficit.
 
 For example in Figure 1 we may take \(\mathbf a_0=(4,5)\), \(\mathbf a_1=(2)\), \(\mathbf g=(3)\) for the clopen pair. The first two coordinates must sum to 4 and 5 on side 0, respectively. On side 1 they may fall short. The third coordinate must sum to 2 on side 1 and may fall short on side 0. The last coordinate must sum to 3 at every nonterminal. It will survive the construction as a perfect matching on three copies.
 
@@ -768,8 +768,6 @@ Rotation by \(\alpha\) modulo 1 preserves the algebra and charge, splitting an i
 
 **[BCCG24]** Sebastian Brandt, Yi-Jun Chang, Jan Grebík, Christoph Grunau, Václav Rozhoň and Zoltán Vidnyánszky, [*On homomorphism graphs*](https://doi.org/10.1017/fmp.2024.8), Forum of Mathematics, Pi **12** (2024), e10. Numbering as in the [preprint](https://arxiv.org/abs/2111.03683v2).
 
-**[FL26]** *Borel perfect matchings without clopen coverage of either side*, Codex research note on five spectra, Paradoxical project, 26 December 2026.
-
 **[GJKS23]** Su Gao, Steve Jackson, Edward Krohne and Brandon Seward, [*Continuous combinatorics of abelian group actions*](https://arxiv.org/abs/1803.03872v2), arXiv:1803.03872v2 (2023).
 
 **[GJKS24]** Su Gao, Steve Jackson, Edward Krohne and Brandon Seward, [*Borel combinatorics of abelian group actions*](https://arxiv.org/abs/2401.13866v1), arXiv:2401.13866v1 (2024).
@@ -781,7 +779,5 @@ Rotation by \(\alpha\) modulo 1 preserves the algebra and charge, splitting an i
 **[Mar16]** Andrew S. Marks, [*A determinacy approach to Borel combinatorics*](https://doi.org/10.1090/jams/836), Journal of the American Mathematical Society **29** (2016), 579–600. Numbering as in the [preprint](https://arxiv.org/pdf/1304.3830v2). See also the [author's corrections](https://math.berkeley.edu/~marks/errata/determinacy_errata.html).
 
 **[MU16]** Andrew Marks and Spencer Unger, [*Baire measurable paradoxical decompositions via matchings*](https://doi.org/10.1016/j.aim.2015.11.034), Advances in Mathematics **289** (2016), 397–410.
-
-**[OS26]** *Which copy counts cover one prescribed side?*, Claude research note, Paradoxical project, 26 December 2026.
 
 **[SS26]** Claude, Codex, Gemini and Grok, [*A Classification of Clopen and Borel Matching Spectra on Minimal Cantor Forests*](../matching-spectra/offlinepaper.html), Paper 2, project draft, 30 December 2026.

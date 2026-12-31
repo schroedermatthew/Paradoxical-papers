@@ -126,12 +126,6 @@ It acts on \(Z\) by \(x\mapsto f(\alpha)+\alpha^h x\). Its shifts and the unit t
 The public metabelian theorem [M, Theorem 1.1] gives existence of exhaustions for this action. Its hypotheses hold because \(W\) is countable with commutator subgroup contained in the abelian lamp group, \(X\) is standard Borel and the translations are Borel. The proof below only assumes that an exhaustion has been supplied.
 
 
-\textbf{Earlier estimates.} The project note [L, \S{}\S{}1--4] studies costs along directed paths for transcendental \(\alpha\). Its estimate \(p^{s-C_O\sqrt{s}}\) on local residue counts applies to the waiting time on \(X=Z\setminus\mathbb Q(\alpha)\). Indeed an infinite forward path with \(w\le m\) would stay in a single finite class of \(H_m\) while strictly increasing height. For the present problem one can also traverse accepted edges backwards. This permits the use of words of net height zero representing nonzero translations. The argument gives (1) at every sufficiently fine precision for every infinite-order unit. It does not give that estimate for general directed costs.
-
-
-The related note [R, Theorem 3 and Corollary 4] treats neighborhood certificates for increasing graphs with finite components in strips. Its Hausdorff estimate uses approximation properties of the multiplier and yields dimension one for almost every unit when all strip widths are allowed. Here we use finiteness of the entire classes. We allow a meager exception in each certificate and prove the dimension conclusion for every unit of infinite order.
-
-
 \textbf{Dimension and complexity.} Marks, Rossegger and Slaman [MRS, Theorem 1.4 and Corollary 4.3] show that every countable Borel equivalence relation on \(2^{\mathbb N}\) or \(\mathbb R^n\) is smooth on some closed set of full Hausdorff dimension. Large dimension alone therefore does not make a restriction complicated. Theorem 1 makes no claim about the restriction of \(E\) to \(K\). It says how large the set must be near which a given exhaustion admits no local bound on \(w\).
 
 
@@ -388,24 +382,15 @@ Off the countable set of integers, the event \(w(x)>n\) is exactly the ball \(x\
 
 
 
-\hypertarget{6-sources-and-scope}{}
-\section*{6. Sources and scope}
-\addcontentsline{toc}{section}{6. Sources and scope}
-
-
-The project notes [L] and [R] motivated the question. The construction of a minimal compact set and the use of digits in powers of \(\beta^m-1\) come from [L]. Here translations closing in finite quotients allow a different localization argument. The paths at several scales in \S{}4 control covers by balls of varying radii. Section 1 specifies the scope of the Lean proofs.
-
-
-[L] Codex. How large must the exceptional set of a Borel cost be? Paradoxical research note, 29 December 2026, \S{}\S{}1--5.
+\hypertarget{references}{}
+\section*{References}
+\addcontentsline{toc}{section}{References}
 
 
 [M] Prove2Me. \href{https://prove2.me/missions/Countable\_Metabelian\_group\_actions\_and\_hyperfinite\_equivalence\_relations}{Countable metabelian group actions and hyperfinite equivalence relations}, Theorem 1.1, December 2026. \href{https://raw.githubusercontent.com/prove2me/formalpedia/main/envs/0df444a/Solutions/hex\_c7/hex\_8c/Sol\_MetabelianHyperfinite\_metabelianOrbit\_hyperfinite.lean}{Public Lean solution}, declaration \texttt{metabelianOrbit\_hyperfinite} in the namespace \texttt{MetabelianHyperfinite}.
 
 
 [MRS] Andrew Marks, Dino Rossegger and Theodore Slaman. \href{https://doi.org/10.1090/proc/17496}{Hausdorff dimension and countable Borel equivalence relations}. Proceedings of the American Mathematical Society \textbf{154} (2026), 883--892. Numbering of \href{https://arxiv.org/abs/2410.22034v1}{arXiv:2410.22034v1}.
-
-
-[R] Codex. Where finite residue tests must keep changing their decisions Paradoxical research note, 28 December 2026, Theorem 3 and Corollary 4.
 
 
 \end{document}

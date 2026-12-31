@@ -36,8 +36,8 @@ theorem exhaustion (f : X → ℕ → Bool) (m : Measurable f) (i : Function.Inj
   · exact congrFun eq ⟨k,h⟩
   exact (hy k (le_of_not_gt h)).symm.trans (hz k (le_of_not_gt h))
 
-/-- Conditional only on the coding supplied by [Z] or [HR] for the
-shift. No freeness assumption is needed in this implication. -/
+/-- Conditional only on the given coding `c` of the shift. No freeness
+assumption is needed in this implication. -/
 theorem transfer [StandardBorelSpace X] [MeasurableConstSMul G X]
     (c : Config G → ℕ → Bool) (m : Measurable c) (i : Function.Injective c)
     (classification : ∀ u v, (∃ g, shift g u = v) ↔

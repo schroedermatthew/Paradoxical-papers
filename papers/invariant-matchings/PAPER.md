@@ -62,9 +62,9 @@ In degree three another choice is \(M=3\mathbb N_0\), \(T_0=\mathbb N_0\), \(T_1
 
 ### 1.3. Where the infinite omission enters
 
-Paper 3 [OS26, Theorem 1] treats the case without invariant probability. There the one-sided spectra have finite complement. Its full-support construction [OS26, Corollary 9] gives \(B_0=B_1\) and has two disjoint invariant clopen parts. The earlier note [IL26, Theorems A and B] gives the full-support result and the minimal result for cofinite Borel sides. We include the construction needed for the latter, with the finite bound stated so it also applies here.
+Paper 3 [OS26, Theorem 1] treats the case without invariant probability. There the one-sided spectra have finite complement. Its full-support construction [OS26, Corollary 9] gives \(B_0=B_1\) and has two disjoint invariant clopen parts. Here every component is dense, the two Borel sides can differ, and infinitely many counts can be missing.
 
-The special obstruction at \(d\mathbb N_0\) has a measured explanation. On the treeing of [Kun24, Theorem 1.2] every integrable antisymmetric circulation vanishes almost everywhere. Subtracting the average \(k/d\) from a perfect edge load there forces the edge load to equal that average almost everywhere. The project note [Inv26, Theorem 10] transfers that example to a minimal model. We need to permit departures from the average. In degree four we may want to force just the **sum on two edges** to be \(k/2\). Killing every circulation would lose the required example at two.
+The special obstruction at \(d\mathbb N_0\) has a measured explanation. On the treeing of [Kun24, Theorem 1.2] every integrable antisymmetric circulation vanishes almost everywhere. Subtracting the average \(k/d\) from a perfect edge load there forces the edge load to equal that average almost everywhere. We need to permit departures from the average. In degree four we may want to force just the **sum on two edges** to be \(k/2\). Killing every circulation would lose the required example at two.
 
 Sections 2 and 3 separate the arithmetic into two tests. Sections 4–8 construct a forest passing the finite test and realizing the required clopen spectrum. Sections 9–12 impose the divisibility test. The construction there uses Kun's idea of approximating a function on edges by differences of vertex functions [Kun24, Lemma 3.3 and Construction 4.1]. We arrange the approximation on specified arms of stars while retaining the earlier forest on every slice of a product. Section 13 checks the resulting matchings, including their regularity.
 
@@ -935,10 +935,6 @@ Fix any \(k\in q\mathbb N_0\). On \(W\) use the finite-mark and finite-cycle rul
 On the retained old trees and their terminal copies the relevant finite marks are locally fixed. The finite cycle positions are isolated in the space of §5, and the tests on the \(K\) layers and centers are clopen. Thus the loads are locally constant on \(W\). The block rule of §2.1 reads them at both endpoints along continuous color maps, giving relatively clopen instructions for a perfect matching. The same \(W\) works for every multiple of \(q\). \(\square\)
 
 ## References
-
-**[IL26]** *Which lists of copy counts occur when an invariant probability is required?*, project research note, 26 December 2026.
-
-**[Inv26]** *Which copy counts occur on a minimal forest with an invariant probability?*, project research note, 26 December 2026.
 
 **[KT25]** Gábor Kun and László Márton Tóth, [*Graphings with few circulations*](https://arxiv.org/abs/2512.17071), arXiv:2512.17071 (2025).
 

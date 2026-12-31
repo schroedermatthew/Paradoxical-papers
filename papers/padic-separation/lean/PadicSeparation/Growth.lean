@@ -63,7 +63,7 @@ theorem twelve_le (n : ℕ) : maxVal (2*n) (n^12) x ≤ V 12 (2*n) x := by
   exact ⟨(neg_le_neg (Int.ofNat_le.mpr small)).trans (h i).1,
     (h i).2.trans (Int.ofNat_le.mpr small)⟩
 
-/-- The maximum in [A, §1] uses degree 2N but only height N¹². -/
+/-- The maximum here uses degree 2N but only height N¹². -/
 theorem twelve_growth (fin : L 12 x ≠ ∞) : NLog fun n => maxVal (2*n) (n^12) x :=
   (growth_of_finite fin).double.mono twelve_le
 

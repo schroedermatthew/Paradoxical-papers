@@ -2,13 +2,13 @@
   "source": "PAPER.md",
   "html_output": "offlinepaper.html",
   "latex_output": "latex/main.tex",
-  "built_at_utc": "2026-12-31T07:58:14.346876+00:00",
+  "built_at_utc": "2026-12-31T11:05:24.137512+00:00",
   "status": "passed",
   "math_syntax_errors": [],
   "pdf_compiled": true,
-  "source_sha256": "64ccf8bd71829b6fc3f7325347279a5e88dfb18b89b8db9e30fbdf8209a261bb",
-  "expected_math_count": 406,
-  "inline_math_count": 384,
+  "source_sha256": "79450dc093ca65f92404bc47f46078916834f4e9a92dae67a451bc7700eeb847",
+  "expected_math_count": 400,
+  "inline_math_count": 378,
   "display_math_count": 22,
   "source_math_delimiters_consumed": true,
   "math_locations": [
@@ -334,1719 +334,1689 @@
     },
     {
       "line": 70,
-      "column": 106,
-      "display": false
-    },
-    {
-      "line": 70,
-      "column": 131,
-      "display": false
-    },
-    {
-      "line": 70,
-      "column": 208,
-      "display": false
-    },
-    {
-      "line": 70,
-      "column": 280,
-      "display": false
-    },
-    {
-      "line": 70,
-      "column": 330,
-      "display": false
-    },
-    {
-      "line": 74,
       "column": 152,
       "display": false
     },
     {
-      "line": 74,
+      "line": 70,
       "column": 173,
       "display": false
     },
     {
-      "line": 74,
+      "line": 70,
       "column": 370,
       "display": false
     },
     {
-      "line": 74,
+      "line": 70,
       "column": 379,
       "display": false
     },
     {
-      "line": 74,
+      "line": 70,
       "column": 475,
       "display": false
     },
     {
-      "line": 80,
+      "line": 76,
       "column": 305,
       "display": false
     },
     {
-      "line": 82,
+      "line": 78,
       "column": 62,
       "display": false
     },
     {
-      "line": 82,
+      "line": 78,
       "column": 144,
       "display": false
     },
     {
-      "line": 82,
+      "line": 78,
       "column": 179,
       "display": false
     },
     {
-      "line": 82,
+      "line": 78,
       "column": 216,
       "display": false
     },
     {
-      "line": 82,
+      "line": 78,
       "column": 303,
       "display": false
     },
     {
-      "line": 82,
+      "line": 78,
       "column": 325,
       "display": false
     },
     {
-      "line": 82,
+      "line": 78,
       "column": 361,
       "display": false
     },
     {
-      "line": 82,
+      "line": 78,
       "column": 407,
       "display": false
     },
     {
-      "line": 84,
+      "line": 80,
       "column": 22,
       "display": false
     },
     {
-      "line": 84,
+      "line": 80,
       "column": 81,
       "display": false
     },
     {
-      "line": 86,
+      "line": 82,
       "column": 30,
       "display": false
     },
     {
-      "line": 86,
+      "line": 82,
       "column": 98,
       "display": false
     },
     {
-      "line": 86,
+      "line": 82,
       "column": 256,
       "display": false
     },
     {
-      "line": 88,
+      "line": 84,
       "column": 41,
       "display": false
     },
     {
-      "line": 88,
+      "line": 84,
       "column": 84,
       "display": false
     },
     {
-      "line": 88,
+      "line": 84,
       "column": 118,
       "display": false
     },
     {
-      "line": 88,
+      "line": 84,
       "column": 175,
       "display": false
     },
     {
-      "line": 88,
+      "line": 84,
       "column": 246,
       "display": false
     },
     {
-      "line": 88,
+      "line": 84,
       "column": 284,
       "display": false
     },
     {
-      "line": 88,
+      "line": 84,
       "column": 294,
       "display": false
     },
     {
-      "line": 90,
+      "line": 86,
       "column": 19,
       "display": false
     },
     {
-      "line": 90,
+      "line": 86,
       "column": 269,
       "display": false
     },
     {
-      "line": 90,
+      "line": 86,
       "column": 348,
       "display": false
     },
     {
-      "line": 90,
+      "line": 86,
       "column": 415,
       "display": false
     },
     {
-      "line": 90,
+      "line": 86,
       "column": 444,
       "display": false
     },
     {
-      "line": 92,
+      "line": 88,
       "column": 18,
       "display": false
     },
     {
-      "line": 92,
+      "line": 88,
       "column": 92,
       "display": false
     },
     {
-      "line": 92,
+      "line": 88,
       "column": 318,
       "display": false
     },
     {
-      "line": 92,
+      "line": 88,
       "column": 355,
       "display": false
     },
     {
-      "line": 92,
+      "line": 88,
       "column": 562,
       "display": false
     },
     {
-      "line": 92,
+      "line": 88,
       "column": 595,
       "display": false
     },
     {
-      "line": 94,
+      "line": 90,
       "column": 25,
       "display": false
     },
     {
-      "line": 94,
+      "line": 90,
       "column": 39,
       "display": false
     },
     {
-      "line": 94,
+      "line": 90,
       "column": 62,
       "display": false
     },
     {
-      "line": 94,
+      "line": 90,
       "column": 115,
       "display": false
     },
     {
-      "line": 94,
+      "line": 90,
       "column": 124,
       "display": false
     },
     {
-      "line": 94,
+      "line": 90,
       "column": 156,
       "display": false
     },
     {
-      "line": 94,
+      "line": 90,
       "column": 175,
       "display": false
     },
     {
-      "line": 96,
+      "line": 92,
       "column": 1,
       "display": true
     },
     {
-      "line": 103,
+      "line": 99,
       "column": 1,
       "display": true
     },
     {
-      "line": 108,
+      "line": 104,
       "column": 10,
       "display": false
     },
     {
-      "line": 108,
+      "line": 104,
       "column": 59,
       "display": false
     },
     {
-      "line": 108,
+      "line": 104,
       "column": 72,
       "display": false
     },
     {
-      "line": 110,
+      "line": 106,
       "column": 16,
       "display": false
     },
     {
-      "line": 110,
+      "line": 106,
       "column": 73,
       "display": false
     },
     {
-      "line": 110,
+      "line": 106,
       "column": 104,
       "display": false
     },
     {
-      "line": 110,
+      "line": 106,
       "column": 157,
       "display": false
     },
     {
-      "line": 110,
+      "line": 106,
       "column": 191,
       "display": false
     },
     {
-      "line": 110,
+      "line": 106,
       "column": 204,
       "display": false
     },
     {
-      "line": 110,
+      "line": 106,
       "column": 217,
       "display": false
     },
     {
-      "line": 110,
+      "line": 106,
       "column": 255,
       "display": false
     },
     {
-      "line": 110,
+      "line": 106,
       "column": 269,
       "display": false
     },
     {
-      "line": 110,
+      "line": 106,
       "column": 314,
       "display": false
     },
     {
-      "line": 110,
+      "line": 106,
       "column": 335,
       "display": false
     },
     {
-      "line": 110,
+      "line": 106,
       "column": 413,
       "display": false
     },
     {
-      "line": 110,
+      "line": 106,
       "column": 459,
       "display": false
     },
     {
-      "line": 110,
+      "line": 106,
       "column": 470,
       "display": false
     },
     {
-      "line": 110,
+      "line": 106,
       "column": 485,
       "display": false
     },
     {
-      "line": 112,
+      "line": 108,
       "column": 8,
       "display": false
     },
     {
-      "line": 112,
+      "line": 108,
       "column": 28,
       "display": false
     },
     {
-      "line": 112,
+      "line": 108,
       "column": 130,
       "display": false
     },
     {
-      "line": 112,
+      "line": 108,
       "column": 152,
       "display": false
     },
     {
-      "line": 112,
+      "line": 108,
       "column": 167,
       "display": false
     },
     {
-      "line": 112,
+      "line": 108,
       "column": 214,
       "display": false
     },
     {
-      "line": 112,
+      "line": 108,
       "column": 272,
       "display": false
     },
     {
-      "line": 112,
+      "line": 108,
       "column": 300,
       "display": false
     },
     {
-      "line": 114,
+      "line": 110,
       "column": 34,
       "display": false
     },
     {
-      "line": 114,
+      "line": 110,
       "column": 56,
       "display": false
     },
     {
-      "line": 114,
+      "line": 110,
       "column": 82,
       "display": false
     },
     {
-      "line": 114,
+      "line": 110,
       "column": 117,
       "display": false
     },
     {
-      "line": 114,
+      "line": 110,
       "column": 132,
       "display": false
     },
     {
-      "line": 114,
+      "line": 110,
       "column": 151,
       "display": false
     },
     {
-      "line": 114,
+      "line": 110,
       "column": 178,
       "display": false
     },
     {
-      "line": 114,
+      "line": 110,
       "column": 216,
       "display": false
     },
     {
-      "line": 114,
+      "line": 110,
       "column": 227,
       "display": false
     },
     {
-      "line": 114,
+      "line": 110,
       "column": 352,
       "display": false
     },
     {
-      "line": 114,
+      "line": 110,
       "column": 394,
       "display": false
     },
     {
-      "line": 114,
+      "line": 110,
       "column": 409,
       "display": false
     },
     {
-      "line": 116,
+      "line": 112,
       "column": 6,
       "display": false
     },
     {
-      "line": 116,
+      "line": 112,
       "column": 37,
       "display": false
     },
     {
-      "line": 116,
+      "line": 112,
       "column": 62,
       "display": false
     },
     {
-      "line": 116,
+      "line": 112,
       "column": 107,
       "display": false
     },
     {
-      "line": 116,
+      "line": 112,
       "column": 120,
       "display": false
     },
     {
-      "line": 116,
+      "line": 112,
       "column": 131,
       "display": false
     },
     {
-      "line": 116,
+      "line": 112,
       "column": 159,
       "display": false
     },
     {
-      "line": 116,
+      "line": 112,
       "column": 204,
       "display": false
     },
     {
-      "line": 116,
+      "line": 112,
       "column": 261,
       "display": false
     },
     {
-      "line": 116,
+      "line": 112,
       "column": 270,
       "display": false
     },
     {
-      "line": 116,
+      "line": 112,
       "column": 314,
       "display": false
     },
     {
-      "line": 116,
+      "line": 112,
       "column": 394,
       "display": false
     },
     {
-      "line": 116,
+      "line": 112,
       "column": 441,
       "display": false
     },
     {
-      "line": 116,
+      "line": 112,
       "column": 460,
       "display": false
     },
     {
-      "line": 116,
+      "line": 112,
       "column": 488,
       "display": false
     },
     {
-      "line": 116,
+      "line": 112,
       "column": 510,
       "display": false
     },
     {
-      "line": 116,
+      "line": 112,
       "column": 564,
       "display": false
     },
     {
-      "line": 116,
+      "line": 112,
       "column": 585,
       "display": false
     },
     {
-      "line": 116,
+      "line": 112,
       "column": 602,
       "display": false
     },
     {
-      "line": 116,
+      "line": 112,
       "column": 633,
       "display": false
     },
     {
-      "line": 116,
+      "line": 112,
       "column": 653,
       "display": false
     },
     {
-      "line": 116,
+      "line": 112,
       "column": 676,
       "display": false
     },
     {
-      "line": 116,
+      "line": 112,
       "column": 689,
       "display": false
     },
     {
-      "line": 116,
+      "line": 112,
       "column": 774,
       "display": false
     },
     {
-      "line": 120,
+      "line": 116,
       "column": 18,
       "display": false
     },
     {
-      "line": 120,
+      "line": 116,
       "column": 57,
       "display": false
     },
     {
-      "line": 120,
+      "line": 116,
       "column": 95,
       "display": false
     },
     {
-      "line": 120,
+      "line": 116,
       "column": 122,
       "display": false
     },
     {
-      "line": 120,
+      "line": 116,
       "column": 139,
       "display": false
     },
     {
-      "line": 120,
+      "line": 116,
       "column": 176,
       "display": false
     },
     {
-      "line": 122,
+      "line": 118,
       "column": 19,
       "display": false
     },
     {
-      "line": 122,
+      "line": 118,
       "column": 53,
       "display": false
     },
     {
-      "line": 122,
+      "line": 118,
       "column": 116,
       "display": false
     },
     {
-      "line": 122,
+      "line": 118,
       "column": 154,
       "display": false
     },
     {
-      "line": 122,
+      "line": 118,
       "column": 204,
       "display": false
     },
     {
-      "line": 122,
+      "line": 118,
       "column": 321,
       "display": false
     },
     {
-      "line": 122,
+      "line": 118,
       "column": 350,
       "display": false
     },
     {
-      "line": 122,
+      "line": 118,
       "column": 365,
       "display": false
     },
     {
-      "line": 122,
+      "line": 118,
       "column": 505,
       "display": false
     },
     {
-      "line": 122,
+      "line": 118,
       "column": 667,
       "display": false
     },
     {
-      "line": 122,
+      "line": 118,
       "column": 719,
       "display": false
     },
     {
-      "line": 122,
+      "line": 118,
       "column": 775,
       "display": false
     },
     {
-      "line": 124,
+      "line": 120,
       "column": 36,
       "display": false
     },
     {
-      "line": 126,
+      "line": 122,
       "column": 1,
       "display": true
     },
     {
-      "line": 131,
+      "line": 127,
       "column": 15,
       "display": false
     },
     {
-      "line": 131,
+      "line": 127,
       "column": 72,
       "display": false
     },
     {
-      "line": 131,
+      "line": 127,
       "column": 101,
       "display": false
     },
     {
-      "line": 131,
+      "line": 127,
       "column": 121,
       "display": false
     },
     {
-      "line": 131,
+      "line": 127,
       "column": 168,
       "display": false
     },
     {
-      "line": 131,
+      "line": 127,
       "column": 218,
       "display": false
     },
     {
-      "line": 131,
+      "line": 127,
       "column": 339,
       "display": false
     },
     {
-      "line": 133,
+      "line": 129,
       "column": 26,
       "display": false
     },
     {
-      "line": 133,
+      "line": 129,
       "column": 79,
       "display": false
     },
     {
-      "line": 133,
+      "line": 129,
       "column": 160,
       "display": false
     },
     {
-      "line": 133,
+      "line": 129,
       "column": 210,
       "display": false
     },
     {
-      "line": 135,
+      "line": 131,
       "column": 28,
       "display": false
     },
     {
-      "line": 135,
+      "line": 131,
       "column": 51,
       "display": false
     },
     {
-      "line": 135,
+      "line": 131,
       "column": 99,
       "display": false
     },
     {
-      "line": 135,
+      "line": 131,
       "column": 121,
       "display": false
     },
     {
-      "line": 137,
+      "line": 133,
       "column": 1,
       "display": true
     },
     {
-      "line": 141,
+      "line": 137,
       "column": 136,
       "display": false
     },
     {
-      "line": 146,
+      "line": 142,
       "column": 51,
       "display": false
     },
     {
-      "line": 146,
+      "line": 142,
       "column": 71,
       "display": false
     },
     {
-      "line": 148,
+      "line": 144,
       "column": 5,
       "display": false
     },
     {
-      "line": 148,
+      "line": 144,
       "column": 17,
       "display": false
     },
     {
-      "line": 148,
+      "line": 144,
       "column": 51,
       "display": false
     },
     {
-      "line": 148,
+      "line": 144,
       "column": 92,
       "display": false
     },
     {
-      "line": 148,
+      "line": 144,
       "column": 127,
       "display": false
     },
     {
-      "line": 148,
+      "line": 144,
       "column": 164,
       "display": false
     },
     {
-      "line": 148,
+      "line": 144,
       "column": 251,
       "display": false
     },
     {
-      "line": 148,
+      "line": 144,
       "column": 288,
       "display": false
     },
     {
-      "line": 150,
+      "line": 146,
       "column": 1,
       "display": true
     },
     {
-      "line": 154,
+      "line": 150,
       "column": 179,
       "display": false
     },
     {
-      "line": 154,
+      "line": 150,
       "column": 194,
       "display": false
     },
     {
-      "line": 154,
+      "line": 150,
       "column": 215,
       "display": false
     },
     {
-      "line": 154,
+      "line": 150,
       "column": 268,
       "display": false
     },
     {
-      "line": 154,
+      "line": 150,
       "column": 283,
       "display": false
     },
     {
-      "line": 154,
+      "line": 150,
       "column": 314,
       "display": false
     },
     {
-      "line": 154,
+      "line": 150,
       "column": 393,
       "display": false
     },
     {
-      "line": 154,
+      "line": 150,
       "column": 559,
       "display": false
     },
     {
-      "line": 154,
+      "line": 150,
       "column": 592,
       "display": false
     },
     {
-      "line": 154,
+      "line": 150,
       "column": 610,
       "display": false
     },
     {
-      "line": 158,
+      "line": 154,
       "column": 5,
       "display": false
     },
     {
-      "line": 160,
+      "line": 156,
       "column": 1,
       "display": true
     },
     {
-      "line": 164,
+      "line": 160,
       "column": 28,
       "display": false
     },
     {
-      "line": 164,
+      "line": 160,
       "column": 65,
       "display": false
     },
     {
-      "line": 164,
+      "line": 160,
       "column": 80,
       "display": false
     },
     {
+      "line": 160,
+      "column": 107,
+      "display": false
+    },
+    {
+      "line": 162,
+      "column": 4,
+      "display": false
+    },
+    {
+      "line": 162,
+      "column": 26,
+      "display": false
+    },
+    {
+      "line": 162,
+      "column": 44,
+      "display": false
+    },
+    {
+      "line": 162,
+      "column": 85,
+      "display": false
+    },
+    {
+      "line": 162,
+      "column": 99,
+      "display": false
+    },
+    {
+      "line": 162,
+      "column": 126,
+      "display": false
+    },
+    {
+      "line": 163,
+      "column": 85,
+      "display": false
+    },
+    {
+      "line": 163,
+      "column": 115,
+      "display": false
+    },
+    {
+      "line": 163,
+      "column": 160,
+      "display": false
+    },
+    {
+      "line": 164,
+      "column": 36,
+      "display": false
+    },
+    {
+      "line": 164,
+      "column": 83,
+      "display": false
+    },
+    {
       "line": 164,
       "column": 107,
       "display": false
     },
     {
       "line": 166,
-      "column": 4,
-      "display": false
-    },
-    {
-      "line": 166,
-      "column": 26,
-      "display": false
-    },
-    {
-      "line": 166,
-      "column": 44,
-      "display": false
-    },
-    {
-      "line": 166,
-      "column": 85,
-      "display": false
-    },
-    {
-      "line": 166,
-      "column": 99,
-      "display": false
-    },
-    {
-      "line": 166,
-      "column": 126,
-      "display": false
-    },
-    {
-      "line": 167,
-      "column": 85,
-      "display": false
-    },
-    {
-      "line": 167,
-      "column": 115,
-      "display": false
-    },
-    {
-      "line": 167,
-      "column": 160,
-      "display": false
-    },
-    {
-      "line": 168,
-      "column": 36,
-      "display": false
-    },
-    {
-      "line": 168,
-      "column": 83,
-      "display": false
-    },
-    {
-      "line": 168,
-      "column": 107,
-      "display": false
-    },
-    {
-      "line": 170,
       "column": 23,
       "display": false
     },
     {
-      "line": 170,
+      "line": 166,
       "column": 89,
       "display": false
     },
     {
-      "line": 172,
+      "line": 168,
       "column": 1,
       "display": true
     },
     {
-      "line": 179,
+      "line": 175,
       "column": 6,
       "display": false
     },
     {
-      "line": 179,
+      "line": 175,
       "column": 36,
       "display": false
     },
     {
-      "line": 179,
+      "line": 175,
       "column": 67,
       "display": false
     },
     {
-      "line": 179,
+      "line": 175,
       "column": 106,
       "display": false
     },
     {
-      "line": 179,
+      "line": 175,
       "column": 119,
       "display": false
     },
     {
-      "line": 179,
+      "line": 175,
       "column": 143,
       "display": false
     },
     {
-      "line": 179,
+      "line": 175,
       "column": 170,
       "display": false
     },
     {
-      "line": 179,
+      "line": 175,
       "column": 189,
       "display": false
     },
     {
-      "line": 179,
+      "line": 175,
       "column": 275,
       "display": false
     },
     {
-      "line": 181,
+      "line": 177,
       "column": 23,
       "display": false
     },
     {
-      "line": 181,
+      "line": 177,
       "column": 44,
       "display": false
     },
     {
-      "line": 181,
+      "line": 177,
       "column": 65,
       "display": false
     },
     {
-      "line": 181,
+      "line": 177,
       "column": 98,
       "display": false
     },
     {
-      "line": 183,
+      "line": 179,
       "column": 1,
       "display": true
     },
     {
-      "line": 187,
+      "line": 183,
       "column": 60,
       "display": false
     },
     {
-      "line": 187,
+      "line": 183,
       "column": 102,
       "display": false
     },
     {
-      "line": 187,
+      "line": 183,
       "column": 140,
       "display": false
     },
     {
-      "line": 187,
+      "line": 183,
       "column": 212,
       "display": false
     },
     {
-      "line": 187,
+      "line": 183,
       "column": 241,
       "display": false
     },
     {
-      "line": 187,
+      "line": 183,
       "column": 297,
       "display": false
     },
     {
-      "line": 187,
+      "line": 183,
       "column": 308,
       "display": false
     },
     {
-      "line": 187,
+      "line": 183,
       "column": 377,
       "display": false
     },
     {
-      "line": 189,
+      "line": 185,
       "column": 6,
       "display": false
     },
     {
-      "line": 189,
+      "line": 185,
       "column": 40,
       "display": false
     },
     {
-      "line": 189,
+      "line": 185,
       "column": 88,
       "display": false
     },
     {
-      "line": 189,
+      "line": 185,
       "column": 107,
       "display": false
     },
     {
-      "line": 191,
+      "line": 187,
       "column": 36,
       "display": false
     },
     {
-      "line": 191,
+      "line": 187,
       "column": 52,
       "display": false
     },
     {
-      "line": 191,
+      "line": 187,
       "column": 76,
       "display": false
     },
     {
-      "line": 191,
+      "line": 187,
       "column": 112,
       "display": false
     },
     {
-      "line": 191,
+      "line": 187,
       "column": 145,
       "display": false
     },
     {
-      "line": 191,
+      "line": 187,
       "column": 179,
       "display": false
     },
     {
-      "line": 193,
+      "line": 189,
       "column": 1,
       "display": true
     },
     {
-      "line": 197,
+      "line": 193,
       "column": 27,
       "display": false
     },
     {
-      "line": 199,
+      "line": 195,
       "column": 1,
       "display": true
     },
     {
-      "line": 204,
+      "line": 200,
       "column": 54,
       "display": false
     },
     {
-      "line": 204,
+      "line": 200,
       "column": 79,
       "display": false
     },
     {
-      "line": 204,
+      "line": 200,
       "column": 95,
       "display": false
     },
     {
-      "line": 204,
+      "line": 200,
       "column": 115,
       "display": false
     },
     {
-      "line": 206,
+      "line": 202,
       "column": 1,
       "display": true
     },
     {
-      "line": 210,
+      "line": 206,
       "column": 71,
       "display": false
     },
     {
-      "line": 210,
+      "line": 206,
       "column": 109,
       "display": false
     },
     {
-      "line": 210,
+      "line": 206,
       "column": 142,
       "display": false
     },
     {
-      "line": 210,
+      "line": 206,
       "column": 195,
       "display": false
     },
     {
-      "line": 210,
+      "line": 206,
       "column": 226,
       "display": false
     },
     {
-      "line": 210,
+      "line": 206,
       "column": 292,
       "display": false
     },
     {
-      "line": 212,
+      "line": 208,
       "column": 107,
       "display": false
     },
     {
-      "line": 212,
+      "line": 208,
       "column": 128,
       "display": false
     },
     {
-      "line": 214,
+      "line": 210,
       "column": 1,
       "display": true
     },
     {
-      "line": 218,
+      "line": 214,
       "column": 164,
       "display": false
     },
     {
-      "line": 218,
+      "line": 214,
       "column": 236,
       "display": false
     },
     {
-      "line": 220,
+      "line": 216,
       "column": 63,
       "display": false
     },
     {
-      "line": 220,
+      "line": 216,
       "column": 140,
       "display": false
     },
     {
-      "line": 220,
+      "line": 216,
       "column": 169,
       "display": false
     },
     {
-      "line": 220,
+      "line": 216,
       "column": 232,
       "display": false
     },
     {
-      "line": 220,
+      "line": 216,
       "column": 370,
       "display": false
     },
     {
-      "line": 222,
+      "line": 218,
       "column": 1,
       "display": true
     },
     {
-      "line": 226,
+      "line": 222,
       "column": 8,
       "display": false
     },
     {
-      "line": 226,
+      "line": 222,
       "column": 27,
       "display": false
     },
     {
-      "line": 226,
+      "line": 222,
       "column": 49,
       "display": false
     },
     {
-      "line": 226,
+      "line": 222,
       "column": 93,
       "display": false
     },
     {
-      "line": 226,
+      "line": 222,
       "column": 125,
       "display": false
     },
     {
-      "line": 226,
+      "line": 222,
       "column": 200,
       "display": false
     },
     {
-      "line": 226,
+      "line": 222,
       "column": 236,
       "display": false
     },
     {
-      "line": 226,
+      "line": 222,
       "column": 267,
       "display": false
     },
     {
-      "line": 226,
+      "line": 222,
       "column": 317,
       "display": false
     },
     {
-      "line": 230,
+      "line": 226,
       "column": 17,
       "display": false
     },
     {
-      "line": 230,
+      "line": 226,
       "column": 73,
       "display": false
     },
     {
-      "line": 230,
+      "line": 226,
       "column": 115,
       "display": false
     },
     {
-      "line": 230,
+      "line": 226,
       "column": 141,
       "display": false
     },
     {
-      "line": 230,
+      "line": 226,
       "column": 175,
       "display": false
     },
     {
-      "line": 230,
+      "line": 226,
       "column": 204,
       "display": false
     },
     {
-      "line": 232,
+      "line": 228,
       "column": 1,
       "display": true
     },
     {
-      "line": 236,
+      "line": 232,
       "column": 89,
       "display": false
     },
     {
-      "line": 236,
+      "line": 232,
       "column": 108,
       "display": false
     },
     {
-      "line": 236,
+      "line": 232,
       "column": 130,
       "display": false
     },
     {
-      "line": 236,
+      "line": 232,
       "column": 141,
       "display": false
     },
     {
-      "line": 236,
+      "line": 232,
       "column": 174,
       "display": false
     },
     {
-      "line": 236,
+      "line": 232,
       "column": 201,
       "display": false
     },
     {
-      "line": 236,
+      "line": 232,
       "column": 230,
       "display": false
     },
     {
-      "line": 236,
+      "line": 232,
       "column": 246,
       "display": false
     },
     {
-      "line": 236,
+      "line": 232,
       "column": 280,
       "display": false
     },
     {
-      "line": 236,
+      "line": 232,
       "column": 308,
       "display": false
     },
     {
-      "line": 236,
+      "line": 232,
       "column": 338,
       "display": false
     },
     {
-      "line": 236,
+      "line": 232,
       "column": 351,
       "display": false
     },
     {
-      "line": 236,
+      "line": 232,
       "column": 363,
       "display": false
     },
     {
-      "line": 236,
+      "line": 232,
       "column": 460,
       "display": false
     },
     {
-      "line": 236,
+      "line": 232,
       "column": 574,
       "display": false
     },
     {
-      "line": 238,
+      "line": 234,
       "column": 1,
       "display": true
     },
     {
-      "line": 242,
+      "line": 238,
       "column": 7,
       "display": false
     },
     {
-      "line": 242,
+      "line": 238,
       "column": 34,
       "display": false
     },
     {
-      "line": 242,
+      "line": 238,
       "column": 62,
       "display": false
     },
     {
-      "line": 242,
+      "line": 238,
       "column": 95,
       "display": false
     },
     {
-      "line": 242,
+      "line": 238,
       "column": 135,
       "display": false
     },
     {
-      "line": 244,
+      "line": 240,
       "column": 58,
       "display": false
     },
     {
-      "line": 244,
+      "line": 240,
       "column": 122,
       "display": false
     },
     {
-      "line": 244,
+      "line": 240,
       "column": 168,
       "display": false
     },
     {
-      "line": 244,
+      "line": 240,
       "column": 192,
       "display": false
     },
     {
-      "line": 244,
+      "line": 240,
       "column": 217,
       "display": false
     },
     {
-      "line": 244,
+      "line": 240,
       "column": 305,
       "display": false
     },
     {
-      "line": 244,
+      "line": 240,
       "column": 374,
       "display": false
     },
     {
-      "line": 244,
+      "line": 240,
       "column": 387,
       "display": false
     },
     {
-      "line": 244,
+      "line": 240,
       "column": 414,
       "display": false
     },
     {
-      "line": 244,
+      "line": 240,
       "column": 452,
       "display": false
     },
     {
-      "line": 244,
+      "line": 240,
       "column": 490,
       "display": false
     },
     {
-      "line": 244,
+      "line": 240,
       "column": 537,
       "display": false
     },
     {
-      "line": 244,
+      "line": 240,
       "column": 553,
       "display": false
     },
     {
-      "line": 244,
+      "line": 240,
       "column": 583,
       "display": false
     },
     {
-      "line": 244,
+      "line": 240,
       "column": 647,
       "display": false
     },
     {
-      "line": 246,
+      "line": 242,
       "column": 25,
       "display": false
     },
     {
-      "line": 246,
+      "line": 242,
       "column": 35,
       "display": false
     },
     {
-      "line": 246,
+      "line": 242,
       "column": 70,
       "display": false
     },
     {
-      "line": 246,
+      "line": 242,
       "column": 108,
       "display": false
     },
     {
-      "line": 246,
+      "line": 242,
       "column": 138,
       "display": false
     },
     {
-      "line": 246,
+      "line": 242,
       "column": 208,
       "display": false
     },
     {
-      "line": 246,
+      "line": 242,
       "column": 271,
       "display": false
     },
     {
-      "line": 246,
+      "line": 242,
       "column": 311,
       "display": false
     },
     {
-      "line": 246,
+      "line": 242,
       "column": 378,
       "display": false
     },
     {
-      "line": 250,
+      "line": 246,
       "column": 6,
       "display": false
     },
     {
-      "line": 250,
+      "line": 246,
       "column": 51,
       "display": false
     },
     {
-      "line": 250,
+      "line": 246,
       "column": 87,
       "display": false
     },
     {
-      "line": 250,
+      "line": 246,
       "column": 117,
       "display": false
     },
     {
-      "line": 250,
+      "line": 246,
       "column": 144,
       "display": false
     },
     {
-      "line": 250,
+      "line": 246,
       "column": 221,
       "display": false
     },
     {
-      "line": 252,
+      "line": 248,
       "column": 1,
       "display": true
     },
     {
-      "line": 256,
+      "line": 252,
       "column": 33,
       "display": false
     },
     {
-      "line": 258,
+      "line": 254,
       "column": 11,
       "display": false
     },
     {
-      "line": 258,
+      "line": 254,
       "column": 29,
       "display": false
     },
     {
-      "line": 258,
+      "line": 254,
       "column": 97,
       "display": false
     },
     {
-      "line": 258,
+      "line": 254,
       "column": 152,
       "display": false
     },
     {
-      "line": 258,
+      "line": 254,
       "column": 230,
       "display": false
     },
     {
-      "line": 258,
+      "line": 254,
       "column": 354,
       "display": false
     },
     {
-      "line": 258,
+      "line": 254,
       "column": 370,
       "display": false
     },
     {
-      "line": 258,
+      "line": 254,
       "column": 469,
       "display": false
     },
     {
-      "line": 258,
+      "line": 254,
       "column": 492,
       "display": false
     },
     {
-      "line": 258,
+      "line": 254,
       "column": 529,
       "display": false
     },
     {
-      "line": 264,
+      "line": 260,
       "column": 62,
       "display": false
     },
     {
-      "line": 264,
+      "line": 260,
       "column": 78,
       "display": false
     },
     {
-      "line": 264,
+      "line": 260,
       "column": 148,
       "display": false
     },
     {
-      "line": 264,
+      "line": 260,
       "column": 176,
       "display": false
     },
     {
-      "line": 264,
+      "line": 260,
       "column": 227,
       "display": false
     },
     {
-      "line": 264,
+      "line": 260,
       "column": 238,
       "display": false
     },
     {
-      "line": 264,
+      "line": 260,
       "column": 505,
       "display": false
     },
     {
-      "line": 264,
+      "line": 260,
       "column": 534,
       "display": false
     },
     {
-      "line": 264,
+      "line": 260,
       "column": 621,
       "display": false
     },
     {
-      "line": 266,
+      "line": 262,
       "column": 46,
       "display": false
     },
     {
-      "line": 266,
+      "line": 262,
       "column": 77,
       "display": false
     },
     {
-      "line": 266,
+      "line": 262,
       "column": 135,
       "display": false
     },
     {
-      "line": 266,
+      "line": 262,
       "column": 161,
-      "display": false
-    },
-    {
-      "line": 270,
-      "column": 132,
       "display": false
     }
   ],
   "non_ascii_math_characters": [],
   "math_syntax_check": "passed: local KaTeX strict rendering",
   "katex_version": "0.18.7",
-  "mathml_expressions": 406,
+  "mathml_expressions": 400,
   "heading_ids": {
     "exceptional-sets-of-hyperfinite-exhaustions-on-the-p-adic-integers": "Exceptional sets of hyperfinite exhaustions on the p-adic integers",
     "abstract": "Abstract",
@@ -2058,7 +2028,7 @@
     "4-2-charging-a-ball-at-its-own-precision": "4.2. Charging a ball at its own precision",
     "4-3-returning-to-the-exceptional-set": "4.3. Returning to the exceptional set",
     "5-the-role-of-the-hypotheses": "5. The role of the hypotheses",
-    "6-sources-and-scope": "6. Sources and scope"
+    "references": "References"
   },
   "duplicate_ids": [],
   "local_links_checked": 11,
@@ -2066,14 +2036,14 @@
   "runtime_scripts": false,
   "external_stylesheets": false,
   "browser_layout_verified": false,
-  "latex_inline_math_count": 384,
+  "latex_inline_math_count": 378,
   "latex_display_math_count": 22,
   "latex_math_preserved_verbatim": true,
   "latex_compiled": true,
   "latex_sections_follow_source_numbering": true,
-  "html_sha256": "071e6a631b3d76077875993a0c0e2f42ce590a2f4f36ac53147d1be95e956e76",
-  "latex_sha256": "0eb1b3e85250dce726fe183c273e3d6d90307f27b33a2b8b6377e2d2330eb9d3",
-  "pdf_sha256": "9bb26c2edaeac4d4f0eede268861ea622ac3662143da11786ed40bc74636005f",
+  "html_sha256": "216a9cad7470fa9d81833260ff804a2b7f4fe2936e748f0203298a55464498d7",
+  "latex_sha256": "eb0dfdf61920875ffcba032c4751f1c4f6632909b2d1a586f60a2e4a5a871c21",
+  "pdf_sha256": "74cea2e8fd2034590a06e139f6ea46de481215e71f43b4383c3b7e5f63c0b2fc",
   "pdf_warnings": [],
   "latex_passes": 2,
   "pdf_output": "Exceptional-sets.pdf",

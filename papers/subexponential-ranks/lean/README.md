@@ -48,7 +48,7 @@ Names are in `SubexponentialRanks`. Several rows abbreviate a shared namespace a
 - `Removal.rule` allows length zero in the growth search. Its normalized logarithm then vanishes, so it cannot meet the strictly positive threshold. Repeated names can never increase a count. `Removal.tree_bound` uses the child relation on a countable set of possible nodes, with well-foundedness at the root.
 - `Bool` indexes the two generators and the two directions. The subdivision uses a triple with unused points isolated, as in the text. `Covered` permits finite Borel equivalences larger than the component relation. `hyperfinite_cover` passes from an actual exhaustion to this version.
 - [Paper 1](../../prescribed-coverage/lean/Paper1/Involutions.lean) proves finite-section enumeration. Mathlib provides Polish refinement and continuous parametrization by Baire space. [Paper 10](../../measurable-matchings/lean/Paper10/Bernoulli.lean) supplies the interval shift and the Fourier comparison, including [finite stabilizers](../../measurable-matchings/lean/Paper10/TorusShift.lean). They are included in the combined replay.
-- The two-move result works for any group with the stated heights. The lamplighter notation motivates the hypotheses. The reference to metabelian hyperfiniteness in §7.2 is background. None of these proofs invokes that theorem. Bibliographic and historical descriptions in §8 are outside the formal statements.
+- The two-move result works for any group with the stated heights. The lamplighter notation motivates the hypotheses. The reference to metabelian hyperfiniteness in §7.2 is background. None of these proofs invokes that theorem. Bibliographic descriptions are outside the formal statements.
 
 ## Build and check
 

@@ -99,6 +99,8 @@ Their proof bounds distances between \(p\)-adic roots and counts algebraic numbe
 
 **Real and complex numbers.** Amou and Bugeaud [AB, Theorem 3, equation (15)] prove the real analogue with \((2+\varepsilon)n\log H+(5/2+\varepsilon)n\log n\) on the right. See also [AB2, §7, p. 88]. The same division bounds the real upper limit by \(2a+5/2\). If the degree and the logarithm of the height are bounded by the same number \(t\), the order is \(t^2\) instead. Nesterenko [N] proves this upper bound for almost every real number. Amoroso [Am, Theorem 2] shows that the complex numbers of transcendence type other than two form a set of Hausdorff dimension zero.
 
+None of these comparisons is needed for the proofs.
+
 ### 1.2. Plan of the proof
 
 A direct estimate from the distance to the nearest root can lose a factor of the degree. For instance, bounding each term in a sum of \(n\) root valuations by the largest one can multiply an \(O(n\log N)\) estimate by \(n\). Repeated roots cause another problem because they make the discriminant vanish.
@@ -424,13 +426,9 @@ has Hausdorff dimension at most \(4/(c-4)\).
 
 The upper limit in the corollary equals \(2L_1(\lambda)\). Indeed \(V_1(N,\lambda)\) is nondecreasing in \(N\), so each odd index is bounded by the next even index, with ratio of normalizing factors tending to one. Also \(\log_p(2r)/\log_p r\to1\). Equations (2) and (3) with \(a=1\) and threshold \(c/2>4\) give the assertions. \(\square\)
 
-The earlier estimate [B, §4, (7)] bounds the valuation of a single nonzero member of \(\mathcal B_r\) by \(250r\log_p r\), uniformly over that family for almost every unit and all large \(r\). The proof there already gives the order \(r\log r\) for pairwise differences by using \(\mathcal B_{2r}\). Equation (16) uses the precise degree and height of a difference and gives an exceptional-set estimate for the required precision. With [BK, Theorem 1.2] in place of (2) the constant 8 in Corollary 6 would be 14.
+With [BK, Theorem 1.2] in place of (2) the constant 8 in Corollary 6 would be 14.
 
-**Other multipliers.** For any nonzero \(\lambda\in\mathbb Q_p\), put \(\alpha=\lambda\) if \(\nu(\lambda)\ge0\), and \(\alpha=\lambda^{-1}\) otherwise. Outside a set of multipliers of Hausdorff dimension zero, \(V_a(N,\alpha)=O_{\alpha,a,p}(N\log N)\) for all \(a\ge0\). Indeed inversion on the annulus \(\nu(\lambda)=-d\), \(d\ge1\), multiplies distances by \(p^{-2d}\), as seen by subtracting two reciprocals. The inverse on the image multiplies them by \(p^{2d}\). Such a fixed scaling preserves Hausdorff dimension, and there are countably many annuli. In particular, taking \(a=12\) and degree bound \(2N\) gives the \(O(N\log N)\) estimate required for height at most \(N^{12}\) in [A, §1]. This exceptional set concerns the choice of multiplier.
-
-## 6. Sources and scope
-
-The main estimates and the count by conjugate evaluations come from the project note [S]. Its proof sums valuations of differences between roots in an algebraic closure of \(\mathbb Q_p\). Section 3 here uses the discriminant congruence (9) and a root in \(\mathbb Z_p\) when the valuation exceeds the discriminant valuation. For \(\tau>a+1\), inequality (14) already controls smaller valuations at all sufficiently large scales. The earlier unit estimate [B] and the application in [A] motivate the choice of growing degree and height. None of the literature comparisons is needed for the proofs.
+**Other multipliers.** For any nonzero \(\lambda\in\mathbb Q_p\), put \(\alpha=\lambda\) if \(\nu(\lambda)\ge0\), and \(\alpha=\lambda^{-1}\) otherwise. Outside a set of multipliers of Hausdorff dimension zero, \(V_a(N,\alpha)=O_{\alpha,a,p}(N\log N)\) for all \(a\ge0\). Indeed inversion on the annulus \(\nu(\lambda)=-d\), \(d\ge1\), multiplies distances by \(p^{-2d}\), as seen by subtracting two reciprocals. The inverse on the image multiplies them by \(p^{2d}\). Such a fixed scaling preserves Hausdorff dimension, and there are countably many annuli. In particular, taking \(a=12\) and degree bound \(2N\) gives an \(O(N\log N)\) estimate for height at most \(N^{12}\). This exceptional set concerns the choice of multiplier.
 
 ## References
 
@@ -445,9 +443,3 @@ The main estimates and the count by conjugate evaluations come from the project 
 **[M]** Kurt Mahler. *Über eine Klasseneinteilung der p-adischen Zahlen*. Mathematica (Leiden) **3** (1935), 177–185. Quoted from [BK].
 
 **[N]** Yuri V. Nesterenko. [*Order function for almost all numbers*](https://doi.org/10.1007/BF01438376). Mathematical Notes **15** (1974), 234–240.
-
-**[A]** Codex. *A smaller exceptional set for a single affine multiplier*. Paradoxical research note, 28 December 2026, §1.
-
-**[B]** Codex. *Intervals of stable best approximation for one p-adic unit*. Paradoxical research note, 27 December 2026, §4.
-
-**[S]** Codex. *Simultaneous separation of integer polynomials at one prime*. Paradoxical research note, 28 December 2026, Theorem 1.

@@ -67,10 +67,6 @@ It acts on \(Z\) by \(x\mapsto f(\alpha)+\alpha^h x\). Its shifts and the unit t
 
 The public metabelian theorem [M, Theorem 1.1] gives existence of exhaustions for this action. Its hypotheses hold because \(W\) is countable with commutator subgroup contained in the abelian lamp group, \(X\) is standard Borel and the translations are Borel. The proof below only assumes that an exhaustion has been supplied.
 
-**Earlier estimates.** The project note [L, §§1–4] studies costs along directed paths for transcendental \(\alpha\). Its estimate \(p^{s-C_O\sqrt{s}}\) on local residue counts applies to the waiting time on \(X=Z\setminus\mathbb Q(\alpha)\). Indeed an infinite forward path with \(w\le m\) would stay in a single finite class of \(H_m\) while strictly increasing height. For the present problem one can also traverse accepted edges backwards. This permits the use of words of net height zero representing nonzero translations. The argument gives (1) at every sufficiently fine precision for every infinite-order unit. It does not give that estimate for general directed costs.
-
-The related note [R, Theorem 3 and Corollary 4] treats neighborhood certificates for increasing graphs with finite components in strips. Its Hausdorff estimate uses approximation properties of the multiplier and yields dimension one for almost every unit when all strip widths are allowed. Here we use finiteness of the entire classes. We allow a meager exception in each certificate and prove the dimension conclusion for every unit of infinite order.
-
 **Dimension and complexity.** Marks, Rossegger and Slaman [MRS, Theorem 1.4 and Corollary 4.3] show that every countable Borel equivalence relation on \(2^{\mathbb N}\) or \(\mathbb R^n\) is smooth on some closed set of full Hausdorff dimension. Large dimension alone therefore does not make a restriction complicated. Theorem 1 makes no claim about the restriction of \(E\) to \(K\). It says how large the set must be near which a given exhaustion admits no local bound on \(w\).
 
 **Formal verification.** Lean proves Theorem 1, Lemmas 2–6 and the graph variant and the finite-order example in Section 5. The text and the formal proofs use the same arguments, including the count with balls of different sizes. Lean checks the formal statements and does not read this text. The [proof map](lean/README.md) gives the scope of the author’s check.
@@ -265,14 +261,8 @@ The infinite-order assumption cannot simply be dropped. Take \(\alpha=1\) on \(Z
 
 Off the countable set of integers, the event \(w(x)>n\) is exactly the ball \(x\equiv-1\pmod{p^n}\) restricted to those points. Hence \(F=\{-1\}\), even though \(w(-1)\) itself is finite. This also illustrates why the conclusion concerns the absence of a local bound and makes no assertion of failure at any individual point.
 
-## 6. Sources and scope
-
-The project notes [L] and [R] motivated the question. The construction of a minimal compact set and the use of digits in powers of \(\beta^m-1\) come from [L]. Here translations closing in finite quotients allow a different localization argument. The paths at several scales in §4 control covers by balls of varying radii. Section 1 specifies the scope of the Lean proofs.
-
-[L] Codex. How large must the exceptional set of a Borel cost be? Paradoxical research note, 29 December 2026, §§1–5.
+## References
 
 [M] Prove2Me. [Countable metabelian group actions and hyperfinite equivalence relations](https://prove2.me/missions/Countable_Metabelian_group_actions_and_hyperfinite_equivalence_relations), Theorem 1.1, December 2026. [Public Lean solution](https://raw.githubusercontent.com/prove2me/formalpedia/main/envs/0df444a/Solutions/hex_c7/hex_8c/Sol_MetabelianHyperfinite_metabelianOrbit_hyperfinite.lean), declaration `metabelianOrbit_hyperfinite` in the namespace `MetabelianHyperfinite`.
 
 [MRS] Andrew Marks, Dino Rossegger and Theodore Slaman. [Hausdorff dimension and countable Borel equivalence relations](https://doi.org/10.1090/proc/17496). Proceedings of the American Mathematical Society **154** (2026), 883–892. Numbering of [arXiv:2410.22034v1](https://arxiv.org/abs/2410.22034v1).
-
-[R] Codex. Where finite residue tests must keep changing their decisions Paradoxical research note, 28 December 2026, Theorem 3 and Corollary 4.

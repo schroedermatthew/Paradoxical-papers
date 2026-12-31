@@ -3,7 +3,7 @@ import LampDimension.Boxes
 import Mathlib.Order.Interval.Finset.Fin
 import Mathlib.Data.Fintype.Pi
 
-/-! # §6.3. Qualitative clock input from the project's earlier Corollary 2
+/-! # §6.3. Qualitative clock input
 
 This argument supplies clocks at arbitrary accuracy. It gives no claim about
 the quantitative list size or simultaneous diameter in Theorem A. -/

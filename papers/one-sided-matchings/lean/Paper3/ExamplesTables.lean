@@ -5,7 +5,7 @@ import Paper3.ExamplesBasic
 
 Defines `tableH`, `tableL`, `tableP`, `tableThresh`, and `residueTable`, proves closure under
 addition, cofiniteness, the telescoping identity `d * L + 1 = (d - 1)^(2m)`, first nonmultiple,
-exact conductor `d * P`, and realization with `M = dℕ₀` or `M = S` (`rev34_residueTable_realized`).
+exact conductor `d * P`, and realization with `M = dℕ₀` or `M = S` (`residueTable_realized`).
 -/
 
 noncomputable section
@@ -202,7 +202,7 @@ theorem residueTable_unmodified_props {d m : ℕ} (hd : 3 ≤ d) (hm : 1 ≤ m) 
 /-- Realization of BOTH `(H, L, P)` residue tables (`variant = false/true`) as
 `C₀ = C₁ = B₀ = B₁ = B = S` with either `M = dℕ₀` or `M = S` (and matching word spectrum
 `W = gcd(M)ℕ₀`) on a minimal `d`-regular `(d + 1)`-colored Cantor forest with no invariant probability. -/
-theorem rev34_residueTable_realized {d m : ℕ} (hd : 3 ≤ d) (hm : 1 ≤ m)
+theorem residueTable_realized {d m : ℕ} (hd : 3 ≤ d) (hm : 1 ≤ m)
     (variant sameClopen : Bool) :
     let S := residueTable hd hm variant
     let M := if sameClopen then S else mulMonoid d

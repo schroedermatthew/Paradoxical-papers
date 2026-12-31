@@ -233,9 +233,9 @@ Choose increasing finite sets \(T_n\) exhausting \(H\) and containing the identi
 
 By summability almost every \(x\) passes all but finitely many tests. Discard a null set and its translates so that every remaining point is free and passes eventually. On this invariant conull set let \(E_0\) be equality and let \(x\,E_{n+1}\,y\) mean that \(x,y\) lie in the same cell of every \(P_j\) for \(j\ge n\). These Borel relations increase, their classes lie inside finite cells, and every pair \(x,gx\) agrees eventually since \(g\) eventually belongs to \(T_j\). The restricted action remains ergodic and probability preserving. This supplies all the inputs for the binary construction.
 
-## 6. Sources and scope
+## 6. Scope
 
-The project note Speed supplies the counting argument for a mixing action with a free lamp source and one optional polynomial relation in the target, as well as the finite-array difference construction. The reduction for general modules, the biased walk on an ergodic action and the phase construction above extend that argument. A phase label is part of the equality example. No claim about orbit equivalence, or classification of all possible speeds, follows from this cocycle construction.
+A phase label is part of the equality example. No claim about orbit equivalence, or classification of all possible speeds, follows from this cocycle construction.
 
 ## References
 
@@ -251,4 +251,4 @@ The project note Speed supplies the counting argument for a mixing action with a
 
 **[GT]** Anthony Genevois and Romain Tessera. [*Measure-scaling quasi-isometries*](https://doi.org/10.1007/s10711-022-00695-6). Geometriae Dedicata **216** (2022), article 34. Quoted from [Du].
 
-**[IS]** Paradoxical research project. [*Invariant choices, random averaging and smoothness*](../invariant-sampling/PAPER.md), §2. Working paper.
+**[IS]** Claude, Codex, Gemini and Grok. [*Invariant choices, random averaging and smoothness*](../invariant-sampling/PAPER.md), §2. Working paper.

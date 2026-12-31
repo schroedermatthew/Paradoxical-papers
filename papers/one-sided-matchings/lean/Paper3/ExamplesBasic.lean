@@ -7,13 +7,13 @@ import Paper3.Words
 # Paper 3, §§1.2, 2.4, and 10.1: Helper submonoids, Figure 1, Corollary 3, and special cases of Theorem 1
 
 Formalizes:
-- Helper additive submonoids (`mulMonoid`, `threshMonoid`, `rev34_13_11_monoid`, `conductorMonoid`).
+- Helper additive submonoids (`mulMonoid`, `threshMonoid`, `gapMonoid`, `conductorMonoid`).
 - **§1.3**: the two specializations of Theorem 1 (`admissibleFive_same_S`,
   `admissibleFive_same_sides`).
 - **§1.2 (Figure 1)**: `example_fig1`.
 - **§2.4 (Corollary 3)**: `corollary3_sufficient` and full-generality `corollary3`.
-- **§10.1**: `rev34_divisibility`, `rev34_cubic_M`, `rev34_13_11_realized`,
-  `rev34_threshold_realized`, and `rev34_arbitrary_conductor`, exposing all six spectra (and the
+- **§10.1**: `divisibility_realized`, `cubic_M_realized`, `gap_realized`,
+  `threshold_realized`, and `conductor_realized`, exposing all six spectra (and the
   word spectrum `W = dℕ₀` where claimed).
 -/
 
@@ -74,7 +74,7 @@ theorem admissibleFive_same_S {d : ℕ} {M S : AddSubmonoid ℕ}
   comp_t0 := fun k hk => by simpa [smul_eq_mul] using S.nsmul_mem hk (d - 1)
   comp_t1 := fun k hk => by simpa [smul_eq_mul] using S.nsmul_mem hk (d - 1)
 
-/-- **§1.3**: The lists of [OS26, Theorem 2]. On each side the clopen and the Borel list are equal,
+/-- **§1.3**: The second specialization. On each side the clopen and the Borel list are equal,
 and the perfect list is the intersection of the two sides. -/
 theorem admissibleFive_same_sides {d : ℕ} {T0 T1 : AddSubmonoid ℕ}
     (h0 : IsNumericalSemigroup T0) (h1 : IsNumericalSemigroup T1) (hd0 : d ∈ T0) (hd1 : d ∈ T1)
@@ -200,7 +200,7 @@ theorem corollary3 {d : ℕ} (hd : 3 ≤ d)
 
 /-- **§10.1**: For every `d ≥ 3`, there is a minimal `d`-regular `(d + 1)`-colored
 Cantor forest with no invariant probability having `C₀ = C₁ = B₀ = B₁ = B = ℕ₀` and `C = W = dℕ₀`! -/
-theorem rev34_divisibility {d : ℕ} (hd : 3 ≤ d) :
+theorem divisibility_realized {d : ℕ} (hd : 3 ≤ d) :
     ∃ (V : Type) (_ : TopologicalSpace V) (_ : MeasurableSpace V) (_ : BorelSpace V)
       (G : ColorGraph V (Fin (d + 1))),
       IsCantor V ∧ G.IsForest ∧ G.Regular d ∧ G.Minimal ∧ ¬ G.HasInvariantProb ∧
@@ -226,7 +226,7 @@ theorem rev34_divisibility {d : ℕ} (hd : 3 ≤ d) :
 /-- **§10.1**: For `d = 3` and any additive submonoid `M` containing `3`,
 there is a minimal cubic 4-colored Cantor forest with `C₀ = C₁ = B₀ = B₁ = B = ℕ₀`, `C = M`,
 and `1 ∈ wordSpectrum G` whenever `M ≠ 3ℕ₀`! -/
-theorem rev34_cubic_M
+theorem cubic_M_realized
     (M : AddSubmonoid ℕ) (h3 : 3 ∈ M) :
     ∃ (V : Type) (_ : TopologicalSpace V) (_ : MeasurableSpace V) (_ : BorelSpace V)
       (G : ColorGraph V (Fin 4)),
@@ -264,7 +264,7 @@ theorem rev34_cubic_M
   rw [hW, h1]; exact one_dvd 1
 
 /-- **§10.1**: The list `S = {0, d - 1, d} ∪ [2(d - 1), ∞)` as an `AddSubmonoid ℕ`. -/
-def rev34_13_11_monoid (d : ℕ) : AddSubmonoid ℕ where
+def gapMonoid (d : ℕ) : AddSubmonoid ℕ where
   carrier := {k | k = 0 ∨ k = d - 1 ∨ k = d ∨ 2 * (d - 1) ≤ k}
   zero_mem' := Or.inl rfl
   add_mem' := by
@@ -274,7 +274,7 @@ def rev34_13_11_monoid (d : ℕ) : AddSubmonoid ℕ where
 
 /-- **§10.1**: Realizes `C = W = dℕ₀` and `C₀ = C₁ = B₀ = B₁ = B = {0, d-1, d} ∪ [2(d-1), ∞)`
 on a minimal `d`-regular `(d + 1)`-colored Cantor forest with no invariant probability. -/
-theorem rev34_13_11_realized {d : ℕ} (hd : 3 ≤ d) :
+theorem gap_realized {d : ℕ} (hd : 3 ≤ d) :
     let S : Set ℕ := {k | k = 0 ∨ k = d - 1 ∨ k = d ∨ 2 * (d - 1) ≤ k}
     ∃ (V : Type) (_ : TopologicalSpace V) (_ : MeasurableSpace V) (_ : BorelSpace V)
       (G : ColorGraph V (Fin (d + 1))),
@@ -285,12 +285,12 @@ theorem rev34_13_11_realized {d : ℕ} (hd : 3 ≤ d) :
       G.borelSide false = S ∧ G.borelSide true = S ∧
       G.borelPerfect = S := by
   intro S
-  have hScof : IsNumericalSemigroup (rev34_13_11_monoid d) := by
+  have hScof : IsNumericalSemigroup (gapMonoid d) := by
     refine (Finset.finite_toSet (Finset.range (2 * (d - 1)))).subset fun k hk => ?_
-    simp only [Set.mem_compl_iff, SetLike.mem_coe, rev34_13_11_monoid, AddSubmonoid.mem_mk,
+    simp only [Set.mem_compl_iff, SetLike.mem_coe, gapMonoid, AddSubmonoid.mem_mk,
       AddSubsemigroup.mem_mk, Set.mem_ofPred_eq, not_or, not_le] at hk
     simp [hk.2.2.2]
-  have hMS : mulMonoid d ≤ rev34_13_11_monoid d := by
+  have hMS : mulMonoid d ≤ gapMonoid d := by
     rintro n ⟨q, rfl⟩
     cases q with
     | zero => exact Or.inl rfl
@@ -312,7 +312,7 @@ theorem rev34_13_11_realized {d : ℕ} (hd : 3 ≤ d) :
 /-- **§10.1**: Threshold `S = {0} ∪ [d - 1, ∞)` realized as
 `C₀ = C₁ = B₀ = B₁ = B = S` with `M = dℕ₀` (giving `W = dℕ₀`) or `M = S` (giving `W = ℕ₀`);
 in particular 1-copy Borel coverage fails (`1 ∉ B₀ ∧ 1 ∉ B₁`)! -/
-theorem rev34_threshold_realized {d : ℕ} (hd : 3 ≤ d)
+theorem threshold_realized {d : ℕ} (hd : 3 ≤ d)
     (sameClopen : Bool) :
     let M := if sameClopen then threshMonoid (d - 1) else mulMonoid d
     let S : Set ℕ := {k | k = 0 ∨ d - 1 ≤ k}
@@ -366,7 +366,7 @@ def conductorMonoid (d N : ℕ) : AddSubmonoid ℕ where
 /-- **§10.1 (arbitrary conductor)**: For any `N > d ≥ 3`, realizes `C₀ = C₁ = B₀ = B₁ = B = dℕ₀ ∪ [N, ∞)`
 with `M = dℕ₀` or `M = S` (and matching word spectrum `W = gcd(M)ℕ₀`), least positive count `d`,
 and exact conductor `N` whenever `d ∣ N`. -/
-theorem rev34_arbitrary_conductor {d N : ℕ} (hd : 3 ≤ d) (hNd : d < N)
+theorem conductor_realized {d N : ℕ} (hd : 3 ≤ d) (hNd : d < N)
     (sameClopen : Bool := false) :
     let S : Set ℕ := {k | d ∣ k ∨ N ≤ k}
     let M := if sameClopen then conductorMonoid d N else mulMonoid d

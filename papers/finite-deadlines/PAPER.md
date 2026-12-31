@@ -458,9 +458,9 @@ For the uniform samples, every set's mass changes by at most \(1/(n+2)\) between
 
 This example also explains why the finite-index conclusion of Section 2.2 was a property of the particular construction there. A positive lower limit by itself need not give the winning sequence that property.
 
-## 6. Sources and scope
+## 6. Scope
 
-The paper develops the Paradoxical research note *How much can a class capture by a fixed stage?*, especially Theorems 1, 4 and 6. The finite-index proof comes from the direct argument, Section 5.1. The note also treats a specified rule for merging classes. Here the objects being optimized are the partitions themselves. Section 4 adapts the proof to arbitrary sequences by splitting the merged fibers at each step. This requires only a cardinality bound at each stage. We use no assertion that every amenable action admits schedules satisfying (6).
+The objects being optimized are the partitions themselves. Section 4 treats arbitrary sequences by splitting the merged fibers at each step. This requires only a cardinality bound at each stage. We use no assertion that every amenable action admits schedules satisfying (6).
 
 ## References
 

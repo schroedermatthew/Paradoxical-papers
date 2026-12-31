@@ -4,7 +4,7 @@ import Mathlib.Data.Fintype.Perm
 import Mathlib.Data.Fintype.Prod
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 
-/-! # §6.3. Qualitative clock input from the project's earlier Corollary 2
+/-! # §6.3. Qualitative clock input
 
 This argument supplies clocks at arbitrary accuracy. It gives no claim about
 the quantitative list size or simultaneous diameter in Theorem A. -/

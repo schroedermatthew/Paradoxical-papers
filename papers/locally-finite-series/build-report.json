@@ -2,11 +2,11 @@
   "source": "PAPER.md",
   "html_output": "offlinepaper.html",
   "latex_output": "latex/main.tex",
-  "built_at_utc": "2026-12-31T07:58:16.241207+00:00",
+  "built_at_utc": "2026-12-31T11:05:25.191957+00:00",
   "status": "passed",
   "math_syntax_errors": [],
   "pdf_compiled": true,
-  "source_sha256": "c71b63a57a7f0fe092fa21d8c147b984ff5889130e7c2eeb5ff767e85ccbbabb",
+  "source_sha256": "26878915e78734633a7b9725ae75627da4b337341ffd7438969569cadefd8e44",
   "expected_math_count": 753,
   "inline_math_count": 714,
   "display_math_count": 39,
@@ -3594,17 +3594,17 @@
     },
     {
       "line": 427,
+      "column": 63,
+      "display": false
+    },
+    {
+      "line": 427,
+      "column": 88,
+      "display": false
+    },
+    {
+      "line": 427,
       "column": 267,
-      "display": false
-    },
-    {
-      "line": 427,
-      "column": 292,
-      "display": false
-    },
-    {
-      "line": 427,
-      "column": 471,
       "display": false
     },
     {
@@ -3800,12 +3800,12 @@
     "4-2-counting-separations-of-a-fixed-pair": "4.2. Counting separations of a fixed pair",
     "5-comparing-the-hypotheses": "5. Comparing the hypotheses",
     "5-1-two-growth-tests-on-a-single-kernel": "5.1. Two growth tests on a single kernel",
-    "5-2-solvable-kernels-and-the-recorded-public-statements": "5.2. Solvable kernels and the recorded public statements",
+    "5-2-solvable-kernels-and-two-public-statements": "5.2. Solvable kernels and two public statements",
     "6-when-each-factor-is-small-and-the-whole-kernel-grows-fast": "6. When each factor is small and the whole kernel grows fast",
     "6-1-two-families-of-reflections-and-a-separate-lamp-group": "6.1. Two families of reflections and a separate lamp group",
     "6-2-changing-the-kernel-cannot-restore-the-growth-tests": "6.2. Changing the kernel cannot restore the growth tests",
     "6-3-what-a-coding-result-implies": "6.3. What a coding result implies",
-    "6-4-a-quotient-outside-the-two-coding-statements": "6.4. A quotient outside the two coding statements",
+    "6-4-a-quotient-that-is-not-virtually-abelian": "6.4. A quotient that is not virtually abelian",
     "7-scope-and-sources": "7. Scope and sources",
     "references": "References"
   },
@@ -3820,9 +3820,9 @@
   "latex_math_preserved_verbatim": true,
   "latex_compiled": true,
   "latex_sections_follow_source_numbering": true,
-  "html_sha256": "38eb7faf91b62c8c21097a1155393a1212ad810ed6bf6b0527b3de0e3ecb48db",
-  "latex_sha256": "6679a0770f3a657c8c2b270913cca4c472c38ee3c9787880cde87799e567e277",
-  "pdf_sha256": "ef4ef8fbb55c839ee114b172bb0f42f02b29ee3160fd52456f3ddbbd051f93c5",
+  "html_sha256": "4972e1b62bc7479485f767a415ff59c338c344ea999fea947b8bb450dcbf271a",
+  "latex_sha256": "d0da102e261d1fb6f2e2499049204b5a3289453cbb436f3a617bff51b698932e",
+  "pdf_sha256": "6d2821de513d12a965a26e354c51a8b805fa3d5c8229cd1c5e9057a694b46569",
   "pdf_warnings": [],
   "latex_passes": 2,
   "pdf_output": "Locally-finite-series.pdf",

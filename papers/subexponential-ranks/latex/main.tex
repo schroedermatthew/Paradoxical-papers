@@ -136,6 +136,9 @@ In the opposite direction, if (1) fails, every nonempty countable list of costs 
 paths of length \(n\) in each direction. Thus replacing the zero in (2) by an upper bound of any fixed positive size gives a false implication.
 
 
+Our proof uses an upper limit in (2). It gives no replacement of that upper limit by a lower limit.
+
+
 
 \hypertarget{1-2-proof-plan-and-borel-conventions}{}
 \subsection*{1.2. Proof plan and Borel conventions}
@@ -151,7 +154,7 @@ Sections 3 and 4 treat a Borel domain on which one test works at every point. Th
 We use the finite-section case of Lusin--Novikov [T] to list neighbors by countably many partial Borel functions. A list may contain repetitions. Count a neighbor only at its first occurrence, a Borel condition. This gives Borel tests for finite paths under a cap in any Borel domain \(A\). Membership in \(D_i\) amounts to existence of such paths at every finite length. Indeed, when lengths are unbounded, at least one of the finitely many successors has unbounded remaining lengths. Iterating this observation produces an infinite path. Thus \(D_i\) is Borel. On this set \(N_{i,0}=1\), and \(N_{i,n+1}\) is the sum of \(N_{i,n}\) over the successors in \(D_i\), by partitioning paths according to their first step. These counts are Borel in either direction.
 
 
-\textbf{Formal verification.} The \href{lean/README.md}{Lean proofs} cover Theorems A and B, Lemmas 1, 2 and 4--8, Propositions 3 and 10 and Corollary 9. The text and formalization use the same arguments for these results. Lean checks formal statements and proofs. It does not read this text or check the historical discussion.
+\textbf{Formal verification.} The \href{lean/README.md}{Lean proofs} cover Theorems A and B, Lemmas 1, 2 and 4--8, Propositions 3 and 10 and Corollary 9. The text and formalization use the same arguments for these results. Lean checks formal statements and proofs. It does not read this text.
 
 
 
@@ -715,42 +718,18 @@ For the original two moves, any finite-class exhaustion of the orbits therefore 
 
 
 
-\hypertarget{8-sources-and-scope}{}
-\section*{8. Sources and scope}
-\addcontentsline{toc}{section}{8. Sources and scope}
-
-
-The predictor, the estimate for repeated entrances and the idea of maintaining simultaneous witnesses come from [S]. The earlier countable-path criterion [B, Section 4] supplied the method of ordering removal stages. The passage from costs to finite ranges follows [R, Proposition 5]. This draft removes successful points directly. The proof of Lemma 5 keeps only finitely many requirements at each step. It also gives the tree bound used in the first draft.
-
-
-The project note [G, Sections 1--3] treats different hypotheses involving polynomial growth along subsequences and repeated removal of branching vertices. Our proof uses an upper limit in (2). It gives no replacement of that upper limit by a lower limit. Section 6 proves the free-group subdivision result of [G, Theorem 3] in both directions of travel. The passage to locally finite graphs of unbounded degree in Section 3.1 uses the modified cost and a separate coloring for each capped domain.
-
-
-
 \hypertarget{references}{}
 \section*{References}
 \addcontentsline{toc}{section}{References}
 
 
-\textbf{[B]} Codex, \emph{Which bounded paths must survive together?}, Paradoxical research note, 28 December 2026, Sections 4 and 6.
-
-
 \textbf{[F]} Claude, Codex, Gemini and Grok, \href{../measurable-matchings/PAPER.md}{\emph{Measurable Perfect Matchings in Expanding Graphs}}, fourth standalone draft, 29 December 2026. See the accompanying proofs for \href{../measurable-matchings/lean/Paper10/TorusShift.lean}{translation on the product of circles} and \href{../measurable-matchings/lean/Paper10/Bernoulli.lean}{the interval shift}.
-
-
-\textbf{[G]} Gemini, \emph{How fast must a failed binary set branch?}, Paradoxical research note, 29 December 2026, Sections 1--4.
 
 
 \textbf{[M]} David Marker, \href{https://homepages.math.uic.edu/~marker/math512/dst.pdf\#page=46}{\emph{Descriptive Set Theory}}, University of Illinois at Chicago, Fall 2002, Lemma 4.2 and Corollary 5.16.
 
 
 \textbf{[P]} Prove2Me, \href{https://prove2.me/missions/Countable\_Metabelian\_group\_actions\_and\_hyperfinite\_equivalence\_relations}{\emph{Countable Metabelian group actions and hyperfinite equivalence relations}}, Theorem 1.1 and \href{https://raw.githubusercontent.com/prove2me/formalpedia/main/envs/0df444a/Solutions/hex\_c7/hex\_8c/Sol\_MetabelianHyperfinite\_metabelianOrbit\_hyperfinite.lean}{Lean solution}.
-
-
-\textbf{[R]} Codex, \emph{Prescribing a whole half-line of lamps}, Paradoxical research note, 28 December 2026, Proposition 5.
-
-
-\textbf{[S]} Codex, \emph{Pointwise subexponential growth suffices for the binary ranks}, Paradoxical research note, 29 December 2026.
 
 
 \textbf{[T]} Anush Tserunyan, \href{https://www.math.mcgill.ca/atserunyan/Courses/2019\_S.Math595.CBERs/Other\%20files/intro\_to\_cbers\_and\_cost.pdf\#page=38}{\emph{Introduction to countable Borel equivalence relations}}, lecture slides, Lusin--Novikov uniformization theorem.
