@@ -1,7 +1,7 @@
 import PolycyclicQuotients.Example
 import PolycyclicQuotients.Printed.Main
 
-/-! # Section 2: two groups outside the earlier results
+/-! # Section 2: groups outside the earlier results
 
 The letters `x_1,x_2,…` are the numbers `0,1,…`, and words are lists of numbers. The ring `E` is the
 ring `R` of the paper together with a unit, which is the empty word. -/
@@ -106,7 +106,7 @@ theorem proposition4_1 : Group.IsSolvable (right : G →* V).ker ∧
     LocalPoly (G ⧸ (right : G →* V).ker) ∧
     ∀ (X : Type) [MulAction G X] [MeasurableSpace X] [StandardBorelSpace X]
       [MeasurableConstSMul G X], Hyperfinite G X :=
-  have h := local_ker (right : G →* V) onto Example.local_V
+  have h := Example.local_V.ker (right : G →* V) onto
   ⟨ker_solvable,h,fun _ _ _ _ _ => theorem1 _ ker_solvable h⟩
 
 /-- **Proposition 4**, 2. -/
@@ -169,13 +169,14 @@ theorem proposition5_1 : LocalPoly (Λ ⧸ steps 0) ∧
     (∀ a b : Factor (steps 1) (steps 0), a*b = b*a) ∧ FCGroup (steps 1) ∧
     ∀ (X : Type) [MulAction Λ X] [MeasurableSpace X] [StandardBorelSpace X]
       [MeasurableConstSMul Λ X], Hyperfinite Λ X := by
-  have loc : LocalPoly (Λ ⧸ steps 0) := local_ker down down_onto Example.local_V
+  have loc : LocalPoly (Λ ⧸ steps 0) := Example.local_V.ker down down_onto
   refine ⟨loc,steps_comm,lamps_fc,fun X _ _ _ _ => ?_⟩
-  refine theorem2 2 steps steps_le rfl loc (fun j hj => ?_) fun _ => Or.inl lamps_fc
-  obtain rfl : j = 0 := by omega
-  refine fun a => (Set.finite_singleton a).subset ?_
-  rintro _ ⟨g,rfl⟩
-  rw [Set.mem_singleton_iff,steps_comm g a,mul_inv_cancel_right]
+  refine theorem2 2 steps steps_le rfl loc fun j hj => Or.inl ?_
+  obtain rfl|rfl : j = 0 ∨ j = 1 := by omega
+  · refine fun a => (Set.finite_singleton a).subset ?_
+    rintro _ ⟨g,rfl⟩
+    rw [Set.mem_singleton_iff,steps_comm g a,mul_inv_cancel_right]
+  · exact fc_quotient lamps_fc _
 
 /-- **Proposition 5**, 2. The group `Λ` maps onto `V`, and it has the properties 3 and 4 in
 Proposition 4. -/
@@ -199,5 +200,23 @@ theorem proposition5_4 : (∀ (M : Subgroup Λ) [M.Normal], Group.IsSolvable M �
   refine ⟨fun M _ => lamps_solvable M,fun M _ h => lamps_quotient M ?_⟩
   rw [lamps_solvable M h]
   exact fun B _ => Finite.of_injective (fun b : B => (b : (⊥ : Subgroup Λ))) Subtype.val_injective
+
+/-- The group `S` at the end of Section 2.3 is `finitary`. It consists of all permutations of `ℕ`
+that move only finitely many numbers. -/
+theorem finitary_iff (σ : Equiv.Perm ℕ) : σ ∈ finitary ↔ {n | σ n ≠ n}.Finite := Iff.rfl
+
+/-- The group `ℤ ≀ (S ≀ V)` at the end of Section 2.3. The group `S` is countable and locally
+finite, and `S^(V)` is not an FC-group. The group `ℤ ≀ (S ≀ V)` maps onto `V` and contains `ℤ ≀ ℤ`,
+and all its Borel actions are hyperfinite. -/
+theorem middle_factor : Countable finitary ∧ LocallyFiniteGroup finitary ∧
+    ¬ FCGroup (right : Wr finitary V →* V).ker ∧
+    Function.Surjective ((right : Wr finitary V →* V).comp
+      (right : Wr Z (Wr finitary V) →* Wr finitary V)) ∧
+    (∃ f : Wr Z Z →* Wr Z (Wr finitary V), Function.Injective f) ∧
+    ∀ (X : Type) [MulAction (Wr Z (Wr finitary V)) X] [MeasurableSpace X] [StandardBorelSpace X]
+      [MeasurableConstSMul (Wr Z (Wr finitary V)) X], Hyperfinite (Wr Z (Wr finitary V)) X :=
+  ⟨finitary_countable,finitary_local,finitary_lamps,onto.comp onto,middle_embeds,
+    fun _ _ _ _ _ => corollary31 (.wreath _ _ (Or.inl (Group.isSolvable_of_comm mul_comm))
+      (.wreath _ _ (Or.inr finitary_local) (.base _ Example.local_V)))⟩
 
 end PolycyclicQuotients.Printed

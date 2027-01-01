@@ -1,3 +1,4 @@
+-- Changed from the original in github.com/RayjunWang/Solvable, commit f77a9a1. See README.md.
 import SolvableProof.RealAnswer
 
 set_option autoImplicit false
@@ -20,16 +21,20 @@ open Sys Sys.Merge
 variable [Countable Γ] [MeasurableEq X] {I : Type} {Q : Job D I}
 
 variable {P R : I → Finset Γ} {c : I → ℕ}
-  {q N : ℕ} {M : Set (Subgroup Γ)} {x y : X} {g w v : Γ}
+  {q N : ℕ} {M : Set (Subgroup Γ × Subgroup Γ)} {x y : X} {g w v : Γ}
 
-theorem terminal [Finite I] (hQ : Ready (MonoidHom.id Γ) Q)
-    (hH : H.Heights Q.dom) : Plays H [] Q := by
+/-- The last stage. At `x` the charts serve a subgroup `K' x` of the return group of `x`. For each
+finite set a tag bounds the returns of its elements that lie in this subgroup. -/
+theorem terminal [Finite I] (hQ : ReadyFor (MonoidHom.id Γ) Q M) (K' : X → Subgroup Γ)
+    (hK : ∀ x, Q.dom x → K' x ≤ D.K x ∧ (K' x,D.K x) ∈ M)
+    (hH : ∀ (m : ℕ) (F : Finset Γ), ∃ t : H.Tag m, ∀ x, Q.dom x → ∀ g ∈ F, g ∈ K' x →
+      D.Move (t x) x g x) : Plays H [] Q := by
   intro m C hC N
   obtain ⟨c,hc,h⟩ := hQ
   obtain ⟨P,hp,hP⟩ := request (hC.image (MonoidHom.id Γ)) Q
   obtain ⟨R,hr,⟨A⟩⟩ := h P hP
   obtain ⟨Z⟩ := scene A
-  obtain ⟨t,ht⟩ := hH.tag Q.bm m Z.F
+  obtain ⟨t,ht⟩ := hH m Z.F
   letI := Fintype.ofFinite I
   let U := Finset.univ.biUnion (fun i => (R i)⁻¹ * R i)
   refine ⟨t,fun u => ⟨(U : Set Γ),U.finite_toSet,?_⟩⟩
@@ -43,7 +48,7 @@ theorem terminal [Finite I] (hQ : Ready (MonoidHom.id Γ) Q)
     exact hr i v hv a ha _ rfl
   · intro x hx
     change Q.dom x ∧ t x = u at hx
-    refine ⟨fun g hg hk => (ht x hx.1 g hg hk).mono (by omega),x,hx.1,?_⟩
-    simp
+    obtain ⟨le,hm⟩ := hK x hx.1
+    exact ⟨K' x,le,fun g hg hk => (ht x hx.1 g hg hk).mono (by omega),hm⟩
 
 end SolvableHyperfinite.Charts

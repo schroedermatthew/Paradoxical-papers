@@ -18,14 +18,14 @@ variable {Γ X : Type} [Group Γ] [Countable Γ] [MulAction Γ X] [MeasurableSpa
 /-- **Proposition 26.** Let `A` be a tractable normal subgroup such that all systems of records over
 `Γ/A` are regular, and let the sets `T j` be invariant under conjugation by `A`. The space is the
 union of a small set and countably many invariant Borel sets `V i`. On the part of `V i` in one
-class of its home the elements of `T j` return at a bounded cost. -/
+class of its home there is one bound for each `j`: if an element of `T j` returns, then some element
+of `T j` returns at a cost within this bound. -/
 theorem tests (A : Subgroup Γ) [A.Normal] (tract : Kernel A) (quot : AllRegular (Γ ⧸ A))
     (T : ℕ → Set Γ) (inv : ∀ j, ∀ a ∈ A, ∀ g ∈ T j, a*g*a⁻¹ ∈ T j) :
     ∃ (V : ℕ → X → Prop) (H : ℕ → D.Home), (∀ i, BM (V i)) ∧ (∀ i, D.Inv (V i)) ∧
       D.Small (fun x => ∀ i, ¬ V i x) ∧
       ∀ i j m x, ∃ b, ∀ y, (H i).row m x y → V i y →
-        ((∃ g ∈ T j, g ∈ D.K y) → ∃ g ∈ T j, D.J b y g y) ∧
-        ((T j).Finite → ∀ g ∈ T j, g ∈ D.K y → D.J b y g y) := by
+        (∃ g ∈ T j, g ∈ D.K y) → ∃ g ∈ T j, D.J b y g y := by
   let π := QuotientGroup.mk' A
   have ker (a : Γ) (h : a ∈ π.ker) : a ∈ A := by rwa [QuotientGroup.ker_mk'] at h
   let _ : MeasurableSpace (Γ ⧸ A) := ⊤

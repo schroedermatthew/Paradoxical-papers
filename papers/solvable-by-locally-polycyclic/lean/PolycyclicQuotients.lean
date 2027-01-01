@@ -22,6 +22,7 @@ import PolycyclicQuotients.Terms
 import PolycyclicQuotients.Tests
 import PolycyclicQuotients.Window
 import PolycyclicQuotients.Words
+import PolycyclicQuotients.Wreath
 import PolycyclicQuotients.Printed.Charts
 import PolycyclicQuotients.Printed.Examples
 import PolycyclicQuotients.Printed.Introduction

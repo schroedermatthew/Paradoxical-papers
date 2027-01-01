@@ -1,3 +1,4 @@
+-- Changed from the original in github.com/RayjunWang/Solvable, commit f77a9a1. See README.md.
 import SolvableProof.Detection
 
 set_option autoImplicit false
@@ -24,26 +25,26 @@ structure Piece (J : Type u) [Group J] (q : ℕ) where
   sr : Reads J Name.see useAt
   rr : Reads J Name.see rep
 
-variable {P R : I → Finset J} {T : Finset J} {c : I → ℕ} {M : Set (Subgroup J)}
+variable {P R : I → Finset J} {T : Finset J} {c : I → ℕ} {M : Set (Subgroup J × Subgroup J)}
 
 def Piece.On (a : Piece J q) (V : Finset J) (z : Name J q) (k : J) :=
   a.useAt z → a.useAt (k • z) → k ∈ V → z (a.rep z) = z (a.rep (k • z) * k)
 
-structure Board (c : I → ℕ) (P R : I → Finset J) (M : Set (Subgroup J))
+structure Board (c : I → ℕ) (P R : I → Finset J) (M : Set (Subgroup J × Subgroup J))
     (T : Finset J) (q : ℕ) where
   a : ∀ i, Fin (c i) → Piece J q
   cover : ∀ z, ∃ i j, (a i j).useAt z
   mem : ∀ i j z, (a i j).useAt z → (a i j).rep z ∈ R i
-  ok : ∀ i j K, K ∈ M → ∀ z, Valid K T z → ∀ k, (a i j).On (P i) z k
+  ok : ∀ i j K' K, (K',K) ∈ M → ∀ z, Valid K' K T z → ∀ k, (a i j).On (P i) z k
 
-structure Chart (c : I → ℕ) (P R : I → Finset J) (M : Set (Subgroup J)) where
+structure Chart (c : I → ℕ) (P R : I → Finset J) (M : Set (Subgroup J × Subgroup J)) where
   T : Finset J
   one : 1 ∈ T
   symm : ∀ s ∈ T, s⁻¹ ∈ T
   board : ∀ q, T.card+1 ≤ q → Board c P R M T q
 
 /-- A finite common window for all families and representatives. -/
-structure Focus (c : I → ℕ) (P R : I → Finset J) (M : Set (Subgroup J)) where
+structure Focus (c : I → ℕ) (P R : I → Finset J) (M : Set (Subgroup J × Subgroup J)) where
   B : Finset J
   one : 1 ∈ B
   symm : ∀ s ∈ B, s⁻¹ ∈ B
@@ -71,8 +72,8 @@ theorem focus [Countable J] [Finite I] (Z : Chart c P R M) : Nonempty (Focus c P
   have hB : Z.T ⊆ B := fun _ h => in_symmList (Finset.mem_union_left _ h)
   let b := Z.board (B.card+1) (Nat.add_le_add_right (Finset.card_le_card hB) _)
   let a : Board c P R M B (B.card+1) :=
-    ⟨b.a,b.cover,b.mem,fun i j K h z hz =>
-      b.ok i j K h z ⟨hz.coset,fun _ hs => hz.detect (hB hs)⟩⟩
+    ⟨b.a,b.cover,b.mem,fun i j K' K h z hz =>
+      b.ok i j K' K h z ⟨hz.coset,fun _ hs => hz.detect (hB hs)⟩⟩
   let f (z : Name J (B.card+1)) (u : Σ i, Fin (c i)) :=
     ((a.a u.1 u.2).useAt z,(a.a u.1 u.2).rep z)
   obtain ⟨Y,hY⟩ := reads_pi (u := f) (fun u =>

@@ -23,13 +23,14 @@ variable [Countable G] [Kernel ρ.ker] {B C : Finset J}
 
 variable {W : Layout ρ L B C n} {F S V Y T : Finset G}
 
-/-- Prescribed short lifts on a finite window. -/
-def Returns (ρ : G →* J) (L : ProperIntegerLength G) (n : ℕ) (C : Finset J) (K : Subgroup G) :=
-  ∀ v ∈ C, ∀ w ∈ C, v⁻¹*w ∈ K.map ρ → ∃ h ∈ K, ρ h = v⁻¹*w ∧ L.len h ≤ n
+/-- Short lifts on a finite window. The lifts of the elements of `K.map ρ` lie in `K'`. -/
+def Returns (ρ : G →* J) (L : ProperIntegerLength G) (n : ℕ) (C : Finset J)
+    (K' K : Subgroup G) :=
+  ∀ v ∈ C, ∀ w ∈ C, v⁻¹*w ∈ K.map ρ → ∃ h ∈ K', ρ h = v⁻¹*w ∧ L.len h ≤ n
 
 namespace Station
 
-variable (a : Station W F S V Y T q) {x y : Name G q} {w v : J} {g : G} {K : Subgroup G}
+variable (a : Station W F S V Y T q) {x y : Name G q} {w v : J} {g : G} {K' K : Subgroup G}
 
 theorem agree (hx : a.clear x) (hy : a.clear y)
     (hw : w ∈ W.U) (hv : v ∈ W.U) (hk : v*ρ g = w)
@@ -40,8 +41,8 @@ theorem agree (hx : a.clear x) (hy : a.clear y)
   rw [r] at h
   simpa only [obs,rep,mul_smul] using h (hy _ hv)
 
-theorem same (hx : a.clear x) (hz : Valid K T x)
-    (hr : Returns ρ L n C K) (hw : w ∈ C) (hv : v ∈ C) (hk : v⁻¹*w ∈ K.map ρ) :
+theorem same (hx : a.clear x) (hz : Valid K' K T x)
+    (hr : Returns ρ L n C K' K) (hw : w ∈ C) (hv : v ∈ C) (hk : v⁻¹*w ∈ K.map ρ) :
     a.obs x w = a.obs x v ∧ a.reduced x w = a.reduced x v := by
   obtain ⟨g,hg,he,hl⟩ := hr v hv w hw hk
   constructor
@@ -64,10 +65,10 @@ theorem shifted (hx : a.clear x) (hy : a.clear (g • x))
   exact congrArg Prod.fst h
 
 theorem realizes [Countable J] (hi : ∀ s ∈ B, s⁻¹ ∈ B)
-    (hx : a.clear x) (hz : Valid K T x) (hr : Returns ρ L n C K)
+    (hx : a.clear x) (hz : Valid K' K T x) (hr : Returns ρ L n C K' K)
     {H : Finset J} (hH : H ⊆ C) (hB : B*H ⊆ C) :
-    ∃ z, Valid (K.map ρ) B z ∧ ∀ v ∈ H, z v = a.reduced x v := by
-  apply extend_one _ hi le_rfl H C hH hB
+    ∃ z, Valid (K.map ρ) (K.map ρ) B z ∧ ∀ v ∈ H, z v = a.reduced x v := by
+  apply extend_one le_rfl hi le_rfl H C hH hB
   · intro v hv w hw e
     exact (a.same hx hz hr hw hv e).2.symm
   intro s hs v hv he
@@ -75,7 +76,7 @@ theorem realizes [Countable J] (hi : ∀ s ∈ B, s⁻¹ ∈ B)
   have ht := hB (Finset.mul_mem_mul hs hv)
   have h : a.raw x v = a.raw x (s*v) :=
     by_contra (fun hne => layer_ne B hi hs hne he)
-  exact a.det K x hz s hs v (W.mem_U hw) (W.mem_U ht) _ (a.rule.mem _) _ (a.rule.mem _) h
+  exact a.det K' K x hz s hs v (W.mem_U hw) (W.mem_U ht) _ (a.rule.mem _) _ (a.rule.mem _) h
 
 theorem letter {x y : Name G q} {w v : J} (e : a.obs x w = a.obs y v) :
     x (a.rep x w) = y (a.rep y v) := by

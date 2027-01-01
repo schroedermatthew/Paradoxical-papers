@@ -1,4 +1,3 @@
--- Changed from the original in github.com/RayjunWang/Solvable, commit f77a9a1. See README.md.
 import SolvableProof.Forced
 
 set_option autoImplicit false
@@ -36,7 +35,7 @@ theorem catalog [IsMulCommutative (proj Γ n).ker] : Nonempty (Catalog Γ n) := 
   let I := A ⊕ (Fin (n+1) × Γ)
   have hker (m : Fin (n+1)) : (proj Γ n).ker ≤ (proj Γ m.val).ker := by
     rw [proj_ker,proj_ker]
-    exact Subgroup.derivedSeries_antitone Γ (Nat.le_of_lt_succ m.isLt)
+    exact derivedSeries_antitone Γ (Nat.le_of_lt_succ m.isLt)
   let f : I → Target (proj Γ n)
     | .inl a => Target.point a
     | .inr (m,g) => Target.fiber _ (hker m) (proj Γ m.val g)
@@ -66,7 +65,7 @@ theorem Passed.lift (h : Z.Passed H V) (hm : m ≤ n) (u : Level Γ m) (b : ℕ)
   obtain ⟨p,hp⟩ := h j b x
   refine ⟨p,?_⟩
   rintro y he hy ⟨g,hg,rfl⟩
-  obtain ⟨l,hl,hl'⟩ := (hp y he hy).1 ⟨g,by rw [hj]; rfl,hg⟩
+  obtain ⟨l,hl,hl'⟩ := hp y he hy ⟨g,by rw [hj]; rfl,hg⟩
   rw [hj] at hl
   exact ⟨_,hl,hl'⟩
 
@@ -85,7 +84,7 @@ theorem Passed.low (h : Z.Passed H V) (ha : a ∈ (proj Γ n).ker) (m : ℕ) (x 
   obtain ⟨b,hb⟩ := h j m x
   refine ⟨b,?_⟩
   intro y he hy hk
-  obtain ⟨l,hl,hl'⟩ := (hb y he hy).1 ⟨a,by rw [hj]; exact Set.mem_singleton _,hk⟩
+  obtain ⟨l,hl,hl'⟩ := hb y he hy ⟨a,by rw [hj]; exact Set.mem_singleton _,hk⟩
   rw [hj] at hl
   obtain rfl := Set.mem_singleton_iff.mp hl
   exact hl'

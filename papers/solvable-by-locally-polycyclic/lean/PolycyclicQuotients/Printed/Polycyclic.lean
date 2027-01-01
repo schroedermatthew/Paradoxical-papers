@@ -11,10 +11,11 @@ open MetabelianHyperfinite Factors
 open SolvableHyperfinite.Charts (Name Valid Kernel band Span)
 open scoped Classical Pointwise
 
-/-- **Theorem 12.** -/
+/-- **Theorem 12.** The chart serves all subgroups `K` of `Q`, that is, all pairs `(K,K)`. -/
 theorem theorem12 {Q : Type} [Group Q] [Countable Q] (H : Subgroup Q)
     (h : VirtuallyPolycyclic H) : ∃ k, ∀ P : Finset Q, (∀ g ∈ P, g ∈ H) → ∃ R T : Finset Q,
-      IsChart H (fun _ : Unit => k) (fun _ => P) (fun _ => R) Set.univ T := charts H h
+      IsChart H (fun _ : Unit => k) (fun _ => P) (fun _ => R) (Set.diagonal (Subgroup Q)) T :=
+  charts H h
 
 /-! ### Section 5.1 -/
 
@@ -47,16 +48,18 @@ theorem bounded_over (π : Δ →* Q) (L : ProperIntegerLength Δ) :
   exact ⟨fun _ h => B.finite h,fun _ _ h => B.sub h,fun _ _ h k => ⟨B.union h k,B.mul h k⟩,
     fun S h => SolvableHyperfinite.Charts.Span.finite_image (φ := MonoidHom.id Δ) h⟩
 
-/-- **Lemma 13.** The new type is `none`, and the type `i` becomes `some i`. -/
+/-- **Lemma 13.** The new type is `none`, and the type `i` becomes `some i`. The new chart serves
+the pairs `p = (L,K)` in statement 3. -/
 theorem lemma13 [Countable Δ] [Countable Q] (π : Δ →* Q) (sur : Function.Surjective π)
     (tract : Tractable π.ker) (L : ProperIntegerLength Δ) {I : Type} [Finite I] {c : I → ℕ}
-    {P R : I → Finset Q} {M : Set (Subgroup Q)} {T : Finset Q} (chart : IsChart ⊤ c P R M T) :
+    {P R : I → Finset Q} {M : Set (Subgroup Q × Subgroup Q)} {T : Finset Q}
+    (chart : IsChart ⊤ c P R M T) :
     ∃ C : Finset Q, ∀ m : ℕ, ∃ D ≤ π.ker, Group.FG D ∧ ∃ b : ℕ, ∀ P' : Option I → Finset Δ,
       (∀ i, ∀ g ∈ P' (some i), g ∈ SigmaM π.ker L m ∧ π g ∈ P i) →
       ∃ (R' : Option I → Finset Δ) (T' : Finset Δ),
         IsChart ⊤ (fun i : Option I => i.elim (Kernel.size π.ker D) c) P' R'
-          {K | K.map π ∈ M ∧ ∀ v ∈ C, ∀ w ∈ C, v⁻¹*w ∈ K.map π →
-            ∃ h ∈ K, π h = v⁻¹*w ∧ L.len h ≤ m} T' ∧
+          {p | (p.2.map π,p.2.map π) ∈ M ∧ ∀ v ∈ C, ∀ w ∈ C, v⁻¹*w ∈ p.2.map π →
+            ∃ h ∈ p.1, π h = v⁻¹*w ∧ L.len h ≤ m} T' ∧
         ∀ i, (∀ g ∈ R' (some i), π g ∈ R i) ∧
           ∀ g ∈ (R' (some i))⁻¹ * R' (some i), g ∈ SigmaM π.ker L b := by
   obtain ⟨C,hC⟩ := passage sur ((tractable_iff π.ker).mp tract) L chart
@@ -74,15 +77,16 @@ theorem proposition14 {H : Type} [Group H] [Countable H] (n : ℕ) (M : ℕ → 
     (fac : ∀ i < n, (∀ a b : Factor (M (i+1)) (M i), a*b = b*a) ∧
       RationalRank (Factor (M (i+1)) (M i)) (d i)) (K : Subgroup H) (P : Finset H) :
     ∃ R T : Finset H, IsChart ⊤ (fun _ : Unit => 1+∑ i ∈ Finset.range n, (d i+1)*2^d i)
-      (fun _ => P) (fun _ => R) {K} T :=
+      (fun _ => P) (fun _ => R) {(K,K)} T :=
   one_subgroup n M bot down d (fun i hi => ⟨(comm_iff _ _).mp (fac i hi).1,
     (rankLE_iff _ _ _).mpr fun _ he => (fac i hi).2.2 he⟩) K P fun _ _ => Subgroup.mem_top _
 
 /-- The remark after Proposition 14: charts for a subgroup of finite Hirsch length. They serve the
-subgroups `K` with `K ∩ H = 1`. -/
+subgroups `K` with `K ∩ H = 1`, that is, the pairs `(K,K)` for these `K`. -/
 theorem free_remark {Q : Type} [Group Q] [Countable Q] (H : Subgroup Q) (h : FiniteHirsch H) :
     ∃ k, ∀ P : Finset Q, (∀ g ∈ P, g ∈ H) → ∃ R T : Finset Q,
-      IsChart H (fun _ : Unit => k) (fun _ => P) (fun _ => R) {K | K ⊓ H = ⊥} T := free_charts H h
+      IsChart H (fun _ : Unit => k) (fun _ => P) (fun _ => R) {p | p.1 = p.2 ∧ p.2 ⊓ H = ⊥} T :=
+  free_charts H h
 
 /-! ### Section 5.3 -/
 
@@ -90,15 +94,15 @@ section Rules
 variable {H : Type} [Group H]
 
 /-- The definition of a rule with the moves `P`, the representatives `R` and the tests `T` that
-covers the subgroups in `N`. The formula (2) holds for all subgroups `K`. By the remarks on names of
-points this is the same as (10) for all actions and all colorings that detect `T`, and this is how
-`Rule` is defined. -/
+covers the subgroups in `N`. `Rule` is defined by (10) for all actions and all colorings that detect
+`T`. By the remarks on names of points this is the statement below for all subgroups `K` and all
+names that are valid for `K` and `T`. -/
 theorem rule_iff (k : ℕ) (P R T : Finset H) (N : Set (Subgroup H)) : Rule k P R T N ↔
     1 ∈ T ∧ (∀ t ∈ T, t⁻¹ ∈ T) ∧ ∀ q, T.card < q → ∃ (D : Fin k → Set (Name H q))
       (r : Fin k → Name H q → H), (∀ j, ∀ z ∈ D j, r j z ∈ R) ∧
       (∃ W : Finset H, ∀ y z : Name H q, (∀ w ∈ W, y w = z w) →
         ∀ j, (y ∈ D j ↔ z ∈ D j) ∧ (y ∈ D j → r j y = r j z)) ∧
-      ∀ (K : Subgroup H) (z : Name H q), Valid K T z → (K ∈ N → ∃ j, z ∈ D j) ∧
+      ∀ (K : Subgroup H) (z : Name H q), Valid K K T z → (K ∈ N → ∃ j, z ∈ D j) ∧
         ∀ j, ∀ g ∈ P, z ∈ D j → g • z ∈ D j → (r j z)⁻¹ * r j (g • z) * g ∈ K := by
   constructor
   · intro h
@@ -129,9 +133,9 @@ theorem rule_iff (k : ℕ) (P R T : Finset H) (N : Set (Subgroup H)) : Rule k P 
     exact e.symm
 
 /-- **Lemma 15.** -/
-theorem lemma15 [Countable H] {k : ℕ} {P R T : Finset H} {M : Set (Subgroup H)}
+theorem lemma15 [Countable H] {k : ℕ} {P R T : Finset H} {M : Set (Subgroup H × Subgroup H)}
     (h : IsChart ⊤ (fun _ : Unit => k) (fun _ => P) (fun _ => R) M T) (K : Subgroup H)
-    (hK : K ∈ M) : ∃ F T' : Finset H, Rule k P R T' {K' | ∀ g ∈ F, g ∈ K' ↔ g ∈ K} :=
+    (hK : (K,K) ∈ M) : ∃ F T' : Finset H, Rule k P R T' {K' | ∀ g ∈ F, g ∈ K' ↔ g ∈ K} :=
   near (h.sub (Set.singleton_subset_iff.mpr hK))
 
 /-- **Lemma 16.** -/

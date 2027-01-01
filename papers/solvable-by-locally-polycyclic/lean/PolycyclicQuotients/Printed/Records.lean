@@ -240,12 +240,12 @@ theorem family_iff {A : Ambient X} (E : Set X) (R : X → X → Prop) :
 
 /-- **Proposition 21.** The type `Batch D.toAmbient k` consists of the collections of `k` families.
 `(W i).atI j` is the family with the number `j`, `((W i).atI j).dom` is its domain, and
-`(W i).atI j x y` means that `x` and `y` lie in one cell. -/
+`(W i).atI j x y` means that `x` and `y` lie in one cell. The subgroup `L_x` is the witness `L`. -/
 theorem proposition21 [Countable Γ] [StandardBorelSpace X] {I : Type} [Finite I] {H : Subgroup Γ}
-    {c : I → ℕ} {P R : I → Finset Γ} {M : Set (Subgroup Γ)} {T : Finset Γ}
+    {c : I → ℕ} {P R : I → Finset Γ} {M : Set (Subgroup Γ × Subgroup Γ)} {T : Finset Γ}
     (chart : IsChart H c P R M T) :
     ∃ F : Finset Γ, (∀ g ∈ F, g ∈ H) ∧ ∀ (Y : Set X) (N : ℕ), MeasurableSet Y →
-      (∀ x ∈ Y, D.K x ∈ M ∧ ∀ g ∈ F, g ∈ D.K x → D.P N x (g • x)) →
+      (∀ x ∈ Y, ∃ L ≤ D.K x, (L,D.K x) ∈ M ∧ ∀ g ∈ F, g ∈ L → D.P N x (g • x)) →
       ∃ (W : ∀ i, Batch D.toAmbient (2*c i)) (N' : ℕ),
         (∀ i j x, ((W i).atI j).dom x → x ∈ Y) ∧ (∀ x ∈ Y, ∃ i j, ((W i).atI j).dom x) ∧
         (∀ i j x y, ((W i).atI j).dom x → ((W i).atI j).dom y → D.link x y →

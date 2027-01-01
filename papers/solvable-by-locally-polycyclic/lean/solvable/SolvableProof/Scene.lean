@@ -1,3 +1,4 @@
+-- Changed from the original in github.com/RayjunWang/Solvable, commit f77a9a1. See README.md.
 import SolvableProof.Descent
 import SolvableProof.Transfer
 
@@ -21,11 +22,11 @@ open Sys Sys.Merge
 variable [Countable Γ] [MeasurableEq X] {I : Type} {Q : Job D I}
 
 variable {P R : I → Finset Γ} {c : I → ℕ}
-  {q N : ℕ} {M : Set (Subgroup Γ)} {x y : X} {g w v : Γ}
+  {q N : ℕ} {M : Set (Subgroup Γ × Subgroup Γ)} {x y : X} {g w v : Γ}
 
 /-- The final observation contains a coordinate for every color test.
 The list of sites includes both ends of all comparisons. -/
-structure Scene (c : I → ℕ) (P R : I → Finset Γ) (M : Set (Subgroup Γ)) where
+structure Scene (c : I → ℕ) (P R : I → Finset Γ) (M : Set (Subgroup Γ × Subgroup Γ)) where
   B : Finset Γ
   one : 1 ∈ B
   symm : ∀ s ∈ B, s⁻¹ ∈ B
@@ -66,8 +67,8 @@ theorem scene [Finite I] (Z : Chart c P R M) : Nonempty (Scene c P R M) := by
   have hq : B.card+1 ≤ q := Nat.le_add_right _ _
   let b := Z.board q ((Nat.add_le_add_right (Finset.card_le_card hB) _).trans hq)
   let a : Board c P R M B q :=
-    ⟨b.a,b.cover,b.mem,fun i j K h z hz =>
-      b.ok i j K h z ⟨hz.coset,fun _ hs => hz.detect (hB hs)⟩⟩
+    ⟨b.a,b.cover,b.mem,fun i j K' K h z hz =>
+      b.ok i j K' K h z ⟨hz.coset,fun _ hs => hz.detect (hB hs)⟩⟩
   let f (z : Name Γ q) (u : Σ i, Fin (c i)) :=
     ((a.a u.1 u.2).useAt z,(a.a u.1 u.2).rep z)
   obtain ⟨Y,hY⟩ := reads_pi (u := f) (fun u =>

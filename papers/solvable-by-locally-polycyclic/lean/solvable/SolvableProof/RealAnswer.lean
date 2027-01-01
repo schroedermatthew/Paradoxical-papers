@@ -1,3 +1,4 @@
+-- Changed from the original in github.com/RayjunWang/Solvable, commit f77a9a1. See README.md.
 import SolvableProof.FinalCell
 
 set_option autoImplicit false
@@ -20,7 +21,7 @@ open Sys Sys.Merge
 variable [Countable Γ] [MeasurableEq X] {I : Type} {Q : Job D I}
 
 variable {P R : I → Finset Γ} {c : I → ℕ}
-  {q N : ℕ} {M : Set (Subgroup Γ)} {x y : X} {g w v : Γ}
+  {q N : ℕ} {M : Set (Subgroup Γ × Subgroup Γ)} {x y : X} {g w v : Γ}
 
 namespace Scene
 
@@ -45,7 +46,7 @@ include W in
 theorem answer (Q : Job D I) (hc : ∀ i, Q.count i = 2*c i)
     (ha : ∀ i, ∀ g ∈ Q.allow i, g ∈ P i)
     (hk : ∀ i, ∀ g ∈ (R i)⁻¹ * R i, g ∈ Q.keep i)
-    (hh : ∀ x, Q.dom x → Z.At D N x ∧ D.K x ∈ M) {l : ℕ} (hl : l ≤ N) :
+    (hh : ∀ x, Q.dom x → ∃ K' ≤ D.K x, Z.At D N K' x ∧ (K',D.K x) ∈ M) {l : ℕ} (hl : l ≤ N) :
     ∃ Y : Answer Q 1, (∃ m, Y.Budget m) ∧ Y.Covers ∧ Y.Separates (D.Move l) := by
   let Y : Answer Q 1 := {
     layer := fun i => Z.layer W Q i (hc i)
@@ -74,8 +75,8 @@ theorem answer (Q : Job D I) (hc : ∀ i, Q.count i = 2*c i)
     let a := (index (hc i)).symm r
     change (Z.cell W a.1 i a.2 Q).dom x at hx
     change (Z.cell W a.1 i a.2 Q).dom y at hy
-    obtain ⟨ht,hk'⟩ := hh x hx.1.1
-    exact ⟨hx.1,hy.1,he,Z.separates W a.1 i a.2 hx.1.2.1 ht hk' (hg.mono hl)
+    obtain ⟨K',le,ht,hk'⟩ := hh x hx.1.1
+    exact ⟨hx.1,hy.1,he,Z.separates W a.1 i a.2 hx.1.2.1 le ht hk' (hg.mono hl)
       (ha _ _ hm) hx.1.2.2 hy.1.2.2⟩
 
 end Scene

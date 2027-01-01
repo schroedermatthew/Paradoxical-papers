@@ -206,7 +206,7 @@ variable [Countable Γ] [MeasurableEq X]
 
 /-- One stage of the construction. The number of families depends on the chart only. The
 relation `T` can be any symmetric relation with controlled costs. -/
-theorem stage (loc : LocalPoly Γ) (n : ℕ) {k : ℕ} (ch : Charts (gen D n) k Set.univ)
+theorem stage (loc : LocalPoly Γ) (n : ℕ) {k : ℕ} (ch : Charts (gen D n) k (Set.diagonal _))
     (T : X → X → Prop)
     (sym : ∀ x y, T x y → T y x) (tame : Tame D (gen D n) T) :
     ∃ F : Batch D.toAmbient (2*(2*k)), (∀ x, F.dom x) ∧ F.Apart T ∧

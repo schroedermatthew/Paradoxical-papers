@@ -110,8 +110,7 @@ theorem proposition26 {Γ X : Type} [Group Γ] [Countable Γ] [MulAction Γ X] [
     ∃ (P : Set X) (V : ℕ → Set X) (H : ℕ → D.Home), SmallSet D P ∧ (P ∪ ⋃ i, V i = Set.univ) ∧
       (∀ i, MeasurableSet (V i)) ∧ (∀ i x y, D.E x y → x ∈ V i → y ∈ V i) ∧
       ∀ i j m x, ∃ b, ∀ y, (H i).row m x y → y ∈ V i →
-        ((∃ g ∈ T j, g ∈ D.K y) → ∃ g ∈ T j, D.J b y g y) ∧
-        ((T j).Finite → ∀ g ∈ T j, g ∈ D.K y → D.J b y g y) := by
+        (∃ g ∈ T j, g ∈ D.K y) → ∃ g ∈ T j, D.J b y g y := by
   obtain ⟨V,H,a,b,c,d⟩ := tests D A ((tractable_iff A).mp tract) quot T inv
   refine ⟨{x | ∀ i, ¬ V i x},fun i => {x | V i x},H,(small_iff D _).mpr c,
     Set.eq_univ_of_forall fun x => ?_,a,fun i x y e => b i e,d⟩

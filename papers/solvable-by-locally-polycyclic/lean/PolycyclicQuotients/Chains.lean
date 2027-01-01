@@ -101,34 +101,6 @@ theorem Basic.congr {N' M' : Subgroup G} [N.Normal] [N'.Normal] (n : N = N') (m 
   subst n m
   exact h
 
-/-- The same factor in a quotient `G/A`. -/
-theorem Basic.quotient (A : Subgroup G) [A.Normal] [N.Normal] (h : Basic N M) :
-    Basic (N.map (QuotientGroup.mk' A)) (M.map (QuotientGroup.mk' A)) := by
-  let p := QuotientGroup.mk' A
-  let r : G ⧸ N →* (G ⧸ A) ⧸ N.map p := QuotientGroup.lift N ((QuotientGroup.mk' (N.map p)).comp p)
-    fun g hg => (QuotientGroup.eq_one_iff _).mpr ⟨g,hg,rfl⟩
-  have er (g : G) : r (QuotientGroup.mk' N g) = QuotientGroup.mk' (N.map p) (p g) := rfl
-  rcases h with ab|⟨loc,fc⟩
-  · left
-    rintro _ ⟨a,ha,rfl⟩ _ ⟨b,hb,rfl⟩
-    exact ⟨_,ab a ha b hb,map_commutatorElement p a b⟩
-  refine Or.inr ⟨fun S fin sub => ?_,?_⟩
-  · choose! t ht using sub
-    have e : p '' (t '' S) = S := by
-      rw [Set.image_image]
-      exact (Set.image_congr fun q hq => (ht hq).2).trans (Set.image_id' S)
-    have k := loc (t '' S) (fin.image t) (by rintro _ ⟨q,hq,rfl⟩; exact (ht hq).1)
-    have im : r '' (QuotientGroup.mk' N '' (t '' S)) = QuotientGroup.mk' (N.map p) '' S := by
-      conv_rhs => rw [← e,Set.image_image]
-      rw [Set.image_image]
-      rfl
-    rw [← im,← MonoidHom.map_closure,Subgroup.coe_map]
-    exact k.image _
-  · rintro _ ⟨a,ha,rfl⟩
-    apply ((fc a ha).image r).subset
-    rintro _ ⟨_,⟨c,hc,rfl⟩,rfl⟩
-    exact ⟨_,⟨c,hc,rfl⟩,by rw [er]; simp [p]⟩
-
 /-- The subgroup between `N` and `M` which cuts the factor in two. -/
 def cut (N M : Subgroup G) : Subgroup G := ⁅M,M⁆ ⊔ N
 

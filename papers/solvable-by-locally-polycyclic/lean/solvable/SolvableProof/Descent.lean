@@ -24,14 +24,15 @@ variable [Countable G] [Countable J] [Kernel ρ.ker]
   {L : ProperIntegerLength G} {P R : I → Finset J} {c : I → ℕ}
   {C : Set Γ} {t : H.Tag m} {u : ℕ} [Finite I]
 
-theorem child_ready
+theorem child_ready {M : Set (Subgroup G × Subgroup G)}
     (hc : ∀ i, Q.count i = 2*c i) (hp : Request (ρ.comp φ) Q C P)
     (hr : Keeps (ρ.comp φ) Q R)
     (Z : Focus c P R (marks (ρ.comp φ) Q)) (W : Layout ρ L Z.B Z.C n)
     (hspan : ∀ g ∈ C, Span ρ.ker L n (φ g))
-    (hk : ∀ x, Q.dom x → t x = u → Returns ρ L n Z.C ((D.K x).map φ)) :
+    (hk : ∀ K' K, (K',K) ∈ M →
+      (K.map ρ,K.map ρ) ∈ marks (ρ.comp φ) Q ∧ Returns ρ L n Z.C K' K) :
     ∃ B, (scale φ ρ.ker L).ok B ∧ ∃ d,
-      Ready φ ((Q.refine H m C B t u).add d) := by
+      ReadyFor φ ((Q.refine H m C B t u).add d) M := by
   let b := W.m + 2*(W.r+2*W.m)
   let B : Set Γ := {g | Span ρ.ker L b (φ g)}
   refine ⟨B,⟨b,fun _ h => h⟩,2*Kernel.size ρ.ker W.D,Focus.childCounts c (Kernel.size ρ.ker W.D),?_,?_⟩
@@ -42,12 +43,7 @@ theorem child_ready
   have hp' (i) (g) (hg : g ∈ P' (some i)) : ρ g ∈ P i ∧ Span ρ.ker L n g := by
     obtain ⟨a,ha,rfl⟩ := hP' _ _ hg
     exact ⟨(hp i _).mpr ⟨a,ha,rfl⟩,hspan _ ha.2⟩
-  let Q' := (Q.refine H m C B t u).add (2*Kernel.size ρ.ker W.D)
-  have hs (K) (hK : K ∈ marks φ Q') :
-      K.map ρ ∈ marks (ρ.comp φ) Q ∧ Returns ρ L n Z.C K := by
-    obtain ⟨x,hx,rfl⟩ := hK
-    exact ⟨⟨x,hx.1,(Subgroup.map_map _ _ _).symm⟩,hk x hx.1 hx.2⟩
-  obtain ⟨V,Y,hV,hnext⟩ := Z.combine W hs hp'
+  obtain ⟨V,Y,hV,hnext⟩ := Z.combine W hk hp'
   refine ⟨Z.childReps W V Y,?_,hnext⟩
   rintro (_|i) v hv w hw g e
   · trivial
@@ -78,8 +74,11 @@ theorem descent (hQ : Ready (ρ.comp φ) Q) (hρ : Function.Surjective ρ)
   obtain ⟨n,hn⟩ := hC
   refine ⟨t,fun u => ?_⟩
   obtain ⟨W⟩ := layout hρ L Z.B Z.C (n+u)
-  apply child_ready hc hp hr Z W
+  apply child_ready (M := {K | ∃ x, (Q.dom x ∧ t x = u) ∧ ((D.K x).map φ,(D.K x).map φ) = K})
+    hc hp hr Z W
   · exact fun _ hg => (hn _ hg).mono (Nat.le_add_right _ _)
-  · exact fun x hx he => ht x hx _ (by omega)
+  · rintro _ _ ⟨x,⟨hx,he⟩,e⟩
+    obtain ⟨rfl,rfl⟩ := Prod.mk.inj e
+    exact ⟨⟨x,hx,by rw [Subgroup.map_map]⟩,ht x hx _ (by omega)⟩
 
 end SolvableHyperfinite.Charts

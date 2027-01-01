@@ -23,9 +23,10 @@ variable {Q : Type} [Group Q]
 /-- The action of `Q` on names. -/
 theorem name_smul {q : ℕ} (g : Q) (z : Name Q q) (v : Q) : (g • z) v = z (v*g) := rfl
 
-/-- The definition of a valid name. -/
-theorem valid_iff {q : ℕ} (K : Subgroup Q) (T : Finset Q) (z : Name Q q) : Valid K T z ↔
-    (∀ v w : Q, v⁻¹*w ∈ K → z v = z w) ∧
+/-- The definition of a name that is valid for the pair `(L,K)` and `T`. In the paper `L` is
+contained in `K`. -/
+theorem valid_iff {q : ℕ} (L K : Subgroup Q) (T : Finset Q) (z : Name Q q) : Valid L K T z ↔
+    (∀ v w : Q, v⁻¹*w ∈ L → z v = z w) ∧
       ∀ t ∈ T, ∀ v : Q, v⁻¹*(t*v) ∉ K → z (t*v) ≠ z v := by
   refine ⟨fun h => ⟨fun v w => h.coset (v := v) (w := w),
     fun t ht v no e => no (h.detect ht v e.symm)⟩,fun h => ⟨fun v w => h.1 v w,fun t ht v e => ?_⟩⟩
@@ -42,24 +43,25 @@ stabilizer of `y` and `T`. -/
 theorem names_of_points {Y : Type} [MulAction Q Y] {q : ℕ} (f : Y → Fin q) :
     (∀ y v, (name f y : Name Q q) v = f (v • y)) ∧
     (∀ (g : Q) y, (name f (g • y) : Name Q q) = g • name f y) ∧
-    ∀ T : Finset Q, Detects f T → ∀ y, Valid (MulAction.stabilizer Q y) T (name f y) :=
+    ∀ T : Finset Q, Detects f T →
+      ∀ y, Valid (MulAction.stabilizer Q y) (MulAction.stabilizer Q y) T (name f y) :=
   ⟨fun _ _ => rfl,fun g y => (PolycyclicQuotients.name_smul f g y).symm,
     fun _ h y => valid_name h y⟩
 
 /-- Every valid name for `K` and `T` is the name of the point `K` of `Q/K`, whose stabilizer is `K`,
 for a coloring that detects `T`. -/
 theorem names_from_cosets {q : ℕ} (K : Subgroup Q) (T : Finset Q) (z : Name Q q)
-    (h : Valid K T z) : MulAction.stabilizer Q ((1 : Q) : Q ⧸ K) = K ∧
+    (h : Valid K K T z) : MulAction.stabilizer Q ((1 : Q) : Q ⧸ K) = K ∧
       ∃ f : Q ⧸ K → Fin q, Detects f T ∧ name f ((1 : Q) : Q ⧸ K) = z :=
   ⟨MulAction.stabilizer_quotient K,valid_point h⟩
 
 /-- **Extending names.** -/
-theorem extend_names [Countable Q] {q : ℕ} (K : Subgroup Q) (B U : Finset Q)
+theorem extend_names [Countable Q] {q : ℕ} (L K : Subgroup Q) (le : L ≤ K) (B U : Finset Q)
     (symm : ∀ s ∈ B, s⁻¹ ∈ B) (more : B.card < q) (z : Name Q q)
-    (coset : ∀ v ∈ U ∪ B*U, ∀ w ∈ U ∪ B*U, v⁻¹*w ∈ K → z v = z w)
+    (coset : ∀ v ∈ U ∪ B*U, ∀ w ∈ U ∪ B*U, v⁻¹*w ∈ L → z v = z w)
     (detect : ∀ s ∈ B, ∀ v ∈ U, v⁻¹*(s*v) ∉ K → z (s*v) ≠ z v) :
-    ∃ z' : Name Q q, Valid K B z' ∧ ∀ v ∈ U, z' v = z v := by
-  refine SolvableHyperfinite.Charts.extend_one K symm more U (U ∪ B*U) Finset.subset_union_left
+    ∃ z' : Name Q q, Valid L K B z' ∧ ∀ v ∈ U, z' v = z v := by
+  refine SolvableHyperfinite.Charts.extend_one le symm more U (U ∪ B*U) Finset.subset_union_left
     Finset.subset_union_right z coset fun s hs v hv e => ?_
   by_contra no
   exact detect s hs v hv no e.symm
@@ -70,11 +72,23 @@ end Names
 
 section Charts
 variable {Q I : Type} [Group Q] {H : Subgroup Q} {c : I → ℕ} {P R : I → Finset Q}
-  {M : Set (Subgroup Q)} {T : Finset Q}
+  {M : Set (Subgroup Q × Subgroup Q)} {T : Finset Q}
 
-/-- **Changes of a chart.** The set of subgroups can be made smaller. -/
-theorem chart_smaller (h : IsChart H c P R M T) {M' : Set (Subgroup Q)} (s : M' ⊆ M) :
-    IsChart H c P R M' T := h.sub s
+/-- The remark on (2). Let `z` be valid for the pair `(K,K)` and `T`, and let `T` contain
+`w * g * v⁻¹`. Then `z` has the same value at `v` and at `w * g` if and only if `v⁻¹ * w * g` lies
+in `K`. -/
+theorem same_center {q : ℕ} {K : Subgroup Q} {z : Name Q q} (hz : Valid K K T z)
+    {v w g : Q} (h : w*g*v⁻¹ ∈ T) : z v = z (w*g) ↔ v⁻¹*w*g ∈ K := by
+  rw [mul_assoc]
+  exact ⟨coset_of_eq hz h,fun m => hz.coset m⟩
+
+/-- **Changes of a chart.** The set of pairs can be made smaller. -/
+theorem chart_smaller (h : IsChart H c P R M T) {M' : Set (Subgroup Q × Subgroup Q)}
+    (s : M' ⊆ M) : IsChart H c P R M' T := h.sub s
+
+/-- The set of tests can be made larger. -/
+theorem chart_tests (h : IsChart H c P R M T) {T' : Finset Q} (s : T ⊆ T')
+    (hT : ∀ g ∈ T', g ∈ H) (symm : ∀ t ∈ T', t⁻¹ ∈ T') : IsChart H c P R M T' := h.more s hT symm
 
 /-- Types with the moves `P₀` can be joined into one type, with the union of their representatives,
 and empty sets can be added. -/
@@ -83,11 +97,12 @@ theorem chart_join [Fintype I] {P₀ : Finset Q} (h : IsChart H c (fun _ => P₀
     IsChart H (fun _ : Unit => k) (fun _ => P₀) (fun _ => Finset.univ.biUnion R) M T :=
   h.join hH (fun _ => le_rfl) hk
 
-/-- A chart for names on the subgroup `H` gives a chart in `H` for names on `Q`. Its set of
-subgroups consists of all `K` for which `K ∩ H` belongs to the old one. -/
-theorem chart_restrict (H : Subgroup Q) {P R : I → Finset H} {M : Set (Subgroup H)} {T : Finset H}
-    (h : IsChart (⊤ : Subgroup H) c P R M T) : ∃ (R' : I → Finset Q) (T' : Finset Q),
-      IsChart H c (fun i => (P i).image Subtype.val) R' {K | K.subgroupOf H ∈ M} T' := by
+/-- A chart for names on the subgroup `H` gives a chart in `H` for names on `Q`. It serves all
+pairs `(L,K)` for which `(L ∩ H,K ∩ H)` belongs to the old set of pairs. -/
+theorem chart_restrict (H : Subgroup Q) {P R : I → Finset H} {M : Set (Subgroup H × Subgroup H)}
+    {T : Finset H} (h : IsChart (⊤ : Subgroup H) c P R M T) :
+    ∃ (R' : I → Finset Q) (T' : Finset Q), IsChart H c (fun i => (P i).image Subtype.val) R'
+      {p | (p.1.subgroupOf H,p.2.subgroupOf H) ∈ M} T' := by
   have e : (fun i => (P i).image Subtype.val) =
       fun i => (P i).map (Function.Embedding.subtype (· ∈ H)) :=
     funext fun i => by ext g; simp

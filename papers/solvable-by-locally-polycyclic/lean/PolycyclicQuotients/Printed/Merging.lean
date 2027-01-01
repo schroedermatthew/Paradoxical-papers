@@ -279,29 +279,30 @@ section Descent
 variable {Γ X : Type} [Group Γ] [Countable Γ] [MulAction Γ X] [MeasurableSpace X]
   [MeasurableConstSMul Γ X] [MeasurableEq X] {D : Sys Γ X} (H : D.Home) (V : Set X)
 
-/-- **(B1)** for the set `V` and the home `H`. -/
-def B1 : Prop := ∀ (m : ℕ) (x : X) (g : Γ), ∃ b, ∀ y, H.row m x y → y ∈ V → g ∈ D.K y →
-  D.J b y g y
+/-- **(B)** for the set `V`, the home `H` and the chain `N 0 ≥ N 1 ≥ ⋯ ≥ N n`. -/
+def CondB (n : ℕ) (N : ℕ → Subgroup Γ) [∀ j, (N j).Normal] : Prop :=
+  ∀ j < n, ∀ (u : Γ ⧸ N j) (m : ℕ) (x : X), ∃ b, ∀ y, H.row m x y → y ∈ V →
+    (∃ g ∈ D.K y, (g : Γ ⧸ N j) = u) → ∃ g : Γ, (g : Γ ⧸ N j) = u ∧ D.J b y g y
 
-/-- **(B2)** for the set `V`, the home `H` and the chain `N 0 ≥ N 1 ≥ ⋯ ≥ N n`. -/
-def B2 (n : ℕ) (N : ℕ → Subgroup Γ) [∀ j, (N j).Normal] : Prop :=
-  ∀ j < n, ∀ (m : ℕ) (x : X) (u : Γ ⧸ N j), ∃ F : Finset Γ, ∀ y, H.row m x y → y ∈ V →
-    (∃ g ∈ D.K y, (g : Γ ⧸ N j) = u) → ∃ g ∈ F, g ∈ D.K y ∧ (g : Γ ⧸ N j) = u
+/-- The image of the group `K_x` in `Γ/N 0`. -/
+def image (D : Sys Γ X) (N : ℕ → Subgroup Γ) [∀ j, (N j).Normal] (x : X) : Subgroup (Γ ⧸ N 0) :=
+  (D.K x).map (QuotientGroup.mk' (N 0))
 
 /-- For every finite subset `P` of the subgroup `Q` of `Γ/N 0` there is a chart in `Q` for names on
-`Γ/N 0` with one type, `c` indices and the moves `P`, whose set of subgroups `M` contains the images
-of the groups `K_x` for all `x ∈ V`. -/
+`Γ/N 0` with one type, `c` indices and the moves `P`. It serves the images of the groups `K_x` for
+all `x ∈ V`. -/
 def ChartsFor (D : Sys Γ X) (V : Set X) (N : ℕ → Subgroup Γ) [∀ j, (N j).Normal]
     (Q : Subgroup (Γ ⧸ N 0)) (c : ℕ) : Prop :=
   ∀ P : Finset (Γ ⧸ N 0), (∀ g ∈ P, g ∈ Q) → ∃ (R T : Finset (Γ ⧸ N 0))
-    (M : Set (Subgroup (Γ ⧸ N 0))), (∀ x ∈ V, (D.K x).map (QuotientGroup.mk' (N 0)) ∈ M) ∧
+    (M : Set (Subgroup (Γ ⧸ N 0) × Subgroup (Γ ⧸ N 0))),
+      (∀ x ∈ V, (image D N x,image D N x) ∈ M) ∧
       IsChart Q (fun _ : Unit => c) (fun _ => P) (fun _ => R) M T
 
 omit [Countable Γ] [MeasurableEq X] in
-/-- The proofs use these charts for the set of the images of the groups `K_x`. -/
+/-- The proofs use these charts for the set of the images of the groups `K_x`, each taken twice. -/
 theorem ChartsFor.charts {N : ℕ → Subgroup Γ} [∀ j, (N j).Normal] {Q : Subgroup (Γ ⧸ N 0)} {c : ℕ}
     (h : ChartsFor D V N Q c) :
-    Charts Q c {K | ∃ x ∈ V, (D.K x).map (QuotientGroup.mk' (N 0)) = K} := by
+    Charts Q c {p | ∃ x ∈ V, (image D N x,image D N x) = p} := by
   intro P hP
   obtain ⟨R,T,M,hM,ch⟩ := h P hP
   exact ⟨R,T,ch.sub (by rintro _ ⟨x,hx,rfl⟩; exact hM x hx)⟩
@@ -314,7 +315,7 @@ theorem charts_polycyclic (N : ℕ → Subgroup Γ) [∀ j, (N j).Normal] (loc :
   obtain ⟨c,hc⟩ := theorem12 Q (loc Q fg)
   refine ⟨c,fun P hP => ?_⟩
   obtain ⟨R,T,ch⟩ := hc P hP
-  exact ⟨R,T,Set.univ,fun _ _ => Set.mem_univ _,ch⟩
+  exact ⟨R,T,_,fun _ _ => rfl,ch⟩
 
 omit [MeasurableEq X] in
 /-- The remark after Proposition 29, if the finitely generated subgroups of `Γ/N 0` are of finite
@@ -327,17 +328,15 @@ theorem charts_hirsch (N : ℕ → Subgroup Γ) [∀ j, (N j).Normal] (loc : Loc
   refine ⟨c,fun P hP => ?_⟩
   obtain ⟨R,T,ch⟩ := hc P hP
   refine ⟨R,T,_,fun x hx => ?_,ch⟩
-  have e : (D.K x).map (QuotientGroup.mk' (N 0)) = ⊥ := by
-    rw [Subgroup.map_eq_bot_iff,QuotientGroup.ker_mk']
+  have e : image D N x = ⊥ := by
+    rw [image,Subgroup.map_eq_bot_iff,QuotientGroup.ker_mk']
     exact low x hx
-  change _ ⊓ Q = ⊥
-  rw [e,bot_inf_eq]
+  exact ⟨rfl,by rw [e,bot_inf_eq]⟩
 
-variable (hV : MeasurableSet V) (n : ℕ) (N : ℕ → Subgroup Γ) [∀ j, (N j).Normal] (bot : N n = ⊥)
-  (down : ∀ j, N (j+1) ≤ N j)
-  (tract : ∀ j < n, Tractable ((N j).map (QuotientGroup.mk' (N (j+1))))) (b1 : B1 H V)
-  (b2 : B2 H V n N)
-include hV bot down tract b1 b2
+variable (hV : MeasurableSet V) (n : ℕ) (pos : 1 ≤ n) (N : ℕ → Subgroup Γ) [∀ j, (N j).Normal]
+  (bot : N n = ⊥) (down : ∀ j, N (j+1) ≤ N j)
+  (tract : ∀ j < n, Tractable ((N j).map (QuotientGroup.mk' (N (j+1))))) (b : CondB H V n N)
+include hV pos bot down tract b
 
 /-- **Proposition 28.** The chain is continued by `N j = 1` for `j > n`. -/
 theorem proposition28 (Q : ℕ → Subgroup (Γ ⧸ N 0)) (c : ℕ → ℕ)
@@ -348,11 +347,12 @@ theorem proposition28 (Q : ℕ → Subgroup (Γ ⧸ N 0)) (c : ℕ → ℕ)
       (∀ i x g y, (F i).cert x g y → (g : Γ ⧸ N 0) ∈ Q i) ∧
       ∀ i j x (g : Γ) y, ((F i).F.atI j).dom x → ((F i).F.atI j).dom y → (g : Γ ⧸ N 0) ∈ Q i →
         Path H (l i) (fun x g y => ∃ j < i, (F j).cert x g y) (l i) x g y → (F i).F.atI j x y := by
-  obtain ⟨F,a,b,c,d,e⟩ := descent H hV n N bot down
-    (fun j hj => Or.inl ((tractable_iff _).mp (tract j hj))) (fun g m x => b1 m x g)
-    (fun j hj u m x => b2 j hj m x u) (fun x hx => ⟨x,hx,rfl⟩) Q c (fun i => (chart i).charts) l
-    (M := {K | ∃ x ∈ V, (D.K x).map (QuotientGroup.mk' (N 0)) = K}) (k := fun i => 2^(n+1)*c i)
-    fun _ => rfl
+  obtain ⟨n,rfl⟩ := Nat.exists_eq_add_of_le' pos
+  have kernel (j : ℕ) (hj : j < n+1) := (tractable_iff _).mp (tract j hj)
+  obtain ⟨F,a,b,c,d,e⟩ := descent H hV n N down (fun j hj => kernel j (by omega))
+    ((kernel_last bot).mp (kernel n (by omega))) (fun j hj => b j (by omega))
+    (M := {p | ∃ x ∈ V, (image D N x,image D N x) = p}) (fun x hx => ⟨x,hx,rfl⟩) Q c
+    (fun i => (chart i).charts) l (k := fun i => 2^(n+1+1)*c i) fun _ => rfl
   refine ⟨F,fun i j x h => a i x ⟨j,h⟩,b,(small_iff D _).mpr (c.sub ?_),d,
     fun i j x g y u v m p => e i j x g y u v m ((path_iff H _ _ _ _ _ _).mp p)⟩
   rintro x ⟨hx,i,h⟩
@@ -360,12 +360,14 @@ theorem proposition28 (Q : ℕ → Subgroup (Γ ⧸ N 0)) (c : ℕ → ℕ)
 
 /-- **Proposition 29.** -/
 theorem proposition29 (inv : ∀ x y, D.E x y → x ∈ V → y ∈ V)
-    (chart : ∀ Q : Subgroup (Γ ⧸ N 0), Group.FG Q → ∃ c, ChartsFor D V N Q c) : SmallSet D V :=
-  (small_iff D V).mpr (small H hV (fun _ _ e => inv _ _ e) n N bot down
-    (fun j hj => Or.inl ((tractable_iff _).mp (tract j hj)))
-    (M := {K | ∃ x ∈ V, (D.K x).map (QuotientGroup.mk' (N 0)) = K})
+    (chart : ∀ Q : Subgroup (Γ ⧸ N 0), Group.FG Q → ∃ c, ChartsFor D V N Q c) : SmallSet D V := by
+  obtain ⟨n,rfl⟩ := Nat.exists_eq_add_of_le' pos
+  have kernel (j : ℕ) (hj : j < n+1) := (tractable_iff _).mp (tract j hj)
+  exact (small_iff D V).mpr (small H hV (fun _ _ e => inv _ _ e) n N down
+    (fun j hj => kernel j (by omega)) ((kernel_last bot).mp (kernel n (by omega)))
+    (M := {p | ∃ x ∈ V, (image D N x,image D N x) = p})
     (fun Q fg => (chart Q fg).imp fun _ h => h.charts) (fun x hx => ⟨x,hx,rfl⟩)
-    (fun g m x => b1 m x g) fun j hj u m x => b2 j hj m x u)
+    fun j hj => b j (by omega))
 
 end Descent
 

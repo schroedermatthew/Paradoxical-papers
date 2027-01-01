@@ -195,39 +195,49 @@ instance : Finite (terms 0) := ker_finite.to_subtype
 
 theorem terms_down (j : ℕ) : terms (j+1) ≤ terms j := bot_le
 
-theorem terms_local : LocalPoly (H ⧸ terms 0) := Example.local_ker π π_onto Z_local
+theorem terms_local : LocalPoly (H ⧸ terms 0) := Z_local.ker π π_onto
 
 theorem terms_fc : FCGroup (terms 0) := fun _ => Set.toFinite _
 
 theorem terms_finite : LocallyFiniteGroup (terms 0) := fun _ _ => inferInstance
 
 /-- The series with the terms `1` and `ker π` is slow. -/
-theorem terms_slow : SlowSeries (terms 0) := by
-  have fc : Paint.FC (terms 1) (terms 0) := (fc_iff _ _).mp (fc_quotient terms_fc _)
-  refine ((mild_iff _).mp (mild_fc (π := QuotientGroup.mk' (terms 0)) ?_ ?_)).2
-  · rw [FiniteSeries.LocallyFinite,QuotientGroup.ker_mk']
-    exact fun _ _ sub => ker_finite.subset ((Subgroup.closure_le _).mpr sub)
-  · rw [QuotientGroup.ker_mk']
-    exact fc
+theorem terms_slow : SlowSeries (terms 0) :=
+  slow_one (growth_fc terms_finite le_rfl _ (fc_quotient terms_fc _))
+
+/-- The same for the factor `terms 0/terms 1` in the quotient by `terms 1`. -/
+theorem factor_slow : LocallyFiniteGroup (Factor (terms 1) (terms 0)) ∧
+    SlowSeries ((terms 0).map (QuotientGroup.mk' (terms 1))) := by
+  have loc : LocallyFiniteGroup (Factor (terms 1) (terms 0)) := fun _ _ => inferInstance
+  refine ⟨loc,((mild_iff _).mp (mild_basic ((locFin_iff _ _).mp loc) ?_)).2⟩
+  exact (fc_iff _ _).mp (fc_quotient terms_fc _)
 
 variable {X : Type} [MeasurableSpace X] [StandardBorelSpace X]
 
-/-- Theorem 2 with a slow series for the last factor. -/
+/-- Theorem 2 with a slow series. -/
 example [MulAction H X] [MeasurableConstSMul H X] : Hyperfinite H X :=
-  theorem2 1 terms terms_down rfl terms_local (fun j hj => by omega)
-    fun _ => Or.inr ⟨terms_finite,terms_slow⟩
+  theorem2 1 terms terms_down rfl terms_local fun j hj => by
+    obtain rfl : j = 0 := by omega
+    exact Or.inr factor_slow
 
 /-- Theorem 30 for this chain. -/
 theorem terms_regular : AllRegular H :=
   theorem30 H 1 terms terms_down rfl terms_local fun j hj => by
     obtain rfl : j = 0 := by omega
-    exact Or.inr ⟨fun _ _ => inferInstance,fc_quotient terms_fc _⟩
+    exact proposition10 _ ((locallyFinite_factor _ _).mp factor_slow.1) factor_slow.2
+
+/-- Corollary 31 for the group `ℤ ≀ (Perm (Fin 5) ≀ (ℤ ≀ ℤ))`. -/
+example : let G := Lamps.Wr Z (Lamps.Wr (Equiv.Perm (Fin 5)) (Lamps.Wr Z Z))
+    ∀ [MulAction G X] [MeasurableConstSMul G X], Hyperfinite G X := by
+  intro G _ _
+  have solvable : Group.IsSolvable Z := Group.isSolvable_of_comm mul_comm
+  exact corollary31 (.wreath _ _ (Or.inl solvable) (.wreath _ _ (Or.inr fun _ _ => inferInstance)
+    (.wreath _ _ (Or.inl solvable) (.base _ Z_local))))
 
 /-- Theorem 2 for `n = 0`, that is, for locally virtually polycyclic groups. -/
 example (Q : Type) [Group Q] [Countable Q] (h : LocalPoly Q) [MulAction Q X]
     [MeasurableConstSMul Q X] : Hyperfinite Q X := by
-  refine theorem2 0 (fun _ => (⊥ : Subgroup Q)) (fun _ => le_rfl) rfl ?_ (fun j hj => by omega)
-    fun h => by omega
+  refine theorem2 0 (fun _ => (⊥ : Subgroup Q)) (fun _ => le_rfl) rfl ?_ fun j hj => by omega
   exact h.comap (QuotientGroup.quotientBot (G := Q)).toMonoidHom
     (QuotientGroup.quotientBot (G := Q)).injective
 
@@ -270,7 +280,8 @@ example := theorem12 (⊤ : Subgroup Z) top_virtual
 /-- A chart for `ℤ` with the moves `P`, and the chart for `Perm (Fin 5) × ℤ` that Lemma 13 makes
 from it, with the moves `P'` for the new type. -/
 example (P : Finset Z) (P' : Finset H) : ∃ (k d : ℕ) (R : Option Unit → Finset H)
-    (M : Set (Subgroup H)) (T : Finset H), IsChart ⊤ (fun i : Option Unit => i.elim d fun _ => k)
+    (M : Set (Subgroup H × Subgroup H)) (T : Finset H),
+      IsChart ⊤ (fun i : Option Unit => i.elim d fun _ => k)
       (fun i : Option Unit => i.elim P' fun _ => ∅) R M T := by
   obtain ⟨k,h⟩ := theorem12 (⊤ : Subgroup Z) top_virtual
   obtain ⟨R,T,c⟩ := h P fun g _ => Subgroup.mem_top g
@@ -326,13 +337,17 @@ example [MulAction H X] [MeasurableConstSMul H X] : Hyperfinite H X := by
 #print axioms Printed.proposition5_2
 #print axioms Printed.proposition5_3
 #print axioms Printed.proposition5_4
+#print axioms Printed.finitary_iff
+#print axioms Printed.middle_factor
 #print axioms Printed.name_smul
 #print axioms Printed.valid_iff
 #print axioms Printed.detects_iff
 #print axioms Printed.names_of_points
 #print axioms Printed.names_from_cosets
 #print axioms Printed.extend_names
+#print axioms Printed.same_center
 #print axioms Printed.chart_smaller
+#print axioms Printed.chart_tests
 #print axioms Printed.chart_join
 #print axioms Printed.chart_restrict
 #print axioms Printed.reads_iff
@@ -417,5 +432,6 @@ example [MulAction H X] [MeasurableConstSMul H X] : Hyperfinite H X := by
 #print axioms Printed.theorem1
 #print axioms Printed.theorem2
 #print axioms Printed.theorem2_free
+#print axioms Printed.corollary31
 
 end PolycyclicQuotients.Audit

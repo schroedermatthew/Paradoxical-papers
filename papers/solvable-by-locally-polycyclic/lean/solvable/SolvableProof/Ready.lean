@@ -21,8 +21,9 @@ namespace Charts
 open Sys Sys.Merge
 variable [Countable Γ] [MeasurableEq X] {I : Type} {Q : Job D I}
 
-def marks (π : Γ →* J) (Q : Job D I) : Set (Subgroup J) :=
-  {K | ∃ x, Q.dom x ∧ (D.K x).map π = K}
+/-- The images of the return groups on the domain. Each of them is taken twice. -/
+def marks (π : Γ →* J) (Q : Job D I) : Set (Subgroup J × Subgroup J) :=
+  {K | ∃ x, Q.dom x ∧ ((D.K x).map π,(D.K x).map π) = K}
 
 def Permitted (π : Γ →* J) (Q : Job D I) (P : I → Finset J) :=
   ∀ i, ∀ k ∈ P i, ∃ g ∈ Q.allow i, π g = k
@@ -30,9 +31,12 @@ def Permitted (π : Γ →* J) (Q : Job D I) (P : I → Finset J) :=
 def Keeps (π : Γ →* J) (Q : Job D I) (R : I → Finset J) :=
   ∀ i, ∀ v ∈ R i, ∀ w ∈ R i, ∀ g, π g = w⁻¹*v → g ∈ Q.keep i
 
-def Ready (π : Γ →* J) (Q : Job D I) :=
+/-- Charts over the image of `π` for the pairs of subgroups in `M`. -/
+def ReadyFor (π : Γ →* J) (Q : Job D I) (M : Set (Subgroup J × Subgroup J)) :=
   ∃ c : I → ℕ, (∀ i, Q.count i = 2*c i) ∧
-    ∀ P, Permitted π Q P → ∃ R, Keeps π Q R ∧ Nonempty (Chart c P R (marks π Q))
+    ∀ P, Permitted π Q P → ∃ R, Keeps π Q R ∧ Nonempty (Chart c P R M)
+
+def Ready (π : Γ →* J) (Q : Job D I) := ReadyFor π Q (marks π Q)
 
 def Request (π : Γ →* J) (Q : Job D I) (C : Set Γ) (P : I → Finset J) :=
   ∀ i k, k ∈ P i ↔ ∃ g ∈ Q.allow i ∩ C, π g = k
@@ -53,13 +57,13 @@ theorem first_ready (D : Sys Γ X) {V : X → Prop} (hv : BM V)
   intro q _
   let j : Piece J q := ⟨fun _ => True,fun _ => 1,reads_const _ _ _,reads_const _ _ _⟩
   refine ⟨fun _ _ => j,fun _ => ⟨(),0,trivial⟩,fun _ _ _ _ => Finset.mem_singleton_self 1,?_⟩
-  intro i _ _ _ z _ k _ _ hk
+  intro i _ _ _ _ z _ k _ _ hk
   obtain ⟨g,_,rfl⟩ := hp i k hk
   rw [he,mul_one]
 
 variable [Countable G] [Countable J] [Kernel ρ.ker]
   {L : ProperIntegerLength G} {P R : I → Finset J} {c : I → ℕ}
-  {M : Set (Subgroup J)} {C : Set Γ} {t : H.Tag m} {u : ℕ}
+  {C : Set Γ} {t : H.Tag m} {u : ℕ}
 
 theorem cost_bound {B C : Finset J} (W : Layout ρ L B C n)
     {a b : G} {v w : J} (ha : a ∈ W.D) (hb : b ∈ W.D) (hv : v ∈ W.U) (hw : w ∈ W.U) :

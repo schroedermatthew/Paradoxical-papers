@@ -6,7 +6,9 @@ import SolvableProof.Descent
 
 Lemma 13. A chart for names on `Q` gives a chart for names on `Δ`, if the kernel of `Δ → Q` is
 tractable. There is one new type, and the number of its indices is `Kernel.size π.ker D` for a
-finitely generated subgroup `D` of the kernel. So it is bounded if all these numbers are. -/
+finitely generated subgroup `D` of the kernel. So it is bounded if all these numbers are. The new
+chart serves pairs `(L,K)`: the old chart has to serve the image of `K`, and elements of this image
+need short lifts in `L`. -/
 
 noncomputable section
 namespace PolycyclicQuotients
@@ -19,13 +21,13 @@ variable {Δ Q : Type} [Group Δ] [Group Q] [Countable Δ] [Countable Q] {π : �
 
 /-- **Lemma 13.** -/
 theorem passage (sur : Function.Surjective π) (ker : Kernel π.ker) (L : ProperIntegerLength Δ)
-    {I : Type} [Finite I] {c : I → ℕ} {P R : I → Finset Q} {M : Set (Subgroup Q)} {T : Finset Q}
-    (h : IsChart ⊤ c P R M T) : ∃ C : Finset Q, ∀ m, ∃ D ≤ π.ker, D.FG ∧ ∃ b,
+    {I : Type} [Finite I] {c : I → ℕ} {P R : I → Finset Q} {M : Set (Subgroup Q × Subgroup Q)}
+    {T : Finset Q} (h : IsChart ⊤ c P R M T) : ∃ C : Finset Q, ∀ m, ∃ D ≤ π.ker, D.FG ∧ ∃ b,
       ∀ P' : Option I → Finset Δ,
         (∀ i, ∀ g ∈ P' (some i), Span π.ker L m g ∧ π g ∈ P i) →
         ∃ (R' : Option I → Finset Δ) (T' : Finset Δ),
           IsChart ⊤ (fun i : Option I => i.elim (Kernel.size π.ker D) c) P' R'
-            {K | K.map π ∈ M ∧ Returns π L m C K} T' ∧
+            {p | (p.2.map π,p.2.map π) ∈ M ∧ Returns π L m C p.1 p.2} T' ∧
           ∀ i, (∀ g ∈ R' (some i), π g ∈ R i) ∧
             ∀ g ∈ (R' (some i))⁻¹ * R' (some i), Span π.ker L b g := by
   obtain ⟨Z₀⟩ := chart h
@@ -35,10 +37,9 @@ theorem passage (sur : Function.Surjective π) (ker : Kernel π.ker) (L : Proper
   refine ⟨W.D,SolvableHyperfinite.Charts.band_le,SolvableHyperfinite.Charts.band_fg _ _ _,
     W.m+2*(W.r+2*W.m),fun P' hP => ?_⟩
   obtain ⟨V,Y,hV,⟨N⟩⟩ := Z.combine (P' := P') W
-    (M' := {K | K.map π ∈ M ∧ Returns π L m Z.C K}) (fun _ h => h)
+    (M' := {p | (p.2.map π,p.2.map π) ∈ M ∧ Returns π L m Z.C p.1 p.2}) (fun _ _ h => h)
     fun i g hg => (hP i g hg).symm
-  obtain ⟨T',hT⟩ := typed N
-  refine ⟨Z.childReps W V Y,T',hT,fun i => ⟨fun g hg => ?_,fun g hg => ?_⟩⟩
+  refine ⟨Z.childReps W V Y,N.T,typed N,fun i => ⟨fun g hg => ?_,fun g hg => ?_⟩⟩
   · change g ∈ V * (R i).image W.σ at hg
     obtain ⟨a,ha,s,hs,rfl⟩ := Finset.mem_mul.mp hg
     obtain ⟨v,hv,rfl⟩ := Finset.mem_image.mp hs

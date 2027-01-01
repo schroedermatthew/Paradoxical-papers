@@ -61,7 +61,7 @@ theorem name_smul (f : X → Fin q) (g : G) (x : X) :
 
 /-- The name of `x` is valid for the stabilizer of `x`. -/
 theorem valid_name {f : X → Fin q} {T : Finset G} (h : Detects f T) (x : X) :
-    Valid (MulAction.stabilizer G x) T (name f x) where
+    Valid (MulAction.stabilizer G x) (MulAction.stabilizer G x) T (name f x) where
   coset v w m := by
     have e : (v⁻¹*w) • x = x := m
     rw [name_at,name_at]
@@ -73,7 +73,7 @@ theorem valid_name {f : X → Fin q} {T : Finset G} (h : Detects f T) (x : X) :
     rw [mul_smul,mul_smul,this,inv_smul_smul]
 
 /-- Conversely, a name that is valid for `K` is the name of the point `K` of `G/K`. -/
-theorem valid_point {K : Subgroup G} {T : Finset G} {z : Name G q} (hz : Valid K T z) :
+theorem valid_point {K : Subgroup G} {T : Finset G} {z : Name G q} (hz : Valid K K T z) :
     ∃ f : G ⧸ K → Fin q, Detects f T ∧ name f ((1 : G) : G ⧸ K) = z := by
   let f : G ⧸ K → Fin q :=
     Quotient.lift z fun v w m => hz.coset (QuotientGroup.leftRel_apply.mp m)
@@ -142,13 +142,18 @@ theorem recolor (T : Finset G) (symm : ∀ t ∈ T, t⁻¹ ∈ T) (q : ℕ) :
 /-- **Lemma 15.** A chart that serves `K` gives a rule that covers all subgroups `K'` which agree
 with `K` on some finite set `F`. -/
 theorem near [Countable G] {k : ℕ} {P R T : Finset G} {K : Subgroup G}
-    (h : IsChart (⊤ : Subgroup G) (fun _ : Unit => k) (fun _ => P) (fun _ => R) {K} T) :
+    (h : IsChart (⊤ : Subgroup G) (fun _ : Unit => k) (fun _ => P) (fun _ => R) {(K,K)} T) :
     ∃ F T' : Finset G, Rule k P R T' {K' | ∀ g ∈ F, g ∈ K' ↔ g ∈ K} := by
+  -- the tests may contain the products in `coset_of_eq`
+  obtain ⟨T,h,ratio⟩ : ∃ T, IsChart (⊤ : Subgroup G) (fun _ : Unit => k) (fun _ => P) (fun _ => R)
+      {(K,K)} T ∧ R*P*R⁻¹ ⊆ T :=
+    ⟨sym (T ∪ R*P*R⁻¹),h.more (fun _ h => sym_mem (Finset.mem_union_left _ h))
+      (fun _ _ => Subgroup.mem_top _) (sym_inv _),fun _ h => sym_mem (Finset.mem_union_right _ h)⟩
   obtain ⟨D,r,mem,⟨cov,W,-,win⟩,ok⟩ := h.rule (T.card+1) (Nat.lt_succ_self _)
   let U := W ∪ R
   let U' := U ∪ U*P
   let C := U' ∪ T*U'
-  let F := C⁻¹*C ∪ R⁻¹*(R*P)
+  let F := C⁻¹*C
   let T' := sym (T ∪ F)
   have hT : T ⊆ T' := fun _ h => sym_mem (Finset.mem_union_left _ h)
   have hF : F ⊆ T' := fun _ h => sym_mem (Finset.mem_union_right _ h)
@@ -181,9 +186,9 @@ theorem near [Countable G] {k : ℕ} {P R T : Finset G} {K : Subgroup G}
     (see x a ha).symm.trans (u a ha)
   let y := hat (name f x)
   have inC {v w : G} (hv : v ∈ C) (hw : w ∈ C) : v⁻¹*w ∈ F :=
-    Finset.mem_union_left _ (Finset.mul_mem_mul (Finset.inv_mem_inv hv) hw)
+    Finset.mul_mem_mul (Finset.inv_mem_inv hv) hw
   have sub : U' ⊆ C := Finset.subset_union_left
-  obtain ⟨y',val,hy⟩ := SolvableHyperfinite.Charts.extend_one K h.symm le_rfl U' C sub
+  obtain ⟨y',val,hy⟩ := SolvableHyperfinite.Charts.extend_one (le_refl K) h.symm le_rfl U' C sub
     Finset.subset_union_right y (fun v hv w hw m => by
       have m' := (same _ (inC hv hw)).mpr m
       have e : w • x = v • x := by
@@ -211,10 +216,15 @@ theorem near [Countable G] {k : ℕ} {P R T : Finset G} {K : Subgroup G}
     rwa [← name_smul,hat_smul] at b
   obtain ⟨a1,a2⟩ := win _ _ near1 () j
   obtain ⟨b1,b2⟩ := win _ _ near2 () j
-  have m := ok K rfl y' val () g hg j (a1.mpr a) (b1.mpr b)
-  rw [a2 (a1.mpr a),b2 (b1.mpr b),mul_assoc] at m
-  have m := (same _ (Finset.mem_union_right _ (Finset.mul_mem_mul
-    (Finset.inv_mem_inv (mem () j _ a)) (Finset.mul_mem_mul (mem () j _ b) hg)))).mpr m
+  have m := ok K K rfl y' val () g hg j (a1.mpr a) (b1.mpr b)
+  rw [a2 (a1.mpr a),b2 (b1.mpr b)] at m
+  have hv := mem () j _ a
+  have hw := mem () j _ b
+  have inR {w : G} (hw : w ∈ R) : w ∈ U := Finset.mem_union_right _ hw
+  have m := coset_of_eq val (ratio (Finset.mul_mem_mul (Finset.mul_mem_mul hw hg)
+    (Finset.inv_mem_inv hv))) m
+  have m := (same _ (inC (sub (Finset.mem_union_left _ (inR hv)))
+    (sub (Finset.mem_union_right _ (Finset.mul_mem_mul (inR hw) hg))))).mpr m
   have m : ((r () j y)⁻¹*(r () j (g • y)*g)) • x = x := m
   change r () j y • x = r () j (hat (name f (g • x))) • g • x
   rw [← name_smul,hat_smul]
@@ -433,7 +443,7 @@ theorem subgroup_wf (fg : ∀ B : Subgroup G, Group.FG B) : WellFoundedGT (Subgr
 
 /-- **Theorem 12**, as a statement on rules. -/
 theorem all_rules [Countable G] (fg : ∀ B : Subgroup G, Group.FG B) {k : ℕ}
-    (h : ∀ K : Subgroup G, Charts (⊤ : Subgroup G) k {K}) (P : Finset G) :
+    (h : ∀ K : Subgroup G, Charts (⊤ : Subgroup G) k {(K,K)}) (P : Finset G) :
     ∃ R T : Finset G, Rule k P R T Set.univ := by
   have := subgroup_wf fg
   have main (K : Subgroup G) : ∀ P : Finset G, (∀ g ∈ P, g⁻¹ ∈ P) →
@@ -495,7 +505,8 @@ theorem all_rules [Countable G] (fg : ∀ B : Subgroup G, Group.FG B) {k : ℕ}
 /-- A rule that covers all points gives a chart that serves all subgroups. Names in none of the sets
 `D j` are not valid, and they are put into the first set. -/
 theorem Rule.chart {k : ℕ} (pos : 0 < k) {P R T : Finset G} (h : Rule k P R T Set.univ) :
-    IsChart (⊤ : Subgroup G) (fun _ : Unit => k) (fun _ => P) (fun _ => insert 1 R) Set.univ T := by
+    IsChart (⊤ : Subgroup G) (fun _ : Unit => k) (fun _ => P) (fun _ => insert 1 R)
+      (Set.diagonal (Subgroup G)) T := by
   refine ⟨fun _ _ _ => Subgroup.mem_top _,fun _ _ _ => Subgroup.mem_top _,
     fun _ _ => Subgroup.mem_top _,h.one,h.symm,fun q hq => ?_⟩
   obtain ⟨D,r,W,mem,win,act⟩ := h.rule q hq
@@ -522,8 +533,9 @@ theorem Rule.chart {k : ℕ} (pos : 0 < k) {P R T : Finset G} (h : Rule k P R T 
       exact (win y z e j).2 hy
     · rw [show s j y = 1 from ite_eq_right hy,
         show s j z = 1 from ite_eq_right fun k => hy ((a j).mpr k)]
-  rintro K - z hz _ g hg j u v
-  change (s j z)⁻¹ * s j (g • z) * g ∈ K
+  rintro L K same z hz _ g hg j u v
+  obtain rfl : K = L := same.symm
+  change z (s j z) = z (s j (g • z) * g)
   -- the action on the cosets of `K`
   obtain ⟨f,det,nz⟩ := valid_point hz
   obtain ⟨cov,ok⟩ := act _ f det
@@ -536,34 +548,40 @@ theorem Rule.chart {k : ℕ} (pos : 0 < k) {P R T : Finset G} (h : Rule k P R T 
   rw [← name_smul] at e v'
   rw [nz] at e u' v'
   rw [show s j z = r j z from ite_eq_left u',show s j (g • z) = r j (g • z) from ite_eq_left v']
-  have e : ((r j z*1 : G) : G ⧸ K) = ((r j (g • z)*(g*1) : G) : G ⧸ K) := e
-  simpa only [mul_one,mul_assoc] using QuotientGroup.eq.mp e
+  have val (v : G) : z v = f (v • ((1 : G) : G ⧸ K)) := by
+    conv_lhs => rw [← nz]
+    rfl
+  rw [val,val,e,mul_smul]
 
 /-- **Theorem 12.** A virtually polycyclic subgroup `H` of a countable group `J` has a number `k`
 such that for all finite sets of moves in `H` there are charts in `H` with `k` indices. They serve
 all subgroups of `J`. -/
 theorem charts {J : Type} [Group J] [Countable J] (H : Subgroup J) (h : VirtuallyPolycyclic H) :
-    ∃ k, Charts H k Set.univ := by
+    ∃ k, Charts H k (Set.diagonal (Subgroup J)) := by
   obtain ⟨k,pos,hk⟩ := h.finiteHirsch.charts
   refine ⟨k,fun P hP => ?_⟩
   obtain ⟨R,T,hR⟩ := all_rules h.all_fg hk (P.subtype (· ∈ H))
   have := (hR.chart pos).extend H
   rw [show (P.subtype (· ∈ H)).map (Function.Embedding.subtype _) = P from
     Finset.subtype_map_of_mem hP] at this
-  exact ⟨_,_,this⟩
+  refine ⟨_,_,this.sub fun p hp => ?_⟩
+  exact congrArg (Subgroup.subgroupOf · H) (show p.1 = p.2 from hp)
 
 /-- The same for a subgroup of finite Hirsch length, for the subgroups of `J` that meet `H`
 trivially. -/
 theorem free_charts {J : Type} [Group J] [Countable J] (H : Subgroup J) (h : FiniteHirsch H) :
-    ∃ k, Charts H k {K | K ⊓ H = ⊥} := by
+    ∃ k, Charts H k {p | p.1 = p.2 ∧ p.2 ⊓ H = ⊥} := by
   obtain ⟨k,-,hk⟩ := h.charts
   refine ⟨k,fun P hP => ?_⟩
   obtain ⟨R,T,hR⟩ := hk ⊥ (P.subtype (· ∈ H)) fun _ _ => Subgroup.mem_top _
   have := hR.extend H
   rw [show (P.subtype (· ∈ H)).map (Function.Embedding.subtype _) = P from
     Finset.subtype_map_of_mem hP] at this
-  refine ⟨_,_,this.sub fun K hK => ?_⟩
-  change K.subgroupOf H = ⊥
-  exact Subgroup.subgroupOf_eq_bot.mpr (disjoint_iff.mpr hK)
+  refine ⟨_,_,this.sub ?_⟩
+  rintro ⟨K,K'⟩ ⟨same,hK⟩
+  obtain rfl : K = K' := same
+  have e : K.subgroupOf H = ⊥ := Subgroup.subgroupOf_eq_bot.mpr (disjoint_iff.mpr hK)
+  change (K.subgroupOf H,K.subgroupOf H) = (⊥,⊥)
+  rw [e]
 
 end PolycyclicQuotients

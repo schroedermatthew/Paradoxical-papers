@@ -22,13 +22,13 @@ open PaletteBox Packing
 variable [Countable G] [Kernel ρ.ker] {B C : Finset J}
 
 variable {F S V Y T : Finset G}
-variable {P R : I → Finset J} {c : I → ℕ} {M : Set (Subgroup J)}
+variable {P R : I → Finset J} {c : I → ℕ} {M : Set (Subgroup J × Subgroup J)}
 
 namespace Focus
 
 variable (Z : Focus c P R M) {W : Layout ρ L Z.B Z.C n}
 
-variable {P' : Option I → Finset G} {M' : Set (Subgroup G)} [Countable J] [Finite I]
+variable {P' : Option I → Finset G} {M' : Set (Subgroup G × Subgroup G)} [Countable J] [Finite I]
 
 def childCounts (c : I → ℕ) (d : ℕ) (i : Option I) := i.elim d c
 
@@ -36,7 +36,7 @@ def childReps (W : Layout ρ L Z.B Z.C n) (V Y : Finset G) (i : Option I) :=
   i.elim (Y * W.liftSites) (fun j => V * (R j).image W.σ)
 
 theorem combine (W : Layout ρ L Z.B Z.C n)
-    (hk : ∀ K ∈ M', K.map ρ ∈ M ∧ Returns ρ L n Z.C K)
+    (hk : ∀ K' K, (K',K) ∈ M' → (K.map ρ,K.map ρ) ∈ M ∧ Returns ρ L n Z.C K' K)
     (hp : ∀ i, ∀ g ∈ P' (some i), ρ g ∈ P i ∧ Span ρ.ker L n g) :
     ∃ V Y : Finset G, (∀ g ∈ V, g ∈ W.D) ∧
       Nonempty (Chart (childCounts c (Kernel.size ρ.ker W.D)) P' (Z.childReps W V Y) M') := by
@@ -63,11 +63,11 @@ theorem combine (W : Layout ρ L Z.B Z.C n)
   · rintro (_|i) j
     · exact (he j).2.1
     · exact Z.old_mem a i j
-  rintro (_|i) j K hK z hz g
+  rintro (_|i) j K' K hK z hz g
   · exact (he j).2.2 z g
   intro hx hy hg
   have hf : g ∈ F := Finset.mem_biUnion.mpr ⟨i,Finset.mem_univ _,hg⟩
-  obtain ⟨hM,hr⟩ := hk K hK
+  obtain ⟨hM,hr⟩ := hk K' K hK
   obtain ⟨hP,hb⟩ := hp i g hg
   exact Z.old_ok a i j hM hr hz ⟨hf,hb⟩ hP hx hy
 

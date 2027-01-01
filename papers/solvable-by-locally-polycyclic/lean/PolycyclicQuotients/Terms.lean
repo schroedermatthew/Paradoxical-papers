@@ -151,11 +151,6 @@ theorem locallyFinite_factor :
     locallyFinite_iff (M.map (QuotientGroup.mk' N)).subtype Subtype.val_injective,
     Subgroup.coe_subtype,Subtype.range_coe,Subgroup.coe_map]
 
-/-- The two kinds of factors in Theorem 30. -/
-theorem basic_iff : Basic N M ↔ (∀ a b : Factor N M, a*b = b*a) ∨
-    (LocallyFiniteGroup (Factor N M) ∧ FCGroup (Factor N M)) := by
-  rw [Basic,comm_iff,locFin_iff,fc_iff]
-
 end Factors
 
 /-! ### The lower limit -/

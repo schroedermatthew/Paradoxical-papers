@@ -21,7 +21,7 @@ open Sys Sys.Merge
 variable [Countable Γ] [MeasurableEq X] {I : Type} {Q : Job D I}
 
 variable {P R : I → Finset Γ} {c : I → ℕ}
-  {q N : ℕ} {M : Set (Subgroup Γ)} {x y : X} {g w v : Γ}
+  {q N : ℕ} {M : Set (Subgroup Γ × Subgroup Γ)} {x y : X} {g w v : Γ}
 
 namespace Scene
 

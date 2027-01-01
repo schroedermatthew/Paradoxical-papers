@@ -7,7 +7,7 @@ import Mathlib.GroupTheory.SpecificGroups.Alternating.Simple
 /-! # The examples
 
 Propositions 4 and 5 about the groups `G = ℤ ≀ V` and `Λ = A₅ ≀ G`, where `V` is the group of
-Section 2.1. -/
+Section 2.1, and the group `ℤ ≀ (S ≀ V)` at the end of Section 2.3. -/
 
 noncomputable section
 namespace PolycyclicQuotients.Example
@@ -59,11 +59,6 @@ theorem poly_map {A B : Type} [Group A] [Group B] (f : A →* B) (sur : Function
   intro H fg
   obtain ⟨K,fK,rfl⟩ := lift_fg f sur H fg
   exact (h K fK).map _ (f.subgroupMap_surjective K)
-
-theorem local_ker {A B : Type} [Group A] [Group B] (f : A →* B) (sur : Function.Surjective f)
-    (h : LocalPoly B) : LocalPoly (A ⧸ f.ker) :=
-  h.comap (QuotientGroup.quotientKerEquivOfSurjective f sur).toMonoidHom
-    (QuotientGroup.quotientKerEquivOfSurjective f sur).injective
 
 theorem local_V : LocalPoly V := fun H fg => .of_polycyclic (Words.local_V H fg)
 
@@ -139,9 +134,9 @@ def one : V := SemidirectProduct.inl (t 0)
 theorem one_ne : one ≠ 1 := fun h =>
   t_ne 0 (SemidirectProduct.inl_injective (h.trans (map_one SemidirectProduct.inl).symm))
 
-/-- `G` contains `ℤ ≀ ℤ`. -/
-theorem embeds : ∃ f : Wr Z Z →* G, Function.Injective f := by
-  refine embed (zpowersHom V one) ((injective_iff_map_eq_one _).mpr fun x h => ?_)
+/-- The powers of `one` are different. -/
+theorem one_inj : Function.Injective (zpowersHom V one) := by
+  refine (injective_iff_map_eq_one _).mpr fun x h => ?_
   have h : one^x.toAdd = 1 := h
   by_contra ne
   have pos : 0 < x.toAdd.natAbs := Int.natAbs_pos.mpr ne
@@ -151,6 +146,9 @@ theorem embeds : ∃ f : Wr Z Z →* G, Function.Injective f := by
     exact h
   · rw [e,zpow_neg,zpow_natCast,inv_eq_one] at h
     exact h
+
+/-- `G` contains `ℤ ≀ ℤ`. -/
+theorem embeds : ∃ f : Wr Z Z →* G, Function.Injective f := embed _ one_inj
 
 /-- `ℤ ≀ ℤ` is not locally virtually polycyclic. -/
 theorem ZZ_not_local : ¬ LocalPoly (Wr Z Z) := by
@@ -259,5 +257,95 @@ theorem A₅_simple (B : Subgroup A₅) (nm : B.Normal) (h : Group.IsSolvable B)
 /-- The only solvable normal subgroup of `Λ` is the trivial one. -/
 theorem lamps_solvable (M : Subgroup Λ) [M.Normal] (h : Group.IsSolvable M) : M = ⊥ :=
   Lamps.solvable_normal A₅_simple M h
+
+/-! ### The group `ℤ ≀ (S ≀ V)` -/
+
+/-- The group `S` of all permutations of `ℕ` that move only finitely many numbers. -/
+def finitary : Subgroup (Equiv.Perm ℕ) where
+  carrier := {σ | {n | σ n ≠ n}.Finite}
+  one_mem' := by simp
+  mul_mem' := by
+    intro σ τ hσ hτ
+    refine (hσ.union hτ).subset fun n hn => ?_
+    by_contra h
+    simp only [Set.mem_union,Set.mem_ofPred_eq,not_or,not_not] at h
+    exact hn (by rw [Equiv.Perm.mul_apply,h.2,h.1])
+  inv_mem' := by
+    intro σ h
+    exact h.subset fun n hn e => hn (Equiv.Perm.inv_eq_iff_eq.mpr e.symm)
+
+/-- A permutation in `S` is determined by its values on the finite set of numbers that it moves. -/
+instance finitary_countable : Countable finitary := by
+  let g (σ : finitary) : Finset (ℕ × ℕ) := σ.property.toFinset.image fun n => (n,σ.val n)
+  have mem (σ : finitary) (n m : ℕ) : (n,m) ∈ g σ ↔ σ.val n ≠ n ∧ σ.val n = m := by
+    constructor
+    · intro h
+      obtain ⟨k,hk,e⟩ := Finset.mem_image.mp h
+      obtain ⟨rfl,rfl⟩ := Prod.mk.inj e
+      exact ⟨(Set.Finite.mem_toFinset _).mp hk,rfl⟩
+    · rintro ⟨h,rfl⟩
+      exact Finset.mem_image.mpr ⟨n,(Set.Finite.mem_toFinset _).mpr h,rfl⟩
+  refine Function.Injective.countable (f := g) fun σ τ e => Subtype.ext (Equiv.ext fun n => ?_)
+  by_cases h : σ.val n = n
+  · by_contra k
+    have := (mem σ n (τ.val n)).mp (e ▸ (mem τ n _).mpr ⟨fun l => k (h.trans l.symm),rfl⟩)
+    exact this.1 h
+  · exact ((mem τ n (σ.val n)).mp (e ▸ (mem σ n _).mpr ⟨h,rfl⟩)).2.symm
+
+/-- Finitely many permutations in `S` move only the numbers in one finite set. -/
+theorem finitary_local : LocallyFiniteGroup finitary := by
+  intro H fg
+  obtain ⟨T,hT⟩ := Subgroup.isMulFG_iff.mp ((Group.fg_iff_subgroup_fg H).mp fg)
+  let F : Set ℕ := ⋃ σ ∈ T, {n | σ.val n ≠ n}
+  have fin : F.Finite := T.finite_toSet.biUnion fun σ _ => σ.property
+  have fix : ∀ σ ∈ H, ∀ n, n ∉ F → σ.val n = n := by
+    intro σ hσ n hn
+    rw [← hT] at hσ
+    induction hσ using Subgroup.closure_induction with
+    | mem σ h => exact not_not.mp fun k => hn (Set.mem_biUnion h k)
+    | one => rfl
+    | mul σ τ _ _ a b => exact (congrArg σ.val b).trans a
+    | inv σ _ a => exact Equiv.Perm.inv_eq_iff_eq.mpr a.symm
+  have : Finite F := fin.to_subtype
+  have : Finite (Equiv.Perm F) := inferInstance
+  have := Finite.of_equiv _ (Equiv.Perm.subtypeEquivSubtypePerm (· ∈ F))
+  refine Finite.of_injective (fun σ : H => (⟨σ.val.val,fix σ.val σ.property⟩ :
+    {f : Equiv.Perm ℕ // ∀ a, ¬ a ∈ F → f a = a})) fun σ τ e => ?_
+  have e : σ.val.val = τ.val.val := (Subtype.mk.injEq _ _ _ _).mp e
+  exact Subtype.ext (Subtype.ext e)
+
+/-- The transposition of two numbers. -/
+def flip (a b : ℕ) : finitary := ⟨Equiv.swap a b,(Set.toFinite {a,b}).subset fun n hn => by
+  by_contra h
+  simp only [Set.mem_insert_iff,Set.mem_singleton_iff,not_or] at h
+  exact hn (Equiv.swap_apply_of_ne_of_ne h.1 h.2)⟩
+
+/-- A transposition in one coordinate has infinitely many conjugates in `S^(J)`. -/
+theorem finitary_lamps {J : Type} [Group J] : ¬ FCGroup (right (F := finitary) (J := J)).ker := by
+  intro h
+  let u (x : finitary) : (right (F := finitary) (J := J)).ker := ⟨lamp 1 x,lamp_ker 1 x⟩
+  have mul (x y : finitary) : u (x*y) = u x * u y := Subtype.ext (lamp_mul 1 x y)
+  have conj (n : ℕ) : u (flip 1 (n+2)) * u (flip 0 1) * (u (flip 1 (n+2)))⁻¹ =
+      u (flip 0 (n+2)) := by
+    rw [mul_inv_eq_iff_eq_mul,← mul,← mul]
+    refine congrArg u (Subtype.ext ?_)
+    change Equiv.swap 1 (n+2) * Equiv.swap 0 1 = Equiv.swap 0 (n+2) * Equiv.swap 1 (n+2)
+    rw [Equiv.mul_swap_eq_swap_mul,Equiv.swap_apply_left,
+      Equiv.swap_apply_of_ne_of_ne (by omega) (by omega)]
+  refine Set.infinite_of_injective_forall_mem (f := fun n => u (flip 0 (n+2))) ?_ (fun n => ?_)
+    (h (u (flip 0 1)))
+  · intro n m e
+    have e := congrArg (fun v => (coord v.val 1).val 0) e
+    change (coord (lamp 1 (flip 0 (n+2))) 1).val 0 = (coord (lamp 1 (flip 0 (m+2))) 1).val 0 at e
+    rw [coord_lamp,coord_lamp,ite_eq_left rfl,ite_eq_left rfl] at e
+    change Equiv.swap 0 (n+2) 0 = Equiv.swap 0 (m+2) 0 at e
+    rw [Equiv.swap_apply_left,Equiv.swap_apply_left] at e
+    omega
+  · exact ⟨u (flip 1 (n+2)),conj n⟩
+
+/-- The group `ℤ ≀ (S ≀ V)` contains `ℤ ≀ ℤ`. -/
+theorem middle_embeds : ∃ f : Wr Z Z →* Wr Z (Wr finitary V), Function.Injective f :=
+  embed (SemidirectProduct.inr.comp (zpowersHom V one))
+    (SemidirectProduct.inr_injective.comp one_inj)
 
 end PolycyclicQuotients.Example

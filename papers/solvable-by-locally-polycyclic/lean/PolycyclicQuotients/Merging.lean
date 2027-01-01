@@ -12,6 +12,7 @@ namespace PolycyclicQuotients
 open scoped Classical Pointwise commutatorElement
 open SolvableHyperfinite (Sys Test Ambient Walk Trace BM)
 open SolvableHyperfinite.Sys.Merge (Layer includeMoves)
+open SolvableHyperfinite.Charts (Kernel)
 
 /-! ### Linked points -/
 
@@ -100,25 +101,25 @@ theorem linked_target (H : D.Home) {k : ℕ → ℕ} (F : ∀ i, Layer D (k i)) 
   · exact (nr i le_rfl x y e).mono idle (by omega)
   · exact (wd i le_rfl x y e).mono idle (by omega)
 
-/-- **Proposition 29.** Let the factors of the chain be tractable, and let (B1) and (B2) hold on the
-invariant Borel set `V`. For every finitely generated subgroup of `Γ/S 0` let there be charts that
-serve the images of the groups `D.K x` for `x ∈ V`, with one number of indices for all finite sets
-of moves. Then `V` is small. -/
+/-- **Proposition 29.** Let the factors of the chain `S 0 ≥ S 1 ≥ ⋯ ≥ S n ≥ 1` be tractable, and
+let (B) hold on the invariant Borel set `V`. For every finitely generated subgroup of `Γ/S 0` let
+there be charts that serve the images of the groups `D.K x` for `x ∈ V`, with one number of indices
+for all finite sets of moves. Then `V` is small. -/
 theorem small (H : D.Home) {V : X → Prop} (hV : BM V) (inv : D.Inv V) (n : ℕ)
-    (S : ℕ → Subgroup Γ) [∀ i, (S i).Normal] (bot : S n = ⊥) (down : ∀ i, S (i+1) ≤ S i)
-    (pas : ∀ i < n, Passes S n i) {M : Set (Subgroup (Γ ⧸ S 0))}
-    (ch : ∀ B : Subgroup (Γ ⧸ S 0), Group.FG B → ∃ k, Charts B k M)
-    (hM : ∀ x, V x → (D.K x).map (QuotientGroup.mk' (S 0)) ∈ M)
-    (heights : ∀ g m x, ∃ b, ∀ y, H.row m x y → V y → g ∈ D.K y → D.J b y g y)
-    (lists : ∀ i < n, H.Lists V (QuotientGroup.mk' (S i))) : D.Small V := by
+    (S : ℕ → Subgroup Γ) [∀ i, (S i).Normal] (down : ∀ i, S (i+1) ≤ S i)
+    (fac : ∀ i < n, Kernel ((S i).map (QuotientGroup.mk' (S (i+1))))) (last : Kernel (S n))
+    {M : Set (Subgroup (Γ ⧸ S 0) × Subgroup (Γ ⧸ S 0))}
+    (ch : ∀ B : Subgroup (Γ ⧸ S 0), Group.FG B → ∃ k, Charts B k M) (hM : ∀ x, V x →
+      ((D.K x).map (QuotientGroup.mk' (S 0)),(D.K x).map (QuotientGroup.mk' (S 0))) ∈ M)
+    (lifts : ∀ i ≤ n, Lifts H V (QuotientGroup.mk' (S i))) : D.Small V := by
   let π := QuotientGroup.mk' (S 0)
   let Q (i : ℕ) : Subgroup (Γ ⧸ S 0) := (gen D i).map π
   have fg (i : ℕ) : Group.FG (Q i) := by
     have := gen_fg D i
     exact Group.fg_of_surjective (π.subgroupMap_surjective (gen D i))
   choose c hc using fun i => ch (Q i) (fg i)
-  let k (i : ℕ) : ℕ := 2^(n+1)*c i
-  obtain ⟨F,-,ctl,cov,letter,sep⟩ := descent H hV n S bot down pas heights lists hM Q c hc
+  let k (i : ℕ) : ℕ := 2^(n+2)*c i
+  obtain ⟨F,-,ctl,cov,letter,sep⟩ := descent H hV n S down fac last lifts hM Q c hc
     (fun i => i + long k i) (k := k) fun _ => rfl
   obtain ⟨P,-,Pinv,Psmall,sub⟩ := cov.hull
   have rest : D.Small fun x => V x ∧ ¬ P x := by

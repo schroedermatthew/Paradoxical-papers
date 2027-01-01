@@ -21,7 +21,7 @@ open Sys Sys.Merge
 variable [Countable Γ] [MeasurableEq X] {I : Type} {Q : Job D I}
 
 variable {P R : I → Finset Γ} {c : I → ℕ}
-  {q N : ℕ} {M : Set (Subgroup Γ)} {x y : X} {g w v : Γ}
+  {q N : ℕ} {M : Set (Subgroup Γ × Subgroup Γ)} {x y : X} {g w v : Γ}
 
 namespace Scene
 
@@ -48,12 +48,15 @@ theorem by_test (hs : w*v⁻¹ ∈ Z.B) (e : Z.name W b x v = Z.name W b x w) :
   have he : (w*v⁻¹) • v • x = w • x := by simp [mul_smul]
   exact (W.works b _ _ (by rwa [he])).trans (congrArg (W.read b) he)
 
-def At (D : Sys Γ X) (N : ℕ) (x : X) :=
-  ∀ g ∈ Z.F, g ∈ D.K x → D.Move N x g x
+/-- The elements of `F` in the subgroup `K'` return to `x` with the bound `N`. -/
+def At (D : Sys Γ X) (N : ℕ) (K' : Subgroup Γ) (x : X) :=
+  ∀ g ∈ Z.F, g ∈ K' → D.Move N x g x
 
-theorem valid (hx : W.good b x) (h : Z.At D N x) :
-    ∃ z, Valid (D.K x) Z.B z ∧ ∀ v ∈ Z.H, z v = Z.name W b x v := by
-  apply extend_one _ Z.symm Z.enough Z.H Z.C Z.sub' Z.near
+variable {K' : Subgroup Γ}
+
+theorem valid (hx : W.good b x) (le : K' ≤ D.K x) (h : Z.At D N K' x) :
+    ∃ z, Valid K' (D.K x) Z.B z ∧ ∀ v ∈ Z.H, z v = Z.name W b x v := by
+  apply extend_one le Z.symm Z.enough Z.H Z.C Z.sub' Z.near
   · intro v hv w hw he
     have hg := Z.words v hv w hw
     simpa only [mul_inv_cancel_left] using (Z.agree W b hx (h _ hg he) hg hv).1
@@ -70,11 +73,11 @@ def representative (i : I) (j : Fin (c i)) (x : X) := (Z.a.a i j).rep (Z.name W 
 def reading (i : I) (j : Fin (c i)) (x : X) :=
   W.read b (Z.representative W b i j x • x)
 
-theorem separates (i : I) (j : Fin (c i)) (hx : W.good b x) (hr : Z.At D N x)
-    (hm : D.K x ∈ M) (h : D.Move N x g y) (hg : g ∈ P i)
+theorem separates (i : I) (j : Fin (c i)) (hx : W.good b x) (le : K' ≤ D.K x)
+    (hr : Z.At D N K' x) (hm : (K',D.K x) ∈ M) (h : D.Move N x g y) (hg : g ∈ P i)
     (e : Z.selects W b i j x) (e' : Z.selects W b i j y) :
     Z.reading W b i j x = Z.reading W b i j y := by
-  obtain ⟨z,hz,he⟩ := Z.valid W b hx hr
+  obtain ⟨z,hz,he⟩ := Z.valid W b hx le hr
   let v := Z.representative W b i j x
   let w := Z.representative W b i j y
   have hv : v ∈ R i := Z.a.mem _ _ _ e
@@ -86,7 +89,7 @@ theorem separates (i : I) (j : Fin (c i)) (hx : W.good b x) (hr : Z.At D N x)
     exact (he _ (Z.moves i u hu _ hg)).trans
       (Z.agree W b hx h hg' (Z.sub' (Z.sub hu))).1.symm)
   have eq : z v = z (w*g) := by
-    have ht := Z.a.ok i j _ hm z hz g (h₁.1.mpr e) (h₂.1.mpr e') hg
+    have ht := Z.a.ok i j _ _ hm z hz g (h₁.1.mpr e) (h₂.1.mpr e') hg
     rwa [h₁.2,h₂.2] at ht
   have hh := (he v (Z.sub (Z.mem i hv))).symm.trans
     (eq.trans (he _ (Z.moves i w (Z.mem i hw) g hg)))

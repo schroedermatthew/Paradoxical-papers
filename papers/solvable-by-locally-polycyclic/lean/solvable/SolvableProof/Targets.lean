@@ -1,4 +1,3 @@
--- Changed from the original in github.com/RayjunWang/Solvable, commit f77a9a1. See README.md.
 import SolvableProof.Quotient
 
 set_option autoImplicit false
@@ -34,63 +33,35 @@ namespace Target
 
 variable (T : Target π)
 
-/-- If an element of the set returns, then some element of the set returns with bound `p`. If the
-set is finite, then all its returning elements return with bound `p`. -/
 def quick (D : Sys Γ X) (p : ℕ) (x : X) :=
-  ((∃ l ∈ T.set, l ∈ D.K x) → ∃ l ∈ T.set, D.J p x l x) ∧
-    (T.set.Finite → ∀ l ∈ T.set, l ∈ D.K x → D.J p x l x)
+  (∃ l ∈ T.set, l ∈ D.K x) → ∃ l ∈ T.set, D.J p x l x
 
 theorem bm (p : ℕ) : BM (T.quick D p) :=
-  ((BM.ex (r := fun x g => g ∈ T.set ∧ g ∈ D.K x)
+  (BM.ex (r := fun x g => g ∈ T.set ∧ g ∈ D.K x)
     (fun g => (BM.const _).conj ((D.br_goes g).pull measurable_id measurable_id))).imp
-    (BM.ex (fun g => (BM.const _).conj ((D.br_j _ g).pull measurable_id measurable_id)))).conj
-  ((BM.const _).imp (BM.all fun g => (BM.const _).imp
-    (((D.br_goes g).pull measurable_id measurable_id).imp
-      ((D.br_j _ g).pull measurable_id measurable_id))))
+    (BM.ex (fun g => (BM.const _).conj ((D.br_j _ g).pull measurable_id measurable_id)))
 
 theorem eventually (D : Sys Γ X) (x : X) : ∃ b, ∀ p ≥ b, T.quick D p x := by
-  have some : ∃ b, ∀ p ≥ b, (∃ l ∈ T.set, l ∈ D.K x) → ∃ l ∈ T.set, D.J p x l x := by
-    by_cases h : ∃ l ∈ T.set, l ∈ D.K x
-    · obtain ⟨l,hl,he⟩ := h
-      obtain ⟨b,hb⟩ := (show D.Goes x l x from he).cost
-      exact ⟨b,fun _ hp _ => ⟨l,hl,hb.mono hp⟩⟩
-    · exact ⟨0,fun _ _ e => (h e).elim⟩
-  have all : ∃ b, ∀ p ≥ b, T.set.Finite → ∀ l ∈ T.set, l ∈ D.K x → D.J p x l x := by
-    by_cases fin : T.set.Finite
-    · have h (l : Γ) : ∃ b, l ∈ D.K x → D.J b x l x := by
-        by_cases e : l ∈ D.K x
-        · obtain ⟨b,hb⟩ := (show D.Goes x l x from e).cost
-          exact ⟨b,fun _ => hb⟩
-        · exact ⟨0,fun k => (e k).elim⟩
-      choose b hb using h
-      exact ⟨fin.toFinset.sup b,fun p hp _ l hl k => (hb l k).mono
-        ((Finset.le_sup (fin.mem_toFinset.mpr hl)).trans hp)⟩
-    · exact ⟨0,fun _ _ k => (fin k).elim⟩
-  obtain ⟨b,hb⟩ := some
-  obtain ⟨c,hc⟩ := all
-  exact ⟨max b c,fun p hp => ⟨hb p ((le_max_left _ _).trans hp),hc p ((le_max_right _ _).trans hp)⟩⟩
+  by_cases h : ∃ l ∈ T.set, l ∈ D.K x
+  · obtain ⟨l,hl,he⟩ := h
+    obtain ⟨b,hb⟩ := (show D.Goes x l x from he).cost
+    exact ⟨b,fun _ hp _ => ⟨l,hl,hb.mono hp⟩⟩
+  · exact ⟨0,fun _ _ e => (h e).elim⟩
 
 theorem push (h : T.quick D p x) (e : D.J b x g y) (hg : g ∈ π.ker) :
     T.quick D (b+p+b) y := by
-  have back {l : Γ} (hl : l ∈ T.set) (he : l ∈ D.K y) :
-      g⁻¹*l*g ∈ T.set ∧ g⁻¹*l*g ∈ D.K x := by
-    have h' : D.Goes y l y := he
-    have hl' := T.conj (π.ker.inv_mem hg) hl
-    rw [inv_inv] at hl'
-    have hm : D.Goes x (g⁻¹*l*g) x := by
-      simpa only [mul_assoc] using (e.goes.join h').join e.goes.rev
-    exact ⟨hl',hm⟩
-  constructor
-  · rintro ⟨l,hl,he⟩
-    obtain ⟨f,hf,hj⟩ := h.1 ⟨_,back hl he⟩
-    exact ⟨_,T.conj hg hf,by simpa only [mul_assoc] using (e.rev.join hj).join e⟩
-  · intro fin l hl he
-    have hj := h.2 fin _ (back hl he).1 (back hl he).2
-    simpa [mul_assoc] using (e.rev.join hj).join e
+  rintro ⟨l,hl,he⟩
+  have h' : D.Goes y l y := he
+  have hl' := T.conj (π.ker.inv_mem hg) hl
+  rw [inv_inv] at hl'
+  have hm : D.Goes x (g⁻¹*l*g) x := by
+    simpa only [mul_assoc] using (e.goes.join h').join e.goes.rev
+  obtain ⟨f,hf,hj⟩ := h ⟨_,hl',hm⟩
+  exact ⟨_,T.conj hg hf,by simpa only [mul_assoc] using (e.rev.join hj).join e⟩
 
 theorem longer (h : T.quick D p x) (he : p ≤ q) : T.quick D q x := by
-  refine ⟨fun a => ?_,fun fin l hl hk => (h.2 fin l hl hk).mono he⟩
-  obtain ⟨l,hl,hj⟩ := h.1 a
+  intro a
+  obtain ⟨l,hl,hj⟩ := h a
   exact ⟨l,hl,hj.mono he⟩
 
 def point [IsMulCommutative π.ker] (g : π.ker) : Target π where

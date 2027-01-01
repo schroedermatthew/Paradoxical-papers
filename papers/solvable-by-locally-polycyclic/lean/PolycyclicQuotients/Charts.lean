@@ -3,7 +3,9 @@ import SolvableProof.Names
 /-! # Names and charts
 
 The charts of Section 3. A name on `J` with `q` values is a map from `J` to `Fin q`
-(`Charts.Name`), and `J` acts on names by `(g • z) v = z (v * g)`. -/
+(`Charts.Name`), and `J` acts on names by `(g • z) v = z (v * g)`. For subgroups `L ≤ K` and a
+finite set `T` the term `Valid L K T z` says that `z` is constant on the cosets of `L`, and that it
+differs at `v` and `s * v` for each `s` in `T` that moves the coset of `K` which contains `v`. -/
 
 noncomputable section
 namespace PolycyclicQuotients
@@ -11,11 +13,11 @@ open scoped Classical Pointwise
 open SolvableHyperfinite.Charts (Name Valid)
 
 /-- A chart for the names on `J` with the tests `T` (Section 3.2). For the type `i` it has `c i`
-indices, the moves `P i` and the representatives `R i`. The set of subgroups is `M`. All finite sets
-of the chart lie in the subgroup `H`. A name `z` with `q` values is valid if it is constant on the
-cosets of `K` and differs at `v` and `s*v` for each `s` in `T` that moves the coset of `v`. -/
+indices, the moves `P i` and the representatives `R i`. It serves the pairs `(L,K)` of subgroups in
+`M`, and it serves a subgroup `K` if `(K,K)` belongs to `M`. All finite sets of the chart lie in the
+subgroup `H`. -/
 structure IsChart {J : Type} [Group J] {I : Type} (H : Subgroup J) (c : I → ℕ)
-    (P R : I → Finset J) (M : Set (Subgroup J)) (T : Finset J) : Prop where
+    (P R : I → Finset J) (M : Set (Subgroup J × Subgroup J)) (T : Finset J) : Prop where
   moves : ∀ i, ∀ g ∈ P i, g ∈ H
   reps : ∀ i, ∀ g ∈ R i, g ∈ H
   tests : ∀ g ∈ T, g ∈ H
@@ -26,13 +28,13 @@ structure IsChart {J : Type} [Group J] {I : Type} (H : Subgroup J) (c : I → �
     ((∀ z, ∃ i j, z ∈ D i j) ∧ ∃ W : Finset J, (∀ g ∈ W, g ∈ H) ∧
       ∀ y z : Name J q, (∀ w ∈ W, y w = z w) →
         ∀ i j, (y ∈ D i j ↔ z ∈ D i j) ∧ (y ∈ D i j → r i j y = r i j z)) ∧
-    ∀ K ∈ M, ∀ z, Valid K T z → ∀ i, ∀ g ∈ P i, ∀ j, z ∈ D i j → g • z ∈ D i j →
-      (r i j z)⁻¹ * r i j (g • z) * g ∈ K
+    ∀ L K, (L,K) ∈ M → ∀ z, Valid L K T z → ∀ i, ∀ g ∈ P i, ∀ j, z ∈ D i j → g • z ∈ D i j →
+      z (r i j z) = z (r i j (g • z) * g)
 
-/-- A chart serves every smaller set of subgroups. -/
+/-- A chart serves every smaller set of pairs. -/
 theorem IsChart.sub {J : Type} [Group J] {I : Type} {H : Subgroup J} {c : I → ℕ}
-    {P R : I → Finset J} {M M' : Set (Subgroup J)} {T : Finset J} (h : IsChart H c P R M T)
-    (s : M' ⊆ M) : IsChart H c P R M' T where
+    {P R : I → Finset J} {M M' : Set (Subgroup J × Subgroup J)} {T : Finset J}
+    (h : IsChart H c P R M T) (s : M' ⊆ M) : IsChart H c P R M' T where
   moves := h.moves
   reps := h.reps
   tests := h.tests
@@ -40,16 +42,39 @@ theorem IsChart.sub {J : Type} [Group J] {I : Type} {H : Subgroup J} {c : I → 
   symm := h.symm
   rule q hq := by
     obtain ⟨D,r,a,b,ok⟩ := h.rule q hq
-    exact ⟨D,r,a,b,fun K hK => ok K (s hK)⟩
+    exact ⟨D,r,a,b,fun L K hK => ok L K (s hK)⟩
+
+/-- The set of tests can be made larger. -/
+theorem IsChart.more {J : Type} [Group J] {I : Type} {H : Subgroup J} {c : I → ℕ}
+    {P R : I → Finset J} {M : Set (Subgroup J × Subgroup J)} {T T' : Finset J}
+    (h : IsChart H c P R M T) (s : T ⊆ T') (hT : ∀ g ∈ T', g ∈ H) (symm : ∀ t ∈ T', t⁻¹ ∈ T') :
+    IsChart H c P R M T' where
+  moves := h.moves
+  reps := h.reps
+  tests := hT
+  one := s h.one
+  symm := symm
+  rule q hq := by
+    obtain ⟨D,r,a,b,ok⟩ := h.rule q ((Finset.card_le_card s).trans_lt hq)
+    exact ⟨D,r,a,b,fun L K hK z hz => ok L K hK z ⟨hz.coset,fun _ ht => hz.detect (s ht)⟩⟩
+
+/-- If the tests contain `w * g * v⁻¹`, then equal values at `v` and `w * g` imply that these two
+elements lie in one coset of `K`. -/
+theorem coset_of_eq {J : Type} [Group J] {q : ℕ} {L K : Subgroup J} {T : Finset J} {z : Name J q}
+    (hz : Valid L K T z) {v w g : J} (h : w*g*v⁻¹ ∈ T) (e : z v = z (w*g)) : v⁻¹*(w*g) ∈ K := by
+  have := hz.detect h v (by rwa [inv_mul_cancel_right])
+  rwa [inv_mul_cancel_right] at this
 
 /-- Charts in `H` with one type and `k` indices for all finite sets of moves in `H`. They serve the
-subgroups in `M`. -/
-def Charts {J : Type} [Group J] (H : Subgroup J) (k : ℕ) (M : Set (Subgroup J)) : Prop :=
+pairs of subgroups in `M`. -/
+def Charts {J : Type} [Group J] (H : Subgroup J) (k : ℕ) (M : Set (Subgroup J × Subgroup J)) :
+    Prop :=
   ∀ P : Finset J, (∀ g ∈ P, g ∈ H) → ∃ R T : Finset J,
     IsChart H (fun _ : Unit => k) (fun _ => P) (fun _ => R) M T
 
-theorem Charts.sub {J : Type} [Group J] {H : Subgroup J} {k : ℕ} {M M' : Set (Subgroup J)}
-    (h : Charts H k M) (s : M' ⊆ M) : Charts H k M' := fun P hP => by
+theorem Charts.sub {J : Type} [Group J] {H : Subgroup J} {k : ℕ}
+    {M M' : Set (Subgroup J × Subgroup J)} (h : Charts H k M) (s : M' ⊆ M) :
+    Charts H k M' := fun P hP => by
   obtain ⟨R,T,c⟩ := h P hP
   exact ⟨R,T,c.sub s⟩
 
@@ -57,8 +82,9 @@ theorem Charts.sub {J : Type} [Group J] {H : Subgroup J} {k : ℕ} {M M' : Set (
 
 /-- Types that have the moves `P₀` can be joined into one type, and empty sets can be added. -/
 theorem IsChart.join {J I : Type} [Group J] [Fintype I] {H : Subgroup J} {c : I → ℕ}
-    {P R : I → Finset J} {M : Set (Subgroup J)} {T P₀ : Finset J} (h : IsChart H c P R M T)
-    (hH : ∀ g ∈ P₀, g ∈ H) (hP : ∀ i, P₀ ⊆ P i) {k : ℕ} (hk : ∑ i, c i ≤ k) :
+    {P R : I → Finset J} {M : Set (Subgroup J × Subgroup J)} {T P₀ : Finset J}
+    (h : IsChart H c P R M T) (hH : ∀ g ∈ P₀, g ∈ H) (hP : ∀ i, P₀ ⊆ P i) {k : ℕ}
+    (hk : ∑ i, c i ≤ k) :
     IsChart H (fun _ : Unit => k) (fun _ => P₀) (fun _ => Finset.univ.biUnion R) M T where
   moves _ := hH
   reps _ g hg := by
@@ -99,17 +125,17 @@ theorem IsChart.join {J I : Type} [Group J] [Fintype I] {H : Subgroup J} {c : I 
       change s (e a) y = s (e a) z
       rw [on,on]
       exact (win y z eq a.1 a.2).2 hz
-    · rintro K hK z hz _ g hg _ ⟨a,rfl,hu⟩ v
-      change (s (e a) z)⁻¹ * s (e a) (g • z) * g ∈ K
+    · rintro L K hK z hz _ g hg _ ⟨a,rfl,hu⟩ v
+      change z (s (e a) z) = z (s (e a) (g • z) * g)
       rw [on,on]
-      exact ok K hK z hz a.1 g (hP a.1 hg) a.2 hu ((inE a _).mp v)
+      exact ok L K hK z hz a.1 g (hP a.1 hg) a.2 hu ((inE a _).mp v)
 
 /-- A chart for names on the group `H` gives a chart in `H` for names on `J`: restrict the names. -/
 theorem IsChart.extend {J I : Type} [Group J] (H : Subgroup J) {c : I → ℕ} {P R : I → Finset H}
-    {M : Set (Subgroup H)} {T : Finset H} (h : IsChart (⊤ : Subgroup H) c P R M T) :
+    {M : Set (Subgroup H × Subgroup H)} {T : Finset H} (h : IsChart (⊤ : Subgroup H) c P R M T) :
     IsChart H c (fun i => (P i).map (Function.Embedding.subtype _))
-      (fun i => (R i).map (Function.Embedding.subtype _)) {K | K.subgroupOf H ∈ M}
-      (T.map (Function.Embedding.subtype _)) := by
+      (fun i => (R i).map (Function.Embedding.subtype _))
+      {p | (p.1.subgroupOf H,p.2.subgroupOf H) ∈ M} (T.map (Function.Embedding.subtype _)) := by
   have inH (A : Finset H) : ∀ g ∈ A.map (Function.Embedding.subtype (· ∈ H)), g ∈ H := by
     intro g hg
     obtain ⟨a,-,rfl⟩ := Finset.mem_map.mp hg
@@ -126,11 +152,11 @@ theorem IsChart.extend {J I : Type} [Group J] (H : Subgroup J) {c : I → ℕ} {
   · obtain ⟨a,b⟩ := win (cut y) (cut z)
       (fun w hw => e w.val (Finset.mem_map.mpr ⟨w,hw,rfl⟩)) i j
     exact ⟨a,fun hy => congrArg Subtype.val (b hy)⟩
-  · intro K hK z hz i g hg j u v
+  · intro L K hK z hz i g hg j u v
     obtain ⟨a,ha,rfl⟩ := Finset.mem_map.mp hg
-    have val : Valid (K.subgroupOf H) T (cut z) :=
-      ⟨fun v w m => hz.coset (show v.val⁻¹*w.val ∈ K from m),
+    have val : Valid (L.subgroupOf H) (K.subgroupOf H) T (cut z) :=
+      ⟨fun v w m => hz.coset (show v.val⁻¹*w.val ∈ L from m),
         fun s hs v e => hz.detect (Finset.mem_map.mpr ⟨s,hs,rfl⟩) v.val e⟩
-    exact ok _ hK (cut z) val i a ha j u v
+    exact ok _ _ hK (cut z) val i a ha j u v
 
 end PolycyclicQuotients

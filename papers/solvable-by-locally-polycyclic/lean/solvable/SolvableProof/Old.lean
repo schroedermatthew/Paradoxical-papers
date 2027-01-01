@@ -22,7 +22,7 @@ open PaletteBox Packing
 variable [Countable G] [Kernel ρ.ker] {B C : Finset J}
 
 variable {F S V Y T : Finset G}
-variable {P R : I → Finset J} {c : I → ℕ} {M : Set (Subgroup J)}
+variable {P R : I → Finset J} {c : I → ℕ} {M : Set (Subgroup J × Subgroup J)}
 
 namespace Focus
 
@@ -61,8 +61,8 @@ theorem old_mem (x : Name G q) (hx : (Z.old a i j).useAt x) :
     (Z.old a i j).rep x ∈ V * (R i).image W.σ :=
   Finset.mul_mem_mul (a.rule.mem _) (Finset.mem_image_of_mem _ (Z.a.mem _ _ _ hx.2))
 
-theorem old_ok [Countable J] {K : Subgroup G} (hK : K.map ρ ∈ M)
-    (hr : Returns ρ L n Z.C K) {x : Name G q} (hz : Valid K T x)
+theorem old_ok [Countable J] {K' K : Subgroup G} (hK : (K.map ρ,K.map ρ) ∈ M)
+    (hr : Returns ρ L n Z.C K' K) {x : Name G q} (hz : Valid K' K T x)
     {g : G} (hg : g ∈ F ∧ Span ρ.ker L n g) (hk : ρ g ∈ P i)
     (hx : (Z.old a i j).useAt x) (hy : (Z.old a i j).useAt (g • x)) :
     x ((Z.old a i j).rep x) = x ((Z.old a i j).rep (g • x)*g) := by
@@ -81,7 +81,7 @@ theorem old_ok [Countable J] {K : Subgroup G} (hK : K.map ρ ∈ M)
     exact (he _ hu').trans
       (a.shifted hx.1 hy.1 hg (Z.sub' (Z.sub hu)) (Z.sub' hu')).2)
   have hvw : z v = z (w*ρ g) := by
-    have ho := Z.a.ok i j _ hK z hz' (ρ g)
+    have ho := Z.a.ok i j _ _ hK z hz' (ρ g)
       (e.1.mpr hx.2) (e'.1.mpr hy.2) hk
     rwa [e.2,e'.2] at ho
   have eq : v⁻¹*(w*ρ g) ∈ K.map ρ := by

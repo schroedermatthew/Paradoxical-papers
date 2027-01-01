@@ -61,7 +61,7 @@ theorem close_moves (hV : ∀ a ∈ V, a ∈ W.D) :
 
 /-- The test set for the next rule is fixed before choosing its alphabet. -/
 def Detect (V T : Finset G) (χ : Name G q → Fin W.p) :=
-  ∀ K : Subgroup G, ∀ z, Valid K T z → ∀ s ∈ B, ∀ w ∈ W.U,
+  ∀ K' K : Subgroup G, ∀ z, Valid K' K T z → ∀ s ∈ B, ∀ w ∈ W.U,
     s*w ∈ W.U → ∀ a ∈ V, ∀ c ∈ V,
     χ ((a*W.σ w) • z) = χ ((c*W.σ (s*w)) • z) → w⁻¹*(s*w) ∈ K.map ρ
 
@@ -75,7 +75,7 @@ theorem detection (hV : ∀ a ∈ V, a ∈ W.D) :
   intro q
   obtain ⟨χ,hr,hc⟩ := hχ (Name G q) (Fin q) Name.see {1}
   refine ⟨χ,hr,?_⟩
-  intro K z hz s hs w hw ht a ha c hc' he
+  intro K' K z hz s hs w hw ht a ha c hc' he
   let g := a*W.σ w
   let f := c*W.σ (s*w)
   have hm := h s hs w hw ht a ha c hc'

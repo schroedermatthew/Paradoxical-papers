@@ -27,10 +27,11 @@ def Strategy (H : Home D) (V : X → Prop) (π : Γ →* J) :=
 theorem strategy_end (h : H.Heights V) : Strategy H V (MonoidHom.id Γ) := by
   refine ⟨[],?_⟩
   intro I _ Q hv hQ
-  apply terminal hQ
-  intro g m x
-  obtain ⟨b,hb⟩ := h g m x
-  exact ⟨b,fun y e hy => hb y e (hv y hy)⟩
+  have h' : H.Heights Q.dom := by
+    intro g m x
+    obtain ⟨b,hb⟩ := h g m x
+    exact ⟨b,fun y e hy => hb y e (hv y hy)⟩
+  exact terminal hQ D.K (fun x hx => ⟨le_rfl,x,hx,by rw [Subgroup.map_id]⟩) (h'.tag Q.bm)
 
 theorem strategy_step [Countable G] [Countable J] [Kernel ρ.ker]
     (hρ : Function.Surjective ρ) (he : ρ.comp φ = π)

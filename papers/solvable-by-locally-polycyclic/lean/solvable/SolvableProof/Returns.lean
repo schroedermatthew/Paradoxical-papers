@@ -1,3 +1,4 @@
+-- Changed from the original in github.com/RayjunWang/Solvable, commit f77a9a1. See README.md.
 import SolvableProof.Combine
 
 set_option autoImplicit false
@@ -64,7 +65,7 @@ theorem Home.Heights.tag (h : H.Heights V) (hv : BM V) (m : ℕ) (C : Finset Γ)
 theorem Home.Lists.tag (h : H.Lists V (ρ.comp φ)) (hv : BM V) (m : ℕ)
     (L : ProperIntegerLength G) (C : Finset J) :
     ∃ t : H.Tag m, ∀ x, V x → ∀ b, t x ≤ b →
-      Charts.Returns ρ L b C ((D.K x).map φ) := by
+      Charts.Returns ρ L b C ((D.K x).map φ) ((D.K x).map φ) := by
   let P (u : J) (x : X) := u ∈ (D.K x).map (ρ.comp φ)
   let Z (u : J) (x : X) (b : ℕ) := V x → P u x →
     ∃ g, g ∈ D.K x ∧ (ρ.comp φ) g = u ∧ L.len (φ g) ≤ b

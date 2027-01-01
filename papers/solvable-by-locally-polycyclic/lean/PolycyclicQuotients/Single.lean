@@ -5,8 +5,8 @@ import PolycyclicQuotients.Polycyclic
 
 Proposition 14. Let `G` have normal subgroups `S 0 ≥ S 1 ≥ ⋯ ≥ S n = 1` such that `G/S 0` is finite
 and every factor is abelian of finite rational rank. For every subgroup `K` of `G` there are charts
-with any given moves whose set of subgroups contains `K`. The number of their indices depends on the
-ranks only. The proof goes from `G/S i` to `G/S (i+1)` with Lemma 13. -/
+with any given moves that serve `K`. The number of their indices depends on the ranks only. The
+proof goes from `G/S i` to `G/S (i+1)` with Lemma 13. -/
 
 noncomputable section
 namespace PolycyclicQuotients
@@ -51,10 +51,11 @@ end Bounds
 
 /-! ### One step -/
 
-/-- From `Q` to `Δ`. The bounds for the returns are chosen after the finite set `C` of Lemma 13. -/
+/-- From `Q` to `Δ`. The bound for the lifts is chosen after the finite set `C` of Lemma 13. -/
 theorem lift_charts {Δ Q : Type} [Group Δ] [Group Q] [Countable Δ] {π : Δ →* Q}
     (sur : Function.Surjective π) {b k : ℕ} (ker : Bounded π.ker b) (K : Subgroup Δ)
-    (h : Charts (⊤ : Subgroup Q) k {K.map π}) : Charts (⊤ : Subgroup Δ) (k+b) {K} := by
+    (h : Charts (⊤ : Subgroup Q) k {(K.map π,K.map π)}) :
+    Charts (⊤ : Subgroup Δ) (k+b) {(K,K)} := by
   intro P _
   have : Countable Q := sur.countable
   let L := ProperIntegerLength.ofCountable Δ
@@ -85,13 +86,12 @@ theorem lift_charts {Δ Q : Type} [Group Δ] [Group Q] [Countable Δ] {π : Δ �
 
 /-! ### Finite groups -/
 
-/-- For a finite group one index is enough, by Lemma 8. -/
-theorem finite_charts {G : Type} [Group G] [Finite G] (K : Subgroup G) :
-    Charts (⊤ : Subgroup G) 1 {K} := by
+/-- For a finite group one index is enough, by Lemma 8. Here no tests are needed. -/
+theorem finite_charts {G : Type} [Group G] [Finite G] : Charts (⊤ : Subgroup G) 1 Set.univ := by
   intro P _
   let _ := Fintype.ofFinite G
-  refine ⟨Finset.univ,Finset.univ,⟨fun _ _ _ => Subgroup.mem_top _,fun _ _ _ => Subgroup.mem_top _,
-    fun _ _ => Subgroup.mem_top _,Finset.mem_univ _,fun _ _ => Finset.mem_univ _,fun q _ => ?_⟩⟩
+  refine ⟨Finset.univ,{1},⟨fun _ _ _ => Subgroup.mem_top _,fun _ _ _ => Subgroup.mem_top _,
+    fun _ _ => Subgroup.mem_top _,Finset.mem_singleton_self 1,by simp,fun q _ => ?_⟩⟩
   obtain ⟨r,⟨W,hW⟩,-,hr⟩ :=
     finite_grid (⊤ : Subgroup G) (Set.toFinite _) (Name G q) (Fin q) Name.see
   refine ⟨fun _ _ => Set.univ,fun _ _ => r,fun _ _ _ _ => Finset.mem_univ _,
@@ -99,13 +99,9 @@ theorem finite_charts {G : Type} [Group G] [Finite G] (K : Subgroup G) :
       hW y z fun g hg => ?_⟩⟩,?_⟩
   · rw [Name.shift,Name.shift]
     exact e g hg
-  · rintro K' _ z hz _ g _ _ _ _
+  · intro _ _ _ z _ _ g _ _ _ _
     have e := hr z g (Subgroup.mem_top g)
-    rw [Name.shift,Name.shift,Name.move] at e
-    have := hz.detect (Finset.mem_univ (r (g • z)*g*(r z)⁻¹)) (r z)
-      (by rw [inv_mul_cancel_right]; exact e)
-    rw [inv_mul_cancel_right] at this
-    rwa [mul_assoc]
+    rwa [Name.shift,Name.shift,Name.move] at e
 
 /-! ### The chain -/
 
@@ -114,33 +110,16 @@ theorem chain_charts {G : Type} [Group G] [Countable G] (S : ℕ → Subgroup G)
     (down : ∀ i, S (i+1) ≤ S i) [Finite (G ⧸ S 0)] (b : ℕ → ℕ) (n : ℕ)
     (hb : ∀ i < n, Bounded ((S i).map (QuotientGroup.mk' (S (i+1)))) (b i)) (K : Subgroup G) :
     ∀ i ≤ n, Charts (⊤ : Subgroup (G ⧸ S i)) (1+∑ l ∈ Finset.range i, b l)
-      {K.map (QuotientGroup.mk' (S i))} := by
+      {(K.map (QuotientGroup.mk' (S i)),K.map (QuotientGroup.mk' (S i)))} := by
   intro i
   induction i with
-  | zero => exact fun _ => finite_charts _
+  | zero => exact fun _ => finite_charts.sub (Set.subset_univ _)
   | succ i ih =>
     intro hi
-    let φ := QuotientGroup.mk' (S (i+1))
-    let ρ : G ⧸ S (i+1) →* G ⧸ S i :=
-      QuotientGroup.map (S (i+1)) (S i) (MonoidHom.id G) (down i)
-    have eq : ρ.comp φ = QuotientGroup.mk' (S i) := MonoidHom.ext fun _ => rfl
-    have sur : Function.Surjective ρ := by
-      intro y
-      obtain ⟨g,rfl⟩ := QuotientGroup.mk'_surjective (S i) y
-      exact ⟨φ g,rfl⟩
     have : Countable (G ⧸ S (i+1)) := (QuotientGroup.mk'_surjective (S (i+1))).countable
-    have ker : ρ.ker = (S i).map φ := by
-      ext q
-      obtain ⟨g,rfl⟩ := QuotientGroup.mk'_surjective (S (i+1)) q
-      constructor
-      · intro h
-        exact ⟨g,(QuotientGroup.eq_one_iff g).mp h,rfl⟩
-      · rintro ⟨a,ha,e⟩
-        rw [← e]
-        exact (QuotientGroup.eq_one_iff a).mpr ha
     rw [Finset.sum_range_succ,← Nat.add_assoc]
-    refine lift_charts sur (by rw [ker]; exact hb i hi) _ ?_
-    rw [Subgroup.map_map,eq]
+    refine lift_charts (projection_onto (down i)) (by rw [projection_ker]; exact hb i hi) _ ?_
+    rw [Subgroup.map_map,projection_comp]
     exact ih (by omega)
 
 /-- **Proposition 14.** -/
@@ -148,7 +127,7 @@ theorem one_subgroup {G : Type} [Group G] [Countable G] (n : ℕ) (S : ℕ → S
     [∀ i, (S i).Normal] [Finite (G ⧸ S 0)] (bot : S n = ⊥) (down : ∀ i, S (i+1) ≤ S i) (d : ℕ → ℕ)
     (fac : ∀ i < n, (∀ a ∈ S i, ∀ b ∈ S i, ⁅a,b⁆ ∈ S (i+1)) ∧ RankLE (S (i+1)) (S i) (d i))
     (K : Subgroup G) :
-    Charts (⊤ : Subgroup G) (1+∑ i ∈ Finset.range n, (d i+1)*2^d i) {K} := by
+    Charts (⊤ : Subgroup G) (1+∑ i ∈ Finset.range n, (d i+1)*2^d i) {(K,K)} := by
   have h := chain_charts S down (fun i => (d i+1)*2^d i) n (fun i hi => ?_) K n le_rfl
   · have := lift_charts (QuotientGroup.mk'_surjective (S n)) (b := 0)
       (bounded_bot (by rw [QuotientGroup.ker_mk',bot])) K h
@@ -169,7 +148,7 @@ theorem one_subgroup {G : Type} [Group G] [Countable G] (n : ℕ) (S : ℕ → S
 
 /-- A group of finite Hirsch length has one number for all its subgroups. -/
 theorem FiniteHirsch.charts {G : Type} [Group G] [Countable G] (h : FiniteHirsch G) :
-    ∃ k, 0 < k ∧ ∀ K : Subgroup G, Charts (⊤ : Subgroup G) k {K} := by
+    ∃ k, 0 < k ∧ ∀ K : Subgroup G, Charts (⊤ : Subgroup G) k {(K,K)} := by
   obtain ⟨n,S,nm,d,fin,bot,down,fac⟩ := h
   exact ⟨_,by omega,one_subgroup n S bot down d fac⟩
 
