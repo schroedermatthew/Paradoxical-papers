@@ -1,0 +1,15 @@
+name = "nilpotent_quotients"
+defaultTargets = ["NilpotentQuotients"]
+allowNonModules = true
+packagesDir = "../../locally-finite-series/lean/.lake/packages"
+
+[[require]]
+name = "locally_finite_series"
+path = "../../locally-finite-series/lean"
+
+[[require]]
+name = "solvable_hyperfinite"
+path = "solvable"
+
+[[lean_lib]]
+name = "NilpotentQuotients"

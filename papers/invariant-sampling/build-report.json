@@ -1472,7 +1472,7 @@
   "latex_passes": 2,
   "pdf_output": "Invariant-sampling.pdf",
   "edition_inputs": {
-    "../build_weiss.py": "54ec8ea951fc561dcd5b9824b9d48a29bcf76c93410193f4a5e227bba6383c00",
+    "../build_weiss.py": "7cfe743e6f27151bd6ab6bd26e67f1e79c1f7a4dacf32004b9677a0bd7fc19f3",
     "../renderer/build_paper.py": "9ed5fc5df381d3994ff49b8d8b7ff66b376285d147ebb93599d73db59a14bf43",
     "../renderer/wrap_math.py": "be839037cce87922b0f48f673e7ad55fb5caaa68fc48dabd0a411a5c6c9f4017",
     "../renderer/render_math.cjs": "4565769cfea05ac13e688602d36dd4ec646c05ea376313234e010f51b10dce00"

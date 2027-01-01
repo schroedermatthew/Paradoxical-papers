@@ -1,0 +1,34 @@
+name = "solvable_hyperfinite"
+version = "0.1.0"
+defaultTargets = ["SolvableHyperfinite"]
+allowNonModules = true
+packagesDir = "../../../locally-finite-series/lean/.lake/packages"
+
+# The options of the original package. The first two hide notes about names that newer versions
+# of Lean and Mathlib have replaced.
+[leanOptions]
+linter.deprecated = false
+linter.unusedTactic = false
+linter.style.haveILetI = false
+linter.unnecessarySeqFocus = false
+linter.unnecessarySimpa = false
+linter.unusedSectionVars = false
+linter.unusedSimpArgs = false
+linter.unusedVariables = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.37.1"
+
+[[lean_lib]]
+name = "Definitions"
+
+[[lean_lib]]
+name = "MetabelianProof"
+
+[[lean_lib]]
+name = "SolvableProof"
+
+[[lean_lib]]
+name = "SolvableHyperfinite"

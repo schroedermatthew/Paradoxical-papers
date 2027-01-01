@@ -6,7 +6,7 @@
 
 **Use of Humans:** Matthew Schroeder and Nathan Schroeder directed the work. They set the goals and the standards, and had the AI systems check one another.
 
-This repository holds 23 papers on paradoxical decompositions, perfect matchings in Borel graphs and hyperfinite equivalence relations. Their numbered results are proved in Lean 4 with Mathlib.
+This repository holds 24 papers on paradoxical decompositions, perfect matchings in Borel graphs and hyperfinite equivalence relations. Their numbered results are proved in Lean 4 with Mathlib.
 
 ## Matchings and decompositions
 
@@ -38,6 +38,7 @@ This repository holds 23 papers on paradoxical decompositions, perfect matchings
 | [Occasional bounds for increasing unions of hyperfinite relations](papers/occasional-bounds/README.md) | One waiting function tests hyperfiniteness under Borel non-domination. | [PDF](papers/occasional-bounds/Occasional-bounds.pdf) · [Source](papers/occasional-bounds/PAPER.md) · [Lean](papers/occasional-bounds/lean/README.md) |
 | [Small values of integer polynomials at a p-adic integer](papers/padic-separation/README.md) | Simultaneous valuation bounds and the dimension of the exceptional parameters. | [PDF](papers/padic-separation/Polynomial-separation.pdf) · [Source](papers/padic-separation/PAPER.md) · [Lean](papers/padic-separation/lean/README.md) |
 | [Random increasing partitions of Borel graphs](papers/random-finite-partitions/README.md) | Uniform ball estimates and finite problems at fixed radius or diameter. | [PDF](papers/random-finite-partitions/Random-partitions.pdf) · [Source](papers/random-finite-partitions/PAPER.md) · [Lean](papers/random-finite-partitions/lean/README.md) |
+| [Borel actions of solvable-by-locally nilpotent groups are hyperfinite](papers/solvable-by-locally-nilpotent/README.md) | Every Borel action of a countable group is hyperfinite if some solvable normal subgroup has a locally virtually nilpotent quotient. | [PDF](papers/solvable-by-locally-nilpotent/Solvable-by-locally-nilpotent.pdf) · [Source](papers/solvable-by-locally-nilpotent/PAPER.md) · [Lean](papers/solvable-by-locally-nilpotent/lean/README.md) |
 | [Hyperfinite subrelations with sparse errors in amenable actions](papers/sparse-errors/README.md) | One hyperfinite subrelation controls missed moves on countably many prescribed sets. | [PDF](papers/sparse-errors/Sparse-errors.pdf) · [Source](papers/sparse-errors/PAPER.md) · [Lean](papers/sparse-errors/lean/README.md) |
 | [Subexponential path growth and finite Borel ranks](papers/subexponential-ranks/README.md) | An exact branching criterion for eventual ranks on locally finite acyclic Borel digraphs. | [PDF](papers/subexponential-ranks/Subexponential-ranks.pdf) · [Source](papers/subexponential-ranks/PAPER.md) · [Lean](papers/subexponential-ranks/lean/README.md) |
 
@@ -58,7 +59,7 @@ The README of each paper gives the commands for its web page and PDF.
 
 ## Work by others
 
-The Lean proofs in [BorelDet](papers/matching-spectra/lean/BorelDet/PORT.md) and [Metabelian.lean](papers/finite-deadlines/lean/P2M-NOTICE.md) are adapted from other projects. Their licenses are beside them.
+The Lean proofs in [BorelDet](papers/matching-spectra/lean/BorelDet/PORT.md), [Metabelian.lean](papers/finite-deadlines/lean/P2M-NOTICE.md) and [solvable](papers/solvable-by-locally-nilpotent/lean/solvable/README.md) are adapted from other projects. The last one is RayjunWang’s proof for solvable groups. The paper on solvable-by-locally nilpotent groups builds on it. The licenses are beside the files.
 
 ## License
 
@@ -67,4 +68,4 @@ Copyright 2026 Matthew Schroeder and Nathan Schroeder.
 - **Code.** The Lean files, the Python and JavaScript programs and the build files are under the [Apache License 2.0](LICENSE).
 - **Papers.** The text and figures of the papers in every format, and the guides, are under the [Creative Commons Attribution 4.0 International License](LICENSE-PAPERS) (CC BY 4.0).
 
-The two adaptations named above keep their own notices and licenses.
+The three adaptations named above keep their own notices and licenses.
