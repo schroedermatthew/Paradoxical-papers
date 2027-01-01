@@ -22,8 +22,8 @@ EDITIONS = {
     'invariant-sampling': ('Invariant-sampling.pdf', 'Random averaging and smoothness'),
     'locally-finite-series': ('Locally-finite-series.pdf', 'Locally finite kernels and Borel actions'),
     'subexponential-ranks': ('Subexponential-ranks.pdf', 'Subexponential branching and Borel ranks'),
-    'solvable-by-locally-nilpotent': ('Solvable-by-locally-nilpotent.pdf',
-                                      'Solvable by locally nilpotent groups'),
+    'solvable-by-locally-polycyclic': ('Solvable-by-locally-polycyclic.pdf',
+                                       'Solvable by locally polycyclic groups'),
 }
 
 sys.dont_write_bytecode = True
