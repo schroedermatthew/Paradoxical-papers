@@ -37,28 +37,12 @@ theorem virtual_map {A B : Type} [Group A] [Group B] (f : A →* B) (sur : Funct
   refine ⟨N.map f,Group.nilpotent_of_surjective _ (f.subgroupMap_surjective N),⟨fun z => ?_⟩⟩
   exact hF.index_ne_zero (Nat.eq_zero_of_zero_dvd (z ▸ Subgroup.index_map_dvd N sur))
 
-/-- A finitely generated subgroup of a quotient is the image of a finitely generated subgroup. -/
-theorem lift_fg {A B : Type} [Group A] [Group B] (f : A →* B) (sur : Function.Surjective f)
-    (H : Subgroup B) (fg : Group.FG H) : ∃ K : Subgroup A, Group.FG K ∧ K.map f = H := by
-  obtain ⟨S,hS⟩ := Subgroup.isMulFG_iff.mp fg
-  choose g hg using sur
-  refine ⟨Subgroup.closure (↑(S.image g) : Set A),Subgroup.isMulFG_iff.mpr ⟨_,rfl⟩,?_⟩
-  rw [MonoidHom.map_closure,Finset.coe_image,Set.image_image]
-  simpa only [hg,Set.image_id'] using hS
-
 /-- A quotient of a locally virtually nilpotent group is locally virtually nilpotent. -/
 theorem nil_map {A B : Type} [Group A] [Group B] (f : A →* B) (sur : Function.Surjective f)
     (h : LocalNil A) : LocalNil B := by
   intro H fg
   obtain ⟨K,fK,rfl⟩ := lift_fg f sur H fg
   exact virtual_map _ (f.subgroupMap_surjective K) (h K fK)
-
-/-- The same for locally virtually polycyclic groups. -/
-theorem poly_map {A B : Type} [Group A] [Group B] (f : A →* B) (sur : Function.Surjective f)
-    (h : LocalPoly A) : LocalPoly B := by
-  intro H fg
-  obtain ⟨K,fK,rfl⟩ := lift_fg f sur H fg
-  exact (h K fK).map _ (f.subgroupMap_surjective K)
 
 theorem local_V : LocalPoly V := fun H fg => .of_polycyclic (Words.local_V H fg)
 
@@ -150,15 +134,41 @@ theorem one_inj : Function.Injective (zpowersHom V one) := by
 /-- `G` contains `ℤ ≀ ℤ`. -/
 theorem embeds : ∃ f : Wr Z Z →* G, Function.Injective f := embed _ one_inj
 
-/-- `ℤ ≀ ℤ` is not locally virtually polycyclic. -/
-theorem ZZ_not_local : ¬ LocalPoly (Wr Z Z) := by
+/-- `ℤ ≀ ℤ` is not of finite Hirsch length. Otherwise its abelian subgroup `ℤ^(ℤ)` has a finite
+rational rank. But the elements with one lamp are independent. -/
+theorem ZZ_not_hirsch : ¬ FiniteHirsch (Wr Z Z) := by
   intro h
-  have : Group.FG (Wr Z Z) := Lamps.fg
-  have top : Group.FG (⊤ : Subgroup (Wr Z Z)) := Group.fg_def.mp this
-  obtain ⟨E,hE⟩ := fg_below ⊤ (h ⊤ top) (right (F := Z) (J := Z)).ker le_top
-  exact ker_not_fg E hE
+  let x (j : ℤ) : Multiplicative (Z →₀ Additive Z) := Multiplicative.ofAdd
+    (Finsupp.single (Multiplicative.ofAdd j) (Additive.ofMul (Multiplicative.ofAdd 1)))
+  obtain ⟨d,hd⟩ := (h.comap (SemidirectProduct.inl (φ := turn Z Z))
+    SemidirectProduct.inl_injective).rank
+  obtain ⟨m,ne,hm⟩ := hd (fun j => x j.val) fun _ => Subgroup.mem_top _
+  refine ne (funext fun i => ?_)
+  -- the value at the coordinate `i`
+  let f : Multiplicative (Z →₀ Additive Z) →* Z :=
+    MonoidHom.mk' (fun u => (u.toAdd (Multiplicative.ofAdd (i.val : ℤ))).toMul) fun _ _ => rfl
+  have one : f (x i.val) = Multiplicative.ofAdd 1 := by
+    change (Finsupp.single _ _ _ : Additive Z).toMul = _
+    rw [Finsupp.single_eq_same]
+    rfl
+  have rest (j : Fin (d+1)) (hj : j ≠ i) : f (x j.val) = 1 := by
+    change (Finsupp.single _ _ _ : Additive Z).toMul = _
+    rw [Finsupp.single_eq_of_ne fun e => hj (Fin.ext (by
+      have e : (i.val : ℤ) = j.val := Multiplicative.ofAdd.injective e
+      omega))]
+    rfl
+  have e := congrArg f (Subgroup.mem_bot.mp hm)
+  rw [map_powers,map_one,List.prod_ofFn,Finset.prod_eq_single i
+    (fun j _ hj => by rw [rest j hj,one_zpow]) (fun h => (h (Finset.mem_univ i)).elim),one] at e
+  have e : m i • (1 : ℤ) = 0 := e
+  simpa using e
 
-theorem G_not_local : ¬ LocalPoly G := by
+theorem ZZ_not_local : ¬ LocalHirsch (Wr Z Z) := fun h => by
+  have : Group.FG (Wr Z Z) := Lamps.fg
+  exact ZZ_not_hirsch ((h ⊤ (Group.fg_def.mp this)).comap
+    (Subgroup.topEquiv (G := Wr Z Z)).symm.toMonoidHom Subgroup.topEquiv.symm.injective)
+
+theorem G_not_local : ¬ LocalHirsch G := by
   obtain ⟨f,inj⟩ := embeds
   exact fun h => ZZ_not_local (h.comap f inj)
 
@@ -232,18 +242,19 @@ theorem lamps_fc : FCGroup (steps 1) := by
   rintro _ ⟨g,rfl⟩
   exact ⟨g,g.property,rfl⟩
 
-/-- If `M` is a locally finite normal subgroup, then `Λ/M` is not locally virtually polycyclic. -/
+/-- If `M` is a locally finite normal subgroup, then `Λ/M` is not locally of finite Hirsch length.
+-/
 theorem lamps_quotient (M : Subgroup Λ) [M.Normal] (fin : LocallyFiniteGroup M) :
-    ¬ LocalPoly (Λ ⧸ M) := by
+    ¬ LocalHirsch (Λ ⧸ M) := by
   have le : M ≤ (right (F := A₅) (J := G)).ker := by
     intro u hu
     have : Finite (Subgroup.zpowers (⟨u,hu⟩ : M)) := fin _ inferInstance
     obtain ⟨m,hm,k⟩ := isOfFinOrder_iff_pow_eq_one.mp (finite_zpowers.mp this)
     exact free_G _ m hm (by rw [← map_pow,show u^m = 1 from congrArg Subtype.val k,map_one])
   let f : Λ ⧸ M →* G := QuotientGroup.lift M right le
-  exact fun h => G_not_local (poly_map f (fun g => by
+  exact fun h => G_not_local (h.map f fun g => by
     obtain ⟨u,hu⟩ := onto (F := A₅) g
-    exact ⟨u,hu⟩) h)
+    exact ⟨u,hu⟩)
 
 theorem A₅_simple (B : Subgroup A₅) (nm : B.Normal) (h : Group.IsSolvable B) : B = ⊥ := by
   have : IsSimpleGroup A₅ := alternatingGroup.isSimpleGroup (by simp)

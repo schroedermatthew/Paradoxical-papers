@@ -6,7 +6,7 @@
 
 **Use of Humans:** Matthew Schroeder and Nathan Schroeder directed the work. They set the goals and the standards, and had the AI systems check one another.
 
-This repository holds 24 papers on paradoxical decompositions, perfect matchings in Borel graphs and hyperfinite equivalence relations. Their numbered results are proved in Lean 4 with Mathlib.
+This repository holds 25 papers on paradoxical decompositions, perfect matchings in Borel graphs and hyperfinite equivalence relations. Their numbered results are proved in Lean 4 with Mathlib.
 
 ## Matchings and decompositions
 
@@ -28,6 +28,7 @@ This repository holds 24 papers on paradoxical decompositions, perfect matchings
 
 | Paper | Main result | Read |
 | --- | --- | --- |
+| [Borel toasts for amenable actions and graphs](papers/amenable-toasts/README.md) | Every Borel action of a countable amenable group, free or not, and every Borel graph of uniform subexponential growth has Borel toasts, and two Borel colors suffice at every scale. The same holds for all uniformly Borel amenable actions and graphs of bounded degree. This answers all parts of two questions of Weilacher. | [PDF](papers/amenable-toasts/Borel-toasts.pdf) · [Source](papers/amenable-toasts/PAPER.md) · [Lean](papers/amenable-toasts/lean/README.md) |
 | [Lamp rank and mean height for integrable cocycles](papers/cocycle-speed/README.md) | A sharp lower bound on mean shift speed for ergodic actions. | [PDF](papers/cocycle-speed/Cocycle-speed.pdf) · [Source](papers/cocycle-speed/PAPER.md) · [Lean](papers/cocycle-speed/lean/README.md) |
 | [Finite deadlines and Borel asymptotic dimension](papers/finite-deadlines/README.md) | The exact fraction of a sample captured by one finite cell. | [PDF](papers/finite-deadlines/Finite-deadlines.pdf) · [Source](papers/finite-deadlines/PAPER.md) · [Lean](papers/finite-deadlines/lean/README.md) |
 | [Invariant choices, random averaging and smoothness](papers/invariant-sampling/README.md) | When invariant menus or random averages force smoothness. | [PDF](papers/invariant-sampling/Invariant-sampling.pdf) · [Source](papers/invariant-sampling/PAPER.md) · [Lean](papers/invariant-sampling/lean/README.md) |
@@ -38,7 +39,7 @@ This repository holds 24 papers on paradoxical decompositions, perfect matchings
 | [Occasional bounds for increasing unions of hyperfinite relations](papers/occasional-bounds/README.md) | One waiting function tests hyperfiniteness under Borel non-domination. | [PDF](papers/occasional-bounds/Occasional-bounds.pdf) · [Source](papers/occasional-bounds/PAPER.md) · [Lean](papers/occasional-bounds/lean/README.md) |
 | [Small values of integer polynomials at a p-adic integer](papers/padic-separation/README.md) | Simultaneous valuation bounds and the dimension of the exceptional parameters. | [PDF](papers/padic-separation/Polynomial-separation.pdf) · [Source](papers/padic-separation/PAPER.md) · [Lean](papers/padic-separation/lean/README.md) |
 | [Random increasing partitions of Borel graphs](papers/random-finite-partitions/README.md) | Uniform ball estimates and finite problems at fixed radius or diameter. | [PDF](papers/random-finite-partitions/Random-partitions.pdf) · [Source](papers/random-finite-partitions/PAPER.md) · [Lean](papers/random-finite-partitions/lean/README.md) |
-| [Borel actions of solvable-by-locally polycyclic groups are hyperfinite](papers/solvable-by-locally-polycyclic/README.md) | Every Borel action of a countable group is hyperfinite if some solvable normal subgroup has a locally virtually polycyclic quotient. The same holds for iterated wreath products of solvable and locally finite groups. This is another proof for these cases of RayjunWang’s [theorem on all countable amenable groups](https://github.com/RayjunWang/weiss-problem). | [PDF](papers/solvable-by-locally-polycyclic/Solvable-by-locally-polycyclic.pdf) · [Source](papers/solvable-by-locally-polycyclic/PAPER.md) · [Lean](papers/solvable-by-locally-polycyclic/lean/README.md) |
+| [Borel actions of solvable-by-locally polycyclic groups are hyperfinite](papers/solvable-by-locally-polycyclic/README.md) | Every Borel action of a countable group is hyperfinite if some solvable normal subgroup has a quotient that is locally of finite Hirsch length, for example a locally polycyclic one. The same holds for iterated wreath products of solvable and locally finite groups. This is another proof for these cases of RayjunWang’s [theorem on all countable amenable groups](https://github.com/RayjunWang/weiss-problem). | [PDF](papers/solvable-by-locally-polycyclic/Solvable-by-locally-polycyclic.pdf) · [Source](papers/solvable-by-locally-polycyclic/PAPER.md) · [Lean](papers/solvable-by-locally-polycyclic/lean/README.md) |
 | [Hyperfinite subrelations with sparse errors in amenable actions](papers/sparse-errors/README.md) | One hyperfinite subrelation controls missed moves on countably many prescribed sets. | [PDF](papers/sparse-errors/Sparse-errors.pdf) · [Source](papers/sparse-errors/PAPER.md) · [Lean](papers/sparse-errors/lean/README.md) |
 | [Subexponential path growth and finite Borel ranks](papers/subexponential-ranks/README.md) | An exact branching criterion for eventual ranks on locally finite acyclic Borel digraphs. | [PDF](papers/subexponential-ranks/Subexponential-ranks.pdf) · [Source](papers/subexponential-ranks/PAPER.md) · [Lean](papers/subexponential-ranks/lean/README.md) |
 
@@ -59,7 +60,7 @@ The README of each paper gives the commands for its web page and PDF.
 
 ## Work by others
 
-The Lean proofs in [BorelDet](papers/matching-spectra/lean/BorelDet/PORT.md), [Metabelian.lean](papers/finite-deadlines/lean/P2M-NOTICE.md) and [solvable](papers/solvable-by-locally-polycyclic/lean/solvable/README.md) are adapted from other projects. The last one is RayjunWang’s proof for solvable groups. The paper on solvable-by-locally polycyclic groups builds on it. The licenses are beside the files.
+The Lean proofs in [BorelDet](papers/matching-spectra/lean/BorelDet/PORT.md), [Metabelian.lean](papers/finite-deadlines/lean/P2M-NOTICE.md), [solvable](papers/solvable-by-locally-polycyclic/lean/solvable/README.md) and [weiss](papers/amenable-toasts/lean/weiss/README.md) are adapted from other projects. The last two are by RayjunWang. The folder `solvable` has his proof for solvable groups, and the paper on solvable-by-locally polycyclic groups builds on it. The folder `weiss` has the main part of his proof for all countable amenable groups, and the paper on Borel toasts builds on it. The licenses are beside the files.
 
 ## License
 
@@ -68,4 +69,4 @@ Copyright 2026 Matthew Schroeder and Nathan Schroeder.
 - **Code.** The Lean files, the Python and JavaScript programs and the build files are under the [Apache License 2.0](LICENSE).
 - **Papers.** The text and figures of the papers in every format, and the guides, are under the [Creative Commons Attribution 4.0 International License](LICENSE-PAPERS) (CC BY 4.0).
 
-The three adaptations named above keep their own notices and licenses.
+The four adaptations named above keep their own notices and licenses.

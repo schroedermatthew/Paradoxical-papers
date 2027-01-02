@@ -24,6 +24,7 @@ EDITIONS = {
     'subexponential-ranks': ('Subexponential-ranks.pdf', 'Subexponential branching and Borel ranks'),
     'solvable-by-locally-polycyclic': ('Solvable-by-locally-polycyclic.pdf',
                                        'Solvable by locally polycyclic groups'),
+    'amenable-toasts': ('Borel-toasts.pdf', 'Borel toasts for amenable actions and graphs'),
 }
 
 sys.dont_write_bytecode = True

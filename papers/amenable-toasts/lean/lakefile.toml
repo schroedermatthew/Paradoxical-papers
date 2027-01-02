@@ -1,0 +1,25 @@
+name = "amenable_toasts"
+defaultTargets = ["AmenableToasts"]
+allowNonModules = true
+packagesDir = "../../locally-finite-series/lean/.lake/packages"
+
+# The files in `weiss` use some names that Mathlib has replaced since.
+[leanOptions]
+linter.deprecated = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.37.1"
+
+[[lean_lib]]
+name = "AmenableToasts"
+
+# The two libraries of RayjunWang's proof. See weiss/README.md.
+[[lean_lib]]
+name = "Weiss"
+srcDir = "weiss"
+
+[[lean_lib]]
+name = "FOne"
+srcDir = "weiss"

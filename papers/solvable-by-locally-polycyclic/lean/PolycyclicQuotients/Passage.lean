@@ -6,9 +6,8 @@ import SolvableProof.Descent
 
 Lemma 13. A chart for names on `Q` gives a chart for names on `Δ`, if the kernel of `Δ → Q` is
 tractable. There is one new type, and the number of its indices is `Kernel.size π.ker D` for a
-finitely generated subgroup `D` of the kernel. So it is bounded if all these numbers are. The new
-chart serves pairs `(L,K)`: the old chart has to serve the image of `K`, and elements of this image
-need short lifts in `L`. -/
+finitely generated subgroup `D` of the kernel. The new chart serves pairs `(L,K)`: the old chart has
+to serve the image of `K`, and elements of this image need short lifts in `L`. -/
 
 noncomputable section
 namespace PolycyclicQuotients

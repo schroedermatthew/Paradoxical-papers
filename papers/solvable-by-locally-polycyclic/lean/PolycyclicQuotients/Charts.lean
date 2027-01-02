@@ -44,20 +44,6 @@ theorem IsChart.sub {J : Type} [Group J] {I : Type} {H : Subgroup J} {c : I → 
     obtain ⟨D,r,a,b,ok⟩ := h.rule q hq
     exact ⟨D,r,a,b,fun L K hK => ok L K (s hK)⟩
 
-/-- The set of tests can be made larger. -/
-theorem IsChart.more {J : Type} [Group J] {I : Type} {H : Subgroup J} {c : I → ℕ}
-    {P R : I → Finset J} {M : Set (Subgroup J × Subgroup J)} {T T' : Finset J}
-    (h : IsChart H c P R M T) (s : T ⊆ T') (hT : ∀ g ∈ T', g ∈ H) (symm : ∀ t ∈ T', t⁻¹ ∈ T') :
-    IsChart H c P R M T' where
-  moves := h.moves
-  reps := h.reps
-  tests := hT
-  one := s h.one
-  symm := symm
-  rule q hq := by
-    obtain ⟨D,r,a,b,ok⟩ := h.rule q ((Finset.card_le_card s).trans_lt hq)
-    exact ⟨D,r,a,b,fun L K hK z hz => ok L K hK z ⟨hz.coset,fun _ ht => hz.detect (s ht)⟩⟩
-
 /-- If the tests contain `w * g * v⁻¹`, then equal values at `v` and `w * g` imply that these two
 elements lie in one coset of `K`. -/
 theorem coset_of_eq {J : Type} [Group J] {q : ℕ} {L K : Subgroup J} {T : Finset J} {z : Name J q}
@@ -77,58 +63,6 @@ theorem Charts.sub {J : Type} [Group J] {H : Subgroup J} {k : ℕ}
     Charts H k M' := fun P hP => by
   obtain ⟨R,T,c⟩ := h P hP
   exact ⟨R,T,c.sub s⟩
-
-/-! ### Changes of a chart -/
-
-/-- Types that have the moves `P₀` can be joined into one type, and empty sets can be added. -/
-theorem IsChart.join {J I : Type} [Group J] [Fintype I] {H : Subgroup J} {c : I → ℕ}
-    {P R : I → Finset J} {M : Set (Subgroup J × Subgroup J)} {T P₀ : Finset J}
-    (h : IsChart H c P R M T) (hH : ∀ g ∈ P₀, g ∈ H) (hP : ∀ i, P₀ ⊆ P i) {k : ℕ}
-    (hk : ∑ i, c i ≤ k) :
-    IsChart H (fun _ : Unit => k) (fun _ => P₀) (fun _ => Finset.univ.biUnion R) M T where
-  moves _ := hH
-  reps _ g hg := by
-    obtain ⟨i,-,hg⟩ := Finset.mem_biUnion.mp hg
-    exact h.reps i g hg
-  tests := h.tests
-  one := h.one
-  symm := h.symm
-  rule q hq := by
-    obtain ⟨D,r,mem,⟨cov,W,hW,win⟩,ok⟩ := h.rule q hq
-    obtain ⟨e⟩ := Function.Embedding.nonempty_of_card_le
-      (show Fintype.card (Σ i, Fin (c i)) ≤ Fintype.card (Fin k) by simpa using hk)
-    let E (j : Fin k) : Set (Name J q) := {z | ∃ a : Σ i, Fin (c i), e a = j ∧ z ∈ D a.1 a.2}
-    let s (j : Fin k) (z : Name J q) : J :=
-      if h : ∃ a, e a = j then r h.choose.1 h.choose.2 z else 1
-    have on (a : Σ i, Fin (c i)) (z : Name J q) : s (e a) z = r a.1 a.2 z := by
-      have h : ∃ b, e b = e a := ⟨a,rfl⟩
-      have eq := e.injective h.choose_spec
-      simp only [s,dite_eq_left h]
-      rw [eq]
-    have inE (a : Σ i, Fin (c i)) (z : Name J q) : z ∈ E (e a) ↔ z ∈ D a.1 a.2 := by
-      refine ⟨?_,fun hz => ⟨a,rfl,hz⟩⟩
-      rintro ⟨b,hb,hz⟩
-      obtain rfl := e.injective hb
-      exact hz
-    refine ⟨fun _ => E,fun _ => s,?_,⟨fun z => ?_,W,hW,fun y z eq _ j => ⟨⟨?_,?_⟩,?_⟩⟩,?_⟩
-    · rintro _ _ z ⟨a,rfl,hz⟩
-      change s (e a) z ∈ _
-      rw [on]
-      exact Finset.mem_biUnion.mpr ⟨a.1,Finset.mem_univ _,mem _ _ _ hz⟩
-    · obtain ⟨i,j,hz⟩ := cov z
-      exact ⟨(),e ⟨i,j⟩,(inE ⟨i,j⟩ z).mpr hz⟩
-    · rintro ⟨a,ha,hz⟩
-      exact ⟨a,ha,(win y z eq a.1 a.2).1.mp hz⟩
-    · rintro ⟨a,ha,hz⟩
-      exact ⟨a,ha,(win y z eq a.1 a.2).1.mpr hz⟩
-    · rintro ⟨a,rfl,hz⟩
-      change s (e a) y = s (e a) z
-      rw [on,on]
-      exact (win y z eq a.1 a.2).2 hz
-    · rintro L K hK z hz _ g hg _ ⟨a,rfl,hu⟩ v
-      change z (s (e a) z) = z (s (e a) (g • z) * g)
-      rw [on,on]
-      exact ok L K hK z hz a.1 g (hP a.1 hg) a.2 hu ((inE a _).mp v)
 
 /-- A chart for names on the group `H` gives a chart in `H` for names on `J`: restrict the names. -/
 theorem IsChart.extend {J I : Type} [Group J] (H : Subgroup J) {c : I → ℕ} {P R : I → Finset H}

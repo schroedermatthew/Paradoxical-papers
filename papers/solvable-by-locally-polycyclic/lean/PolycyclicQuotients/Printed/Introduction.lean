@@ -215,13 +215,16 @@ theorem finite_hirsch_iff (H : Type) [Group H] : FiniteHirsch H ↔
     rw [dite_eq_left hi]
     exact (hd ⟨i,hi⟩).2 he
 
-/-- The condition on the finitely generated subgroups in the part of Theorem 2 on free actions. -/
+/-- The definition of a group that is locally of finite Hirsch length. -/
 theorem local_hirsch_iff (Q : Type) [Group Q] :
     LocalHirsch Q ↔ ∀ H : Subgroup Q, Group.FG H → FiniteHirsch H := Iff.rfl
 
 /-- Virtually polycyclic groups are of finite Hirsch length. -/
 theorem polycyclic_hirsch (H : Type) [Group H] (h : VirtuallyPolycyclic H) : FiniteHirsch H :=
   h.finiteHirsch
+
+/-- Locally virtually polycyclic groups are locally of finite Hirsch length. -/
+theorem local_polycyclic_hirsch (Q : Type) [Group Q] (h : LocalPoly Q) : LocalHirsch Q := h.hirsch
 
 /-! ### Condition (1) -/
 
@@ -246,5 +249,43 @@ theorem condition1_bound (N M : Subgroup G) [N.Normal] (h : ∀ C S : Finset G, 
     1 ∈ S → (∀ s ∈ S, s⁻¹ ∈ S) →
     ∃ k, ∀ i, Nat.card ((conjugates C S i).map (QuotientGroup.mk' N)) ≤ tower i k) :
     Growth N M := growth_bound N M h
+
+/-! ### Condition (a) -/
+
+/-- The group `H` has normal subgroups `H ≥ M 0 ≥ M 1 ≥ ⋯ ≥ M m = 1` as in condition (a) of
+Theorem 2. -/
+def HasSeries (H : Type) [Group H] : Prop :=
+  ∃ (m : ℕ) (M : ℕ → Subgroup H) (_ : ∀ i, (M i).Normal),
+    (∀ i, M (i+1) ≤ M i) ∧ M m = ⊥ ∧ Finite (H ⧸ M 0) ∧ ∀ i < m,
+      ((∀ a b : Factor (M (i+1)) (M i), a*b = b*a) ∧
+        ∃ d, RationalRank (Factor (M (i+1)) (M i)) d) ∨
+      (LocallyFiniteGroup (Factor (M (i+1)) (M i)) ∧
+        SlowSeries ((M i).map (QuotientGroup.mk' (M (i+1)))))
+
+/-- **Condition (a)** of Theorem 2 for the group `Q = G/N 0`. -/
+def CondA (Q : Type) [Group Q] : Prop := ∀ H : Subgroup Q, Group.FG H → HasSeries H
+
+/-- The proofs use these series in the form `SeriesA`. -/
+theorem series_iff (H : Type) [Group H] : HasSeries H ↔ SeriesA H := by
+  constructor
+  · rintro ⟨m,M,nm,down,bot,fin,fac⟩
+    refine ⟨m,M,nm,fin,bot,down,fun i hi => (fac i hi).imp ?_ fun h =>
+      (mild_iff _).mpr ⟨(locallyFinite_factor _ _).mp h.1,h.2⟩⟩
+    rintro ⟨ab,d,hd⟩
+    exact ⟨(comm_iff _ _).mp ab,d,(rankLE_iff _ _ _).mpr fun _ he => hd.2 he⟩
+  · rintro ⟨m,M,nm,fin,bot,down,fac⟩
+    refine ⟨m,M,nm,down,bot,fin,fun i hi => (fac i hi).imp ?_ fun h => ?_⟩
+    · rintro ⟨ab,d,hd⟩
+      obtain ⟨e,-,he⟩ := rank_exists ((rankLE_iff _ _ _).mp hd)
+      exact ⟨(comm_iff _ _).mpr ab,e,he⟩
+    · obtain ⟨a,b⟩ := (mild_iff _).mp h
+      exact ⟨(locallyFinite_factor _ _).mpr a,b⟩
+
+theorem condA_iff (Q : Type) [Group Q] : CondA Q ↔ LocalA Q :=
+  forall_congr' fun H => imp_congr Iff.rfl (series_iff H)
+
+/-- Condition (a) holds if the group is locally of finite Hirsch length. -/
+theorem condA_hirsch (Q : Type) [Group Q] (h : LocalHirsch Q) : CondA Q :=
+  (condA_iff Q).mpr h.localA
 
 end PolycyclicQuotients.Printed

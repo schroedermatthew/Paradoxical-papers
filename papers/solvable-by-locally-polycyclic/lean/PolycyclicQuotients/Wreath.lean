@@ -19,19 +19,20 @@ open SolvableHyperfinite.Charts (Kernel)
 /-- The group `Γ` has a chain of normal subgroups as in Theorem 30. -/
 def Chained (Γ : Type) [Group Γ] : Prop :=
   ∃ (n : ℕ) (S : ℕ → Subgroup Γ) (_ : ∀ i, (S i).Normal), S n = ⊥ ∧ (∀ i, S (i+1) ≤ S i) ∧
-    (∀ i < n, Kernel ((S i).map (QuotientGroup.mk' (S (i+1))))) ∧ LocalPoly (Γ ⧸ S 0)
+    (∀ i < n, Kernel ((S i).map (QuotientGroup.mk' (S (i+1))))) ∧ LocalCentral (Γ ⧸ S 0)
 
 section Chains
-variable {Γ Q : Type} [Group Γ] [Group Q]
+variable {Γ Q : Type} [Group Γ] [Countable Γ] [Group Q]
 
 /-- By Theorem 30 all systems of records over such a group are regular. -/
-theorem Chained.regular [Countable Γ] (h : Chained Γ) : AllRegular Γ := by
+theorem Chained.regular (h : Chained Γ) : AllRegular Γ := by
   obtain ⟨n,S,_,bot,down,fac,loc⟩ := h
-  exact chain n Γ S bot down fac loc
+  exact chain n S bot down fac loc
 
-/-- For a locally virtually polycyclic group the chain with the term `1` is enough. -/
-theorem LocalPoly.chained (h : LocalPoly Γ) : Chained Γ := by
+/-- If condition (a) holds for `Γ`, then the chain with the term `1` is enough. -/
+theorem LocalCentral.chained (h : LocalCentral Γ) : Chained Γ := by
   refine ⟨0,fun _ => ⊥,fun _ => inferInstance,rfl,fun _ => le_rfl,fun i hi => by omega,?_⟩
+  have : Countable (Γ ⧸ (⊥ : Subgroup Γ)) := (QuotientGroup.mk'_surjective _).countable
   exact h.comap (QuotientGroup.quotientBot (G := Γ)).toMonoidHom
     (QuotientGroup.quotientBot (G := Γ)).injective
 
@@ -63,13 +64,16 @@ theorem Chained.lift {π : Γ →* Q} (h : Chained Q) (sur : Function.Surjective
     · refine (kernel_last (new (by omega))).mpr ?_
       rw [old le_rfl,bot]
       exact ker
-  · have k : ((QuotientGroup.mk' (S 0)).comp π).ker = (S 0).comap π := by
-      rw [← MonoidHom.comap_ker,QuotientGroup.ker_mk']
-    exact LocalPoly.congr ((old (Nat.zero_le n)).trans k.symm)
-      (loc.ker _ ((QuotientGroup.mk'_surjective _).comp sur))
+  · let f := (QuotientGroup.mk' (S 0)).comp π
+    have k : f.ker = (S 0).comap π := by rw [← MonoidHom.comap_ker,QuotientGroup.ker_mk']
+    have onto : Function.Surjective f := (QuotientGroup.mk'_surjective _).comp sur
+    have : Countable (Γ ⧸ f.ker) := (QuotientGroup.mk'_surjective _).countable
+    exact LocalCentral.congr ((old (Nat.zero_le n)).trans k.symm)
+      (loc.comap (QuotientGroup.quotientKerEquivOfSurjective f onto).toMonoidHom
+        (QuotientGroup.quotientKerEquivOfSurjective f onto).injective)
 
 /-- An extension by a solvable normal subgroup. -/
-theorem Chained.solvable [Countable Γ] {π : Γ →* Q} (h : Chained Q) (sur : Function.Surjective π)
+theorem Chained.solvable {π : Γ →* Q} (h : Chained Q) (sur : Function.Surjective π)
     (ker : Group.IsSolvable π.ker) : Chained Γ := by
   obtain ⟨n,C,ab⟩ := Factors.solvable ker
   have count (i : ℕ) : Countable (Γ ⧸ C.S i) := (QuotientGroup.mk'_surjective (C.S i)).countable
@@ -292,10 +296,10 @@ theorem Chained.wreath [Countable F] [Countable J] (h : Chained J)
   · exact h.lift onto
       (kernel_mild ((mild_iff _).mpr ⟨wreath_finite fin,slow_one (wreath_growth fin)⟩))
 
-/-- The groups `A₁ ≀ (A₂ ≀ (⋯ ≀ (A_m ≀ Q)⋯))`, where `Q` is a countable locally virtually polycyclic
-group, and each `A_i` is a countable group that is solvable or locally finite. -/
+/-- The groups `A₁ ≀ (A₂ ≀ (⋯ ≀ (A_m ≀ Q)⋯))`, where `Q` is a countable group that satisfies
+condition (a), and each `A_i` is a countable group that is solvable or locally finite. -/
 inductive IteratedWreath : (G : Type) → [Group G] → Prop
-  | base (Q : Type) [Group Q] [Countable Q] (h : LocalPoly Q) : IteratedWreath Q
+  | base (Q : Type) [Group Q] [Countable Q] (h : LocalA Q) : IteratedWreath Q
   | wreath (A G : Type) [Group A] [Countable A] [Group G]
       (h : Group.IsSolvable A ∨ LocallyFiniteGroup A) (hG : IteratedWreath G) :
       IteratedWreath (Wr A G)
@@ -303,7 +307,7 @@ inductive IteratedWreath : (G : Type) → [Group G] → Prop
 theorem IteratedWreath.chained {G : Type} [Group G] (h : IteratedWreath G) :
     Countable G ∧ Chained G := by
   induction h with
-  | base Q h => exact ⟨inferInstance,h.chained⟩
+  | base Q h => exact ⟨inferInstance,h.central.chained⟩
   | wreath A G h _ ih =>
     obtain ⟨_,c⟩ := ih
     exact ⟨inferInstance,c.wreath h⟩

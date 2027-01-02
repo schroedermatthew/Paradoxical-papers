@@ -107,7 +107,7 @@ theorem proposition4_1 : Group.IsSolvable (right : G →* V).ker ∧
     ∀ (X : Type) [MulAction G X] [MeasurableSpace X] [StandardBorelSpace X]
       [MeasurableConstSMul G X], Hyperfinite G X :=
   have h := Example.local_V.ker (right : G →* V) onto
-  ⟨ker_solvable,h,fun _ _ _ _ _ => theorem1 _ ker_solvable h⟩
+  ⟨ker_solvable,h,fun _ _ _ _ _ => theorem1 _ ker_solvable h.hirsch⟩
 
 /-- **Proposition 4**, 2. -/
 theorem proposition4_2 (g : G) (m : ℕ) (hm : 0 < m) (h : g^m = 1) : g = 1 := free_G g m hm h
@@ -126,7 +126,7 @@ theorem proposition4_4 (G' : Subgroup G) [G'.FiniteIndex] {ι : Type} [LinearOrd
       ¬ ∀ a : Factor (H i) (H j), ∃ m, 0 < m ∧ a^m = 1 := chains right onto G' H bot top lim
 
 /-- **Proposition 4**, 5. -/
-theorem proposition4_5 : (∃ f : Wr Z Z →* G, Function.Injective f) ∧ ¬ LocalPoly G :=
+theorem proposition4_5 : (∃ f : Wr Z Z →* G, Function.Injective f) ∧ ¬ LocalHirsch G :=
   ⟨embeds,G_not_local⟩
 
 /-- **Proposition 4**, 6. -/
@@ -171,7 +171,7 @@ theorem proposition5_1 : LocalPoly (Λ ⧸ steps 0) ∧
       [MeasurableConstSMul Λ X], Hyperfinite Λ X := by
   have loc : LocalPoly (Λ ⧸ steps 0) := Example.local_V.ker down down_onto
   refine ⟨loc,steps_comm,lamps_fc,fun X _ _ _ _ => ?_⟩
-  refine theorem2 2 steps steps_le rfl loc fun j hj => Or.inl ?_
+  refine theorem2 2 steps steps_le rfl (condA_hirsch _ loc.hirsch) fun j hj => Or.inl ?_
   obtain rfl|rfl : j = 0 ∨ j = 1 := by omega
   · refine fun a => (Set.finite_singleton a).subset ?_
     rintro _ ⟨g,rfl⟩
@@ -192,11 +192,11 @@ theorem proposition5_2 : Function.Surjective down ∧
 
 /-- **Proposition 5**, 3. -/
 theorem proposition5_3 (M : Subgroup Λ) [M.Normal] (h : LocallyFiniteGroup M) :
-    ¬ LocalPoly (Λ ⧸ M) := lamps_quotient M h
+    ¬ LocalHirsch (Λ ⧸ M) := lamps_quotient M h
 
 /-- **Proposition 5**, 4. The second statement says that Theorem 1 does not apply to `Λ`. -/
 theorem proposition5_4 : (∀ (M : Subgroup Λ) [M.Normal], Group.IsSolvable M → M = ⊥) ∧
-    ∀ (M : Subgroup Λ) [M.Normal], Group.IsSolvable M → ¬ LocalPoly (Λ ⧸ M) := by
+    ∀ (M : Subgroup Λ) [M.Normal], Group.IsSolvable M → ¬ LocalHirsch (Λ ⧸ M) := by
   refine ⟨fun M _ => lamps_solvable M,fun M _ h => lamps_quotient M ?_⟩
   rw [lamps_solvable M h]
   exact fun B _ => Finite.of_injective (fun b : B => (b : (⊥ : Subgroup Λ))) Subtype.val_injective
@@ -217,6 +217,7 @@ theorem middle_factor : Countable finitary ∧ LocallyFiniteGroup finitary ∧
       [MeasurableConstSMul (Wr Z (Wr finitary V)) X], Hyperfinite (Wr Z (Wr finitary V)) X :=
   ⟨finitary_countable,finitary_local,finitary_lamps,onto.comp onto,middle_embeds,
     fun _ _ _ _ _ => corollary31 (.wreath _ _ (Or.inl (Group.isSolvable_of_comm mul_comm))
-      (.wreath _ _ (Or.inr finitary_local) (.base _ Example.local_V)))⟩
+      (.wreath _ _ (Or.inr finitary_local)
+        (iteratedWreath_base _ (condA_hirsch _ Example.local_V.hirsch))))⟩
 
 end PolycyclicQuotients.Printed

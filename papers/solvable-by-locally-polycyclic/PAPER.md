@@ -10,7 +10,7 @@ The goal is truth, not credit.
 
 ## Abstract
 
-Weiss asked whether every Borel action of a countable amenable group is hyperfinite. This means that all orbits can be exhausted by finite classes in a Borel way. RayjunWang proved on 31 December 2026 that the answer is yes. We give a different proof for groups with a suitable chain of normal subgroups. It covers every countable group \(G\) with a solvable normal subgroup \(N\) such that each finitely generated subgroup of \(G/N\) is virtually polycyclic. Stabilizers are arbitrary, and no orbit is left out. In place of \(N\) we also allow a finite chain of normal subgroups in which every factor has finite conjugacy classes, or is locally finite and does not grow too fast. This covers iterated wreath products of solvable and locally finite groups over a locally virtually polycyclic group. For free actions it is enough that the finitely generated subgroups of the quotient are virtually solvable of finite Hirsch length. The proof builds on RayjunWang's earlier proof for solvable groups, which constructs the finite classes in stages and descends along the derived series. A locally polycyclic quotient need not have a finite derived series. We show that each of its finitely generated subgroups can be treated in a single step, by a finite rule in which the number of families depends on that subgroup alone. For kernels that are not abelian we show that the descent has to control only a few of the elements that fix a point. The proof also works for systems of records. Their equivalence relations can be larger than the orbit relation of the group, and we do not see how this part follows from the theorem for actions.
+Weiss asked whether every Borel action of a countable amenable group is hyperfinite. This means that all orbits can be exhausted by finite classes in a Borel way. RayjunWang proved on 31 December 2026 that the answer is yes. We give a different proof for groups with a suitable chain of normal subgroups. It covers every countable group \(G\) with a solvable normal subgroup \(N\) such that each finitely generated subgroup of \(G/N\) is virtually solvable of finite Hirsch length. For example, \(G/N\) can be locally polycyclic. Stabilizers are arbitrary, and no orbit is left out. In place of \(N\) we also allow a finite chain of normal subgroups in which every factor has finite conjugacy classes, or is locally finite and does not grow too fast. This covers iterated wreath products of solvable and locally finite groups over such quotients. The proof builds on RayjunWang's earlier proof for solvable groups, which constructs the finite classes in stages and descends along the derived series. The quotient \(G/N\) need not have a finite derived series. We show that each of its finitely generated subgroups can be treated in a single step, by a finite rule in which the number of families depends on that subgroup alone. One rule works for all stabilizers. For kernels that are not abelian we show that the descent has to control only a few of the elements that fix a point. The proof also works for systems of records. Their equivalence relations can be larger than the orbit relation of the group, and we do not see how this part follows from the theorem for actions.
 
 ## 1. Introduction
 
@@ -18,11 +18,13 @@ An orbit of \(\mathbb Z^2\) looks like a grid. Cut it into squares of side \(2\)
 
 Let a countable group \(G\) act by Borel automorphisms on a standard Borel space \(X\), and let \(E_G\) be the orbit relation. The action is **hyperfinite** if \(E_G\) is the union of an increasing sequence of Borel equivalence relations on \(X\) with finite classes. Weiss asked whether every Borel action of a countable amenable group is hyperfinite [JK, Question 2.1]. The finite classes have to exhaust every orbit, and points may have nontrivial stabilizers. RayjunWang proved on 31 December 2026 that the answer is yes [W3]. Elek and Timár have extended his theorem to all uniformly Borel amenable graphs of bounded degree [ET]. So the two theorems below are special cases of [W3]. We prove them in a different way, by a descent through a chain of normal subgroups.
 
-A group is **polycyclic** if it has a finite subnormal series with cyclic factors, and **virtually polycyclic** if it has a polycyclic subgroup of finite index. A group is **locally virtually polycyclic** if each of its finitely generated subgroups is virtually polycyclic. Locally nilpotent groups and locally finite groups have this property.
+The **rational rank** of an abelian group is the largest number \(d\) of elements \(x_1,\ldots,x_d\) for which \(x_1^{m_1}\cdots x_d^{m_d}=1\) with integers \(m_i\) holds only if all \(m_i\) are \(0\). We say that a group \(H\) is of **finite Hirsch length** if it has normal subgroups \(H\ge M_0\ge M_1\ge\cdots\ge M_m=1\) such that \(H/M_0\) is finite and every factor \(M_i/M_{i+1}\) is abelian of finite rational rank. These are the virtually solvable groups of finite Hirsch length. A group is **locally of finite Hirsch length** if each of its finitely generated subgroups is of finite Hirsch length.
 
-**Theorem 1.** Let \(G\) be a countable group with a solvable normal subgroup \(N\) such that \(G/N\) is locally virtually polycyclic. Then every Borel action of \(G\) is hyperfinite.
+**Theorem 1.** Let \(G\) be a countable group with a solvable normal subgroup \(N\) such that \(G/N\) is locally of finite Hirsch length. Then every Borel action of \(G\) is hyperfinite.
 
-Some cases were known before [W3]. For \(N=G\) the group is solvable, and the theorem is due to RayjunWang [W]. For \(N=1\) it is contained in [H], which allows all groups whose finitely generated subgroups are virtually solvable of finite Hirsch length, and in [S, Corollary D]. The latter also covers the case that \(N\) is abelian and periodic, or solvable of finite exponent. Earlier results treat polycyclic groups and groups that are locally of polynomial growth [CJMST, Corollaries 1.9 and 1.12], and locally nilpotent groups [SS]. For free actions of locally polycyclic groups see [CJMST, Corollary 1.11]. Chen, Dogon, Naryshkin and Seward have announced that all free actions of solvable groups of finite asymptotic dimension are hyperfinite [CDNS]. Section 2 gives a group that Theorem 1 covers and none of these earlier theorems does.
+The title of this paper names a special case. A group is **polycyclic** if it has a finite subnormal series with cyclic factors, and **virtually polycyclic** if it has a polycyclic subgroup of finite index. A group is **locally virtually polycyclic** if each of its finitely generated subgroups is virtually polycyclic. Locally nilpotent groups and locally finite groups have this property. Every virtually polycyclic group \(H\) is of finite Hirsch length. To see this, take a polycyclic normal subgroup \(M\) of finite index. Its derived subgroups are normal in \(H\), and they reach \(1\). All subgroups of a polycyclic group are polycyclic, because we can intersect them with the series, and so they are finitely generated. Hence the factors of the derived series of \(M\) are finitely generated abelian groups, and these have finite rational rank. The groups \(\mathbb Z[1/2]\rtimes\mathbb Z\) and \(\mathbb Z/2\wr\mathbb Z\) are of finite Hirsch length too, but they are not virtually polycyclic.
+
+Some cases of Theorem 1 were known before [W3]. For \(N=G\) the group is solvable, and the theorem is due to RayjunWang [W]. For \(N=1\) it is the theorem in [H], and [S, Corollary D] contains many of these cases. The latter also covers the case that \(G/N\) is locally virtually polycyclic and \(N\) is abelian and periodic, or solvable of finite exponent. Earlier results treat polycyclic groups and groups that are locally of polynomial growth [CJMST, Corollaries 1.9 and 1.12], and locally nilpotent groups [SS]. For free actions of locally polycyclic groups see [CJMST, Corollary 1.11]. Chen, Dogon, Naryshkin and Seward have announced that all free actions of solvable groups of finite asymptotic dimension are hyperfinite [CDNS]. Section 2 gives a group that Theorem 1 covers and none of these earlier theorems does.
 
 The second theorem allows more general factors below the quotient. An **FC-group** is a group in which every conjugacy class is finite. Abelian groups and direct sums of finite groups are examples. A group is **locally finite** if its finitely generated subgroups are finite. Put \(E_0(a)=a\) and \(E_{k+1}(a)=2^{E_k(a)}\), and let \(\log^*a\) be the least \(k\) with \(a\le E_k(1)\).
 
@@ -34,38 +36,38 @@ Let \(L\) be a locally finite normal subgroup of a group \(G\). A **slow series*
 
 This is condition (1) of [LF]. It holds if \(L_{\xi+1}/L_\xi\) is an FC-group [LF, Section 1]. It also holds if \(|D_iL_\xi/L_\xi|\le E_k(i)\) for a fixed \(k\) and all \(i\), because then \(\log^*|D_iL_\xi/L_\xi|\le k+\log^*i\).
 
-The **rational rank** of an abelian group is the largest number \(d\) of elements \(x_1,\ldots,x_d\) for which \(x_1^{m_1}\cdots x_d^{m_d}=1\) with integers \(m_i\) holds only if all \(m_i\) are \(0\). We say that a group \(H\) is of **finite Hirsch length** if it has normal subgroups \(H\ge M_0\ge M_1\ge\cdots\ge M_n=1\) such that \(H/M_0\) is finite and every factor \(M_i/M_{i+1}\) is abelian of finite rational rank. These are the virtually solvable groups of finite Hirsch length. Virtually polycyclic groups belong to them (Section 5.3), and so do the groups \(\mathbb Z[1/2]\rtimes\mathbb Z\) and \(\mathbb Z/2\wr\mathbb Z\), which are not virtually polycyclic.
-
 **Theorem 2.** Let \(G\) be a countable group with normal subgroups \(G\ge N_0\ge N_1\ge\cdots\ge N_n=1\). Suppose that
 
-- **(a)** \(G/N_0\) is locally virtually polycyclic,
+- **(a)** every finitely generated subgroup \(H\) of \(G/N_0\) has normal subgroups \(H\ge M_0\ge M_1\ge\cdots\ge M_m=1\) such that \(H/M_0\) is finite and every factor \(M_i/M_{i+1}\) is abelian of finite rational rank, or locally finite with a slow series in \(H/M_{i+1}\),
 - **(b)** for \(0\le j<n\) the group \(N_j/N_{j+1}\) is an FC-group, or it is locally finite and has a slow series in \(G/N_{j+1}\).
 
-Then every Borel action of \(G\) is hyperfinite. For free Borel actions it is enough, in place of (a), that every finitely generated subgroup of \(G/N_0\) is of finite Hirsch length.
+Then every Borel action of \(G\) is hyperfinite.
 
-Theorem 1 is the case in which \(N_0,N_1,\ldots\) are the derived subgroups of \(N\). Some other cases of Theorem 2 were also known before [W3]. For \(N_0=G\) it follows from [W2]. Now let \(n=1\), and let \(N_0\) be locally finite. [LF, Theorems 1 and 2] treats quotients \(G/N_0\) that are locally virtually nilpotent. If the series with the two terms \(1\) and \(N_0\) is slow, then [S, Corollary D] gives the result for all quotients as in (a).
+Condition (a) holds if \(G/N_0\) is locally of finite Hirsch length. So Theorem 1 is the case in which \(N_0,N_1,\ldots\) are the derived subgroups of \(N\). Some other cases of Theorem 2 were also known before [W3]. For \(N_0=G\) it follows from [W2]. For \(N_0=1\) it contains the theorem in [H] and the first statement of [S, Corollary D]. Now let \(n=1\), and let \(N_0\) be locally finite. [LF, Theorems 1 and 2] treats quotients \(G/N_0\) that are locally virtually nilpotent. If the series with the two terms \(1\) and \(N_0\) is slow, then [S, Corollary D] gives the result for all quotients that are locally virtually polycyclic.
 
-In (b) the two kinds of factors can follow each other in any order. So the theorem covers many wreath products. We write \(A\wr H\) for the group \(A^{(H)}\rtimes H\), where \(A^{(H)}\) is the direct sum of copies of \(A\) indexed by \(H\), and \(H\) shifts the index. Let \(Q\) be a countable locally virtually polycyclic group, and let \(A_1,\ldots,A_m\) be countable groups, each of them solvable or locally finite. Then every Borel action of
+In (b) the two kinds of factors can follow each other in any order. So the theorem covers many wreath products. We write \(A\wr H\) for the group \(A^{(H)}\rtimes H\), where \(A^{(H)}\) is the direct sum of copies of \(A\) indexed by \(H\), and \(H\) shifts the index. Let \(Q\) be a countable group whose finitely generated subgroups have normal subgroups as in (a), and let \(A_1,\ldots,A_m\) be countable groups, each of them solvable or locally finite. Then every Borel action of
 
 \[
      A_1\wr\big(A_2\wr(\cdots\wr(A_m\wr Q)\cdots)\big)
 \]
 
-is hyperfinite (Corollary 31). If all groups \(A_i\) are solvable, this follows from Theorem 1. If all of them are locally finite, it is contained in [S, Corollary D]. Section 2.3 looks at a mixed case, in which \(A_1=\mathbb Z\) and \(A_2\) consists of the permutations of \(\mathbb N\) that move only finitely many numbers.
+is hyperfinite (Corollary 31). If \(Q\) is locally of finite Hirsch length and all groups \(A_i\) are solvable, this follows from Theorem 1. If \(Q\) is locally virtually polycyclic and all of them are locally finite, it is contained in [S, Corollary D]. Section 2.3 looks at a mixed case, in which \(A_1=\mathbb Z\) and \(A_2\) consists of the permutations of \(\mathbb N\) that move only finitely many numbers.
 
 **More than actions.** The proof works with *systems of records* (Section 6). Such a system has an equivalence relation \(E\) that contains the orbit relation of a group \(\Gamma\) and may be larger. Theorem 30 says that \(E\) is exhausted by increasing Borel equivalence relations of bounded cost if \(\Gamma\) has a chain as in Theorem 2. For the records of an action this gives Theorem 2. In general the definition does not provide an action of an amenable group whose orbit relation is \(E\). So we do not see how Theorem 30 could follow from [W3].
 
+**Two proofs.** The proof in [W3] does not use normal subgroups. According to its guide, it builds finite partitions of many sizes, and for infinitely many of them a given point is far from the boundary of its piece. The partitions come from finite sets that are almost invariant under right translations, a random rule and a Borel version of the local lemma. Our proof follows the structure of the group. By Corollary 15 it gives an explicit number of families for every stage.
+
 **The idea.** [W] constructs the finite classes in stages. A stage provides finitely many families of disjoint Borel cells which cover the space. Within each family, any two points that are joined by one of finitely many prescribed moves lie in the same cell. A counting argument turns such families into increasing equivalence relations. It has to know the number of families at each stage one stage ahead, before the moves of that stage are prescribed. To find the cells, [W] descends along the derived series of the group. So every stage takes the same number of steps, which is the derived length.
 
-A locally polycyclic group is a union of polycyclic groups \(Q_0\le Q_1\le\cdots\), and their derived lengths may grow. So we do not take the quotient \(G/N\) apart. Stage \(i\) treats \(Q_i\) in a single step. This is possible because the number of families that this step needs depends on \(Q_i\) only, and not on the prescribed moves (Theorem 12). From there the descent passes through the finitely many factors below \(N\).
+The quotient \(G/N\) in Theorem 1 is a union of finitely generated groups \(Q_0\le Q_1\le\cdots\), and the length of their series may grow. So we do not take the quotient apart. Stage \(i\) treats \(Q_i\) in a single step. This is possible because the number of families that this step needs depends on \(Q_i\) only, and not on the prescribed moves (Theorem 12). From there the descent passes through the finitely many factors below \(N\).
 
-To prove Theorem 12 we first fix a stabilizer. In this case the argument of [W] leads through a series of \(Q_i\) with abelian factors, and the ranks of the factors bound the number of families. The resulting rule still works for all stabilizers that agree with the given one on a finite set. We show how to merge two such rules without new families. Since a polycyclic group has no infinite increasing chain of subgroups, finitely many merges lead to one rule for all stabilizers.
+For Theorem 12 we look for finite rules of the following kind. Let a group act on a set whose points have finitely many colors. A rule covers the set by a fixed number of parts and assigns to each point of a part a center nearby. If two points of one part differ by a prescribed move, then their centers have the same color. For a finite group we can take as center a point of the orbit with the least color. To pass from a quotient of \(Q_i\) to the next group in its series, we use the kernel of this step twice. The first use finds centers for the moves in the kernel and leaves a problem for the quotient. When this is solved, the surroundings of two centers \(c\) and \(c'\) may still look different. But those of \(c'\) look like those of \(ec\), where \(e\) belongs to a finite subset \(E\) of the kernel that we know in advance. The second use of the kernel, for the group generated by \(E\), removes this difference. Each use costs new parts, and the rank of the kernel bounds their number. The argument does not mention stabilizers. So the rule works for all of them.
 
 In Theorem 2 the kernels of the steps below \(N_0\) need not be abelian. The proof in [W] needs two properties of a kernel, and we call normal subgroups with these properties tractable (Section 4). For locally finite groups we obtain them from the colorings in [LF]. We also have to change the end of the descent, where the finite classes have to respect the elements that fix a point. If the kernels are abelian, one can bound the cost at which each of these elements returns to the point, with one bound for many points [W]. In general we get such a bound only for one element in each coset of the kernel. We show that this is enough. In the last step we do not use the whole group of elements that fix a point, but a subgroup with finitely many generators of bounded cost (Section 9.3).
 
-**What we quote.** We use two theorems of [W] as they stand, Theorem 6 about finitely generated abelian groups and Theorem 20 about records. We state them in full, and [W] contains Lean proofs of both. All other steps are proved here. Our proofs in Sections 4.3, 5.1, 6, 8 and 9 follow [W]. The new parts are the charts for polycyclic groups in Sections 5.2 and 5.3, the kernels in Sections 4.4 and 4.5, Section 7, a descent that starts with a different group at each stage, and its last step.
+**What we quote.** We use two theorems of [W] as they stand, Theorem 6 about finitely generated abelian groups and Theorem 20 about records. We state them in full, and [W] contains Lean proofs of both. All other steps are proved here. Our proofs in Sections 4.3, 5.1, 6, 8 and 9 follow [W]. The new parts are the kernels in Sections 4.4 and 4.5, the common centers in Section 5.2, Section 7, a descent that starts with a different group at each stage, and its last step. We do not use [W3].
 
-**Formal verification.** The accompanying [Lean proofs](lean/README.md) cover Theorems 1 and 2, all numbered results including the two quoted ones, and the examples in Section 2. They use the arguments given here. For the parts that follow [W] they include its Lean files, adapted to more general kernels. Lean checks the formal statements and proofs. It does not read this text, and the comparisons with the literature in Section 2 are outside its scope.
+**Formal verification.** The accompanying [Lean proofs](lean/README.md) cover Theorems 1 and 2, all numbered results including the two quoted ones, and the examples in Sections 2 and 5.2. They use the arguments given here. For the parts that follow [W] they include its Lean files, adapted to more general kernels. Lean checks the formal statements and proofs. It does not read this text, and the comparisons with the literature are outside its scope.
 
 ## 2. Groups outside the earlier results
 
@@ -115,7 +117,7 @@ Let \(G=\mathbb Z\wr V=\mathbb Z^{(V)}\rtimes V\).
 2. \(G\) is torsion-free.
 3. No subgroup of finite index in \(G\) is solvable.
 4. Let \(G'\) be a subgroup of finite index in \(G\). Let \(1=H_0\le H_1\le\cdots\le H_\theta=G'\) be normal subgroups of \(G'\), indexed by the ordinals up to \(\theta\), with \(H_\eta=\bigcup_{\alpha<\eta}H_\alpha\) for limit ordinals \(\eta\). Then some factor \(H_{\alpha+1}/H_\alpha\) is neither abelian nor periodic.
-5. \(G\) contains \(\mathbb Z\wr\mathbb Z\) and is not locally virtually polycyclic.
+5. \(G\) contains \(\mathbb Z\wr\mathbb Z\) and is not locally of finite Hirsch length.
 6. If \(M\) is a solvable normal subgroup of \(G\), then \(G/M\) is not locally virtually nilpotent.
 
 **Proof.**
@@ -128,7 +130,7 @@ Let \(G=\mathbb Z\wr V=\mathbb Z^{(V)}\rtimes V\).
 
 4. Suppose that every factor is abelian or periodic. Let \(V'\) be the image of \(G'\) in \(V\). We show by induction that every \(H_\alpha\) has a trivial image. This is clear for \(\alpha=0\) and at limits. If it holds for \(\alpha\), then the image of \(H_{\alpha+1}\) is a quotient of \(H_{\alpha+1}/H_\alpha\) and normal in \(V'\). It is trivial, by Lemma 3 if it is abelian, and because \(V\) is torsion-free if it is periodic. So \(V'=1\), a contradiction.
 
-5. Let \(1\ne u\in V\). Then \(u\) has infinite order, and \(\mathbb Z^{(\langle u\rangle)}\rtimes\langle u\rangle\) is a copy of \(\mathbb Z\wr\mathbb Z\). It is generated by two elements, but its subgroup \(\mathbb Z^{(\langle u\rangle)}\) is not finitely generated. All subgroups of a virtually polycyclic group are finitely generated.
+5. Let \(1\ne u\in V\). Then \(u\) has infinite order, and \(\mathbb Z^{(\langle u\rangle)}\rtimes\langle u\rangle\) is a copy of \(\mathbb Z\wr\mathbb Z\). It is generated by two elements. Suppose that it has normal subgroups \(M_0\ge\cdots\ge M_m=1\) as in the definition of finite Hirsch length. We intersect them with the abelian group \(B=\mathbb Z^{(\langle u\rangle)}\). Then \(B/(B\cap M_0)\) is finite, and \((B\cap M_i)/(B\cap M_{i+1})\) embeds into \(M_i/M_{i+1}\). So the rational rank of \(B\) is at most the sum of the ranks of the factors \(M_i/M_{i+1}\). But \(B\) is a free abelian group of infinite rank.
 
 6. The image of \(M\) in \(V\) is solvable and normal, hence trivial. So \(V\) is a quotient of \(G/M\). If \(G/M\) were locally virtually nilpotent, then so would be \(V\). \(\square\)
 
@@ -152,7 +154,7 @@ Let \(A_5\) be the alternating group of degree \(5\), let \(G=\mathbb Z\wr V\) a
 
 1. Theorem 2 applies to \(\Lambda\) with \(N_0=A_5^{(G)}\rtimes\mathbb Z^{(V)}\), \(N_1=A_5^{(G)}\) and \(N_2=1\).
 2. \(\Lambda\) maps onto \(V\). So statements 3 and 4 of Proposition 4 hold for \(\Lambda\) as well.
-3. If \(M\) is a locally finite normal subgroup of \(\Lambda\), then \(\Lambda/M\) is not locally virtually polycyclic.
+3. If \(M\) is a locally finite normal subgroup of \(\Lambda\), then \(\Lambda/M\) is not locally of finite Hirsch length.
 4. The only solvable normal subgroup of \(\Lambda\) is the trivial one. Hence Theorem 1 does not apply to \(\Lambda\).
 
 **Proof.**
@@ -161,7 +163,7 @@ Let \(A_5\) be the alternating group of degree \(5\), let \(G=\mathbb Z\wr V\) a
 
 2. The proofs of statements 3 and 4 of Proposition 4 use only that the group maps onto \(V\).
 
-3. The image of \(M\) in \(G\) is locally finite, hence trivial, because \(G\) is torsion-free. So \(\Lambda/M\) maps onto \(G\). If \(\Lambda/M\) were locally virtually polycyclic, then so would be \(G\), against Proposition 4.
+3. The image of \(M\) in \(G\) is locally finite, hence trivial, because \(G\) is torsion-free. So \(\Lambda/M\) maps onto \(G\). Quotients of a group of finite Hirsch length are of finite Hirsch length, because we can take the images of the groups \(M_i\) in the definition. So if \(\Lambda/M\) were locally of finite Hirsch length, then so would be \(G\), against Proposition 4.
 
 4. Let \(M\) be a solvable normal subgroup. For \(g\in G\) the projection of \(M\cap A_5^{(G)}\) to the coordinate \(g\) is a solvable normal subgroup of \(A_5\). It is trivial, because \(A_5\) is simple and not abelian. So \(M\cap A_5^{(G)}=1\). Both groups are normal, so \(M\) commutes with \(A_5^{(G)}\). An element \((a,g)\) of \(\Lambda\) with \(g\ne1\) moves the coordinates and does not commute with \(A_5^{(G)}\). So \(g=1\) for all \((a,g)\in M\). Hence \(M\subset A_5^{(G)}\), and \(M=1\). The last claim follows from statement 3 with \(M=1\). \(\square\)
 
@@ -175,7 +177,7 @@ In \(\Lambda\) the locally finite factor \(A_5^{(G)}\) is an FC-group and stands
 
 Let \(Q\) be a countable group. A **name** on \(Q\) with \(q\) values is a map \(z:Q\to\{0,\ldots,q-1\}\). The group \(Q\) acts on names by \((gz)(v)=z(vg)\). Let \(T\subset Q\) be finite with \(1\in T=T^{-1}\), and let \(L\le K\) be subgroups of \(Q\). A name \(z\) is **valid** for the pair \((L,K)\) and \(T\) if it is constant on every coset \(vL\), and if \(z(tv)\ne z(v)\) for all \(t\in T\) and \(v\in Q\) with \(tvK\neq vK\). We say that it is valid for \(K\) and \(T\) if it is valid for \((K,K)\) and \(T\).
 
-**Names of points.** Let \(Q\) act on a set \(Y\), and let \(f:Y\to\{0,\ldots,q-1\}\) be a coloring. The name of a point \(y\in Y\) is the map \(z_y(v)=f(vy)\). So \(z_{gy}=gz_y\). The coloring **detects** \(T\) if \(f(ty)\ne f(y)\) for all \(t\in T\) and \(y\in Y\) with \(ty\ne y\). In this case \(z_y\) is valid for the stabilizer of \(y\) and \(T\). Every name that is valid for a single subgroup arises in this way. If \(z\) is valid for \(K\) and \(T\), take \(Y=Q/K\) with the coloring \(vK\mapsto z(v)\). It detects \(T\), and \(z\) is the name of the point \(K\), whose stabilizer is \(K\).
+**Names of points.** Let \(Q\) act on a set \(Y\), and let \(f:Y\to\{0,\ldots,q-1\}\) be a coloring. The name of a point \(y\in Y\) is the map \(z_y(v)=f(vy)\). So \(z_{gy}=gz_y\). If \(f(ty)\ne f(y)\) for all \(t\in T\) and \(y\in Y\) with \(ty\ne y\), then \(z_y\) is valid for the stabilizer of \(y\) and \(T\).
 
 We need pairs because of the last step of the construction. There we build a name for a point \(x\), and \(K\) is the group of all elements that return to \(x\). We cannot make the name constant on the cosets of \(K\). But it is constant on the cosets of a subgroup \(L\) that is generated by finitely many returns, and it still distinguishes the cosets of \(K\).
 
@@ -202,7 +204,7 @@ Let \(z\in D_{ij}\) be the name of a point \(y\). We call \(r_{ij}(z)\,y\) the c
 
 To see this, put \(v=r_{ij}(z)\) and \(w=r_{ij}(gz)g\). Then \(wv^{-1}\in T\) and \(z(v)=z(w)\), hence \(vK=wK\). If \(K\) is the stabilizer of \(y\), this means that \(y\) and \(gy\) have the same center. So a chart gives finitely many sets of points and assigns to the points in each set a center nearby. Two points in the same set that differ by one of the moves have the same center.
 
-**Changes of a chart.** We use some simple changes. We can make \(\mathcal M\) smaller and \(T\) larger. If several types have the same moves, we can join them into one type with the union of their representatives, and we can add empty sets \(D_{ij}\). Finally let \(H\le Q\), and let a chart for names on \(H\) be given. It gives a chart in \(H\) for names on \(Q\). We restrict names to \(H\), so the new sets are \(\{z:z|_H\in D_{ij}\}\) with the maps \(z\mapsto r_{ij}(z|_H)\). If \(z\) is valid for \((L,K)\) and \(T\subset H\), then \(z|_H\) is valid for \((L\cap H,K\cap H)\) and \(T\). So the new chart serves \((L,K)\) if the old one serves \((L\cap H,K\cap H)\).
+**Charts in a subgroup.** Let \(H\le Q\), and let a chart for names on \(H\) be given. It gives a chart in \(H\) for names on \(Q\). We restrict names to \(H\), so the new sets are \(\{z:z|_H\in D_{ij}\}\) with the maps \(z\mapsto r_{ij}(z|_H)\). If \(z\) is valid for \((L,K)\) and \(T\subset H\), then \(z|_H\) is valid for \((L\cap H,K\cap H)\) and \(T\). So the new chart serves \((L,K)\) if the old one serves \((L\cap H,K\cap H)\).
 
 ## 4. Tractable normal subgroups
 
@@ -385,13 +387,13 @@ For the second bound note that \(7+2(3z+1)\le z^2\le2^z\). Hence there are at mo
 
 **Proof.** Let \(H=N/N'\) and let \(N''\) be the preimage of \([H,H]\). It is normal in \(G\), and \(N/N''\cong H/[H,H]\) is abelian. The group \([H,H]\) inherits finite classes from \(H\). It is locally finite by a theorem of B. H. Neumann [N]. Indeed, finitely many elements of \([H,H]\) lie in \([P,P]\) for a finitely generated \(P\le H\). The centralizer in \(P\) of each generator has finite index, so the center \(Z\) of \(P\) has finite index. The commutator of \(g,h\in P\) depends only on \(gZ\) and \(hZ\). So \(P\) has finitely many commutators, and \([P,P]\) is finite by a theorem of Schur. The series with the two terms \(1\) and \([H,H]\) is slow by [LF, Section 1], because \([H,H]\) is an FC-group. \(\square\)
 
-## 5. Charts for polycyclic groups
+## 5. Charts for the quotient
 
-In this section we prove the following theorem.
+In this section we prove the following theorem. It gives the charts for the group \(G/N_0\) in Theorem 2.
 
-**Theorem 12.** Let \(H\) be a virtually polycyclic subgroup of a countable group \(Q\). There is a number \(k(H)\) such that for every finite set \(P\subset H\) there is a chart in \(H\) for names on \(Q\) with one type, \(k(H)\) indices and the moves \(P\) that serves all subgroups of \(Q\).
+**Theorem 12.** Let \(Q\) be a countable group, and let \(H\) be a subgroup of \(Q\) that has normal subgroups as in condition (a) of Theorem 2. There is a number \(k(H)\) such that for every finite set \(P\subset H\) there is a chart in \(H\) for names on \(Q\) with one type, \(k(H)\) indices and the moves \(P\) that serves all pairs \(L\le K\) of subgroups of \(Q\).
 
-The number \(k(H)\) is fixed before the moves, and one chart serves all stabilizers. The construction in Section 9 needs exactly this. By the last remark in Section 3.2 it is enough to consider names on \(H\). First we construct charts for one subgroup \(K\) at a time, with a number of indices that depends on \(H\) only. Then we merge such charts.
+The number \(k(H)\) is fixed before the moves, and one chart serves all pairs. Sections 7 and 9 need exactly this. In Section 5.1 we carry a given chart through a kernel. We use this for the kernels below \(N_0\) in Section 9. In Section 5.2 we use a kernel twice. If the numbers \(k(D)\) in (K1) are bounded for this kernel, then we get charts that serve all pairs.
 
 ### 5.1. A chart through a kernel
 
@@ -403,34 +405,34 @@ Let \(\pi:\Delta\to Q\) be a surjective homomorphism of countable groups with a 
 
 Then \(\Sigma_m\Sigma_{m'}\subset\Sigma_{m'+2m}\) by (4). A subset of \(\Delta\) is **bounded over \(A\)** if it lies in some \(\Sigma_m\). Finite sets are bounded over \(A\). Subsets, finite unions and products of sets that are bounded over \(A\) are bounded over \(A\) as well, and their images in \(Q\) are finite.
 
-**Lemma 13.** Let a chart for names on \(Q\) be given, with \(c_i\) indices, moves \(P_i\) and representatives \(R_i\) for the types \(i\in I\). There is a finite set \(C\subset Q\), and for every \(m\ge0\) there are a finitely generated subgroup \(D\le A\) and a number \(b\), with the following property. Let \(P'_i\subset\Sigma_m\cap\pi^{-1}(P_i)\) for \(i\in I\) and \(P'_*\subset\Delta\) be finite sets. Then there is a chart for names on \(\Delta\) with the types in \(I\) and one more type \(*\) such that
-
-1. it has \(c_i\) indices and the moves \(P'_i\) for \(i\in I\), and \(k(D)\) indices and the moves \(P'_*\) for the type \(*\), with \(k(D)\) as in (K1),
-2. its representatives \(R'_i\) for \(i\in I\) satisfy \(\pi(R'_i)\subset R_i\) and \(R_i'^{-1}R'_i\subset\Sigma_b\),
-3. it serves all pairs of subgroups \(L\le K\le\Delta\) such that the given chart serves \(\pi(K)\), and such that the following holds: if \(v,w\in C\) and \(v^{-1}w\in\pi(K)\), then \(\pi(h)=v^{-1}w\) for some \(h\in L\) with \(|h|\le m\).
-
-**Proof.** *Choices before the moves.* Let \(B=B^{-1}\subset Q\) be a finite set that contains \(1\), the tests of the given chart and all sets \(R_iP_iR_i^{-1}\). The chart gives sets \(D_{ij}\) of names with \(|B|+1\) values, maps \(r_{ij}\) and a window. Let \(U\) be the union of the window and all \(R_i\), and put \(U'=U\cup\bigcup_iUP_i\) and \(C=U'\cup BU'\).
-
-For \(w\in Q\) let \(\sigma(w)\) be an element of least length in \(\pi^{-1}(w)\). Then \(|\sigma(vw)|\le|\sigma(v)|+|\sigma(w)|\). Let \(\beta\) and \(\gamma\) be the largest values of \(|\sigma|\) on \(B\) and on \(C\). Let \(m\) be given. Apply (K2) to \(S=\sigma(B)\cup\sigma(B)^{-1}\), with \(|B|\) and \(m+3\beta+2\gamma\) in the roles of \(b\) and \(c\). It gives numbers \(p\) and \(r\). Write \(\rho\) for the number \(\rho(|B|,p)\). Let \(W\) be the set of all products \(uw\), where \(w\in C\) and \(u\) is a product of at most \(\rho\) elements of \(B\), and let \(t=\beta\rho+\beta+\gamma\). Then \(|\sigma(w)|\le t\) for \(w\in W\), and
+**Choices for a kernel.** We prepare the use of (K1) and (K2). Let \(B=B^{-1}\subset Q\) and \(C\subset Q\) be finite sets with \(1\in B\), and let \(m\ge0\). For \(w\in Q\) let \(\sigma(w)\) be an element of least length in \(\pi^{-1}(w)\). Then \(|\sigma(vw)|\le|\sigma(v)|+|\sigma(w)|\). Let \(\beta\) and \(\gamma\) be the largest values of \(|\sigma|\) on \(B\) and on \(C\). Apply (K2) to \(S=\sigma(B)\cup\sigma(B)^{-1}\), with \(|B|\) and \(m+3\beta+2\gamma\) in the roles of \(b\) and \(c\). It gives numbers \(p\) and \(r\). Write \(\rho\) for the number \(\rho(|B|,p)\). Let \(W\) be the set of all products \(uw\), where \(w\in C\) and \(u\) is a product of at most \(\rho\) elements of \(B\), and let \(t=\beta\rho+\beta+\gamma\). Then \(|\sigma(w)|\le t\) for \(w\in W\), and
 
 \[
       m+2t+\beta\ \le\ (m+3\beta+2\gamma)(\rho+1)\ \le\ r .
 \]
 
-Let \(D=A_r\) and \(d=k(D)\). By (4) and the bound for \(r\) we have:
+Let \(D=A_r\). By (4) and the bound for \(r\) we have:
 
 - **(a)** If \(g\in\Sigma_m\), \(v,w\in W\) and \(v\,\pi(g)=w\), then \(\sigma(v)\,g\,\sigma(w)^{-1}\in D\).
 - **(b)** If \(s\in B\) and \(w,sw\in W\), then \(\sigma(sw)\sigma(w)^{-1}\sigma(s)^{-1}\in D\).
 
 For (a) write \(g=af\) with \(a\in A_m\) and \(|f|\le m\). Then \(\sigma(v)a\sigma(v)^{-1}\in A_{m+2t}\), and \(\sigma(v)f\sigma(w)^{-1}\) is an element of \(A\) of length at most \(m+2t\). The element in (b) lies in \(A\) and has length at most \(2t+\beta\).
 
-*Choices before the names.* Let \(P'_i\) and \(P'_*\) be given. Let \(P''\) be the set of all elements of \(D\) that have the form \(\sigma(v)g\sigma(w)^{-1}\) with \(v,w\in W\), where \(g\in\bigcup_{i\in I}P'_i\) or \(|g|\le m\). Let \(S''\) be the set of all \(\sigma(v)g\sigma(w)^{-1}\) with \(v,w\in W\) and \(g\in P'_*\). For these sets (K1) gives finite sets \(\Omega\subset D\) and \(\Omega'\subset A\). By (b) there is a finite set \(M\subset D\) that contains \(a^{-1}\) and \(a\,\sigma(sw)\sigma(w)^{-1}\sigma(s)^{-1}\) for all \(a\in\Omega\), \(s\in B\) and \(w,sw\in W\). Hence
+Now let \(\Omega\subset D\) be finite. By (b) there is a finite set \(M\subset D\) that contains \(a^{-1}\) and \(a\,\sigma(sw)\sigma(w)^{-1}\sigma(s)^{-1}\) for all \(a\in\Omega\), \(s\in B\) and \(w,sw\in W\). Hence
 
 \[
       c\,\sigma(sw)\,\big(a\,\sigma(w)\big)^{-1}\in MSM\qquad(a,c\in\Omega,\ s\in B,\ w,sw\in W). \tag{9}
 \]
 
-Let \(E\subset A\) be the finite set that (K2) gives for \(M\). The new representatives are \(R'_i=\Omega\,\sigma(R_i)\) for \(i\in I\) and \(R'_*=\Omega'\sigma(W)\). They satisfy statement 2 with \(b=t+2(r+2t)\), because \(R_i'^{-1}R'_i\subset\sigma(R_i)^{-1}D\,\sigma(R_i)\subset\Sigma_t\Sigma_r\Sigma_t\). As tests of the new chart we take a finite set \(T'=T'^{-1}\) that contains \(1\) and \(MSME^{-1}\).
+**Lemma 13.** Let a chart for names on \(Q\) be given, with \(c_i\) indices, moves \(P_i\) and representatives \(R_i\) for the types \(i\in I\). There is a finite set \(C\subset Q\), and for every \(m\ge0\) there are a finitely generated subgroup \(D\le A\) and a number \(b\), with the following property. Let \(P'_i\subset\Sigma_m\cap\pi^{-1}(P_i)\) for \(i\in I\) and \(P'_*\subset\Delta\) be finite sets. Then there is a chart for names on \(\Delta\) with the types in \(I\) and one more type \(*\) such that
+
+1. it has \(c_i\) indices and the moves \(P'_i\) for \(i\in I\), and \(k(D)\) indices and the moves \(P'_*\) for the type \(*\), with \(k(D)\) as in (K1),
+2. its representatives \(R'_i\) for \(i\in I\) satisfy \(\pi(R'_i)\subset R_i\) and \(R_i'^{-1}R'_i\subset\Sigma_b\),
+3. it serves all pairs of subgroups \(L\le K\le\Delta\) such that the given chart serves \(\pi(K)\), and such that the following holds: if \(v,w\in C\) and \(v^{-1}w\in\pi(K)\), then \(\pi(h)=v^{-1}w\) for some \(h\in L\) with \(|h|\le m\).
+
+**Proof.** *Choices before the moves.* Let \(B=B^{-1}\subset Q\) be a finite set that contains \(1\), the tests of the given chart and all sets \(R_iP_iR_i^{-1}\). The chart gives sets \(D_{ij}\) of names with \(|B|+1\) values, maps \(r_{ij}\) and a window. Let \(U\) be the union of the window and all \(R_i\), and put \(U'=U\cup\bigcup_iUP_i\) and \(C=U'\cup BU'\). For a given \(m\) we make the choices above for \(B\), \(C\) and \(m\). Let \(d=k(D)\).
+
+*Choices before the names.* Let \(P'_i\) and \(P'_*\) be given. Let \(P''\) be the set of all elements of \(D\) that have the form \(\sigma(v)g\sigma(w)^{-1}\) with \(v,w\in W\), where \(g\in\bigcup_{i\in I}P'_i\) or \(|g|\le m\). Let \(S''\) be the set of all \(\sigma(v)g\sigma(w)^{-1}\) with \(v,w\in W\) and \(g\in P'_*\). For these sets (K1) gives finite sets \(\Omega\subset D\) and \(\Omega'\subset A\). Take \(M\) as in (9) for this set \(\Omega\), and let \(E\subset A\) be the finite set that (K2) gives for \(M\). The new representatives are \(R'_i=\Omega\,\sigma(R_i)\) for \(i\in I\) and \(R'_*=\Omega'\sigma(W)\). They satisfy statement 2 with \(b=t+2(r+2t)\), because \(R_i'^{-1}R'_i\subset\sigma(R_i)^{-1}D\,\sigma(R_i)\subset\Sigma_t\Sigma_r\Sigma_t\). As tests of the new chart we take a finite set \(T'=T'^{-1}\) that contains \(1\) and \(MSME^{-1}\).
 
 *Names on \(\Delta\).* From now on \(z\) stands for a name on \(\Delta\) with \(q\) values, where \(q>|T'|\). Let \(f(z)=z(1)\). Then (K2) for \(V=\{1\}\) gives a coloring \(\chi\) of these names with at most \(p\) colors. Apply (K1) to the map \(f'(z)=(\chi(z),z(1))\). It gives a map \(r\) from names to \(\Omega\), sets \(X_1,\ldots,X_d\) of names and maps \(r_j:X_j\to\Omega'\). All maps below are computed from \(f\), and this gives the window in (C1).
 
@@ -453,77 +455,83 @@ So \(\pi(g)z^*\in D_{ij}\) and \(r_{ij}(\pi(g)z^*)=w\). The given chart serves \
 
 *(C2) for the type \(*\).* Let \(z\) be any name, and let \(g\in P'_*\) with \(z,gz\in D'_{*j}\). Let \(w\) and \(w'\) be the elements of \(W\) chosen for \(z\) and \(gz\). The element \(\sigma(w')g\sigma(w)^{-1}\in S''\) maps \(\sigma(w)z\) to \(\sigma(w')gz\), and both names lie in \(X_j\). So (K1) gives \(z(r'_{*j}(z))=z(r'_{*j}(gz)g)\), which is (2). \(\square\)
 
-### 5.2. Charts for one subgroup
+### 5.2. Common centers for all maps
 
-**Proposition 14.** Let \(H\) be a countable group with normal subgroups \(H\ge M_0\ge M_1\ge\cdots\ge M_n=1\) such that \(H/M_0\) is finite and \(M_i/M_{i+1}\) is abelian of finite rational rank \(d_i\) for \(0\le i<n\). Put
+The properties (K1) and (K2) do not mention stabilizers. They hold for every map from a set with an action to a finite set. We now look for centers that have the same generality.
 
-\[
-      c(H)=1+\sum_{i=0}^{n-1}(d_i+1)\,2^{d_i} .
-\]
-
-For every subgroup \(K\) of \(H\) and every finite set \(P\subset H\) there is a chart for names on \(H\) with one type, \(c(H)\) indices and the moves \(P\) that serves \(K\).
-
-**Proof.** We show by induction on \(i\) that the statement holds for the group \(H/M_i\), its subgroups and the number \(1+\sum_{l<i}(d_l+1)2^{d_l}\). For \(i=n\) this is the claim.
-
-*The finite group \(H/M_0\).* Let \(T=\{1\}\), let the whole group be the set of representatives, and let the only set \(D_1\) consist of all names. Lemma 8 for the action of the group on the names and for \(f(z)=z(1)\) gives a map \(r\) with \(z(r(z))=(gz)(r(gz))=z(r(gz)g)\) for all \(z\) and \(g\). This is (2).
-
-*From \(H/M_i\) to \(H/M_{i+1}\).* Let \(\Delta=H/M_{i+1}\), and let \(\pi:\Delta\to H/M_i\) be the projection. Its kernel \(A=M_i/M_{i+1}\) is abelian, hence tractable by Proposition 7. Let \(K\le\Delta\) and a finite set \(P\subset\Delta\) be given. By induction there is a chart for names on \(H/M_i\) with the moves \(\pi(P)\) that serves \(\pi(K)\). Lemma 13 gives a finite set \(C\). For all \(v,w\in C\) with \(v^{-1}w\in\pi(K)\) choose an \(h\in K\) with \(\pi(h)=v^{-1}w\). Let \(m\) be so large that \(|h|\le m\) for all these \(h\) and \(|g|\le m\) for all \(g\in P\). The lemma for this \(m\), with the moves \(P\) for both types, gives a chart that serves \(K\). The second type has \(k(D)\) indices for a finitely generated \(D\le A\). The rational rank of \(D\) is at most \(d_i\), so \(k(D)\le(d_i+1)2^{d_i}\) by Theorem 6. We join the two types and add empty sets. \(\square\)
-
-For \(K=1\) and the last remark in Section 3.2 we get the following. If a subgroup \(H\) of a countable group \(Q\) is of finite Hirsch length, then for every finite \(P\subset H\) there is a chart in \(H\) for names on \(Q\) with one type, \(c(H)\) indices and the moves \(P\) that serves all \(K\le Q\) with \(K\cap H=1\). This is enough for free actions.
-
-### 5.3. Charts for all subgroups
-
-Let \(H\) be a countable group. A **rule** on \(H\) with \(k\) indices, the moves \(P\) and the tests \(T\) is given by the same data as a chart with one type: a finite set \(R\subset H\) of representatives and for every \(q>|T|\) sets \(D_1,\ldots,D_k\) of names with \(q\) values and maps \(r_j:D_j\to R\) that have a window. The sets need not contain all names. But if \(K\) is any subgroup of \(H\), if \(z\) is valid for \(K\) and \(T\), and if \(g\in P\) and \(z,gz\in D_j\), then
+Let \(H\) be a countable group and \(k\ge1\). We say that **\(k\) sets suffice** for \(H\) if for every finite set \(P\subset H\) there is a finite set \(R\subset H\) with the following property. Let \(H\) act on a set \(X\), and let \(f\) map \(X\) to a finite set. Then there are sets \(X_1,\ldots,X_k\) that cover \(X\) and maps \(r_j:X_j\to R\), all computed from \(f\), such that
 
 \[
-     r_j(z)^{-1}\,r_j(gz)\,g\in K .
+     f(r_j(x)\,x)=f(r_j(gx)\,gx)\qquad\text{if }g\in P\text{ and }x,gx\in X_j. \tag{10}
 \]
 
-The rule **covers** a subgroup \(K\) if every name that is valid for \(K\) and \(T\) lies in one of the sets \(D_j\).
+We call \(r_j(x)\,x\) the center of \(x\) in \(X_j\). So \(f\) has the same value at the centers of \(x\) and \(gx\). The number \(k\) is fixed before \(P\), and \(R\) is fixed before \(X\) and \(f\).
 
-By Section 3.1 we can also say this with points. Let \(H\) act on a set \(Y\), and let the coloring \(f:Y\to\{0,\ldots,q-1\}\) detect \(T\). Let \(Y_j\) be the set of all \(y\in Y\) with \(z_y\in D_j\), and let \(c_j(y)=r_j(z_y)\,y\) be the center of \(y\in Y_j\). Then the condition above says that for all such \(Y\) and \(f\)
+*One set suffices for a finite group \(H\).* Take \(X_1=X\), \(R=H\) and the map from Lemma 8.
+
+*One set does not suffice for \(\mathbb Z\).* Let \(\mathbb Z\) act on itself by translations, let \(P=\{1\}\), and let \(f(x)=1\) for \(x\ge0\) and \(f(x)=0\) for \(x<0\). With one set the value of \(f\) at the center would be the same for all \(x\). But far to the right all centers are positive, and far to the left they are negative.
+
+**Proposition 14.** Let \(\pi:\Delta\to Q\) be a surjective homomorphism of countable groups with a tractable kernel \(A\). Let \(b\) be a number such that \(k(D)\le b\) for all finitely generated \(D\le A\). If \(k\) sets suffice for \(Q\), then \(k+2b\) sets suffice for \(\Delta\).
+
+**Proof.** *Choices before \(X\) and \(f\).* Let \(P\subset\Delta\) be finite. Let \(R\subset Q\) be the finite set that belongs to the moves \(\pi(P)\), and let \(B=B^{-1}\subset Q\) be a finite set that contains \(1\) and \(R\,\pi(P)R^{-1}\). We use the property of \(Q\) for the set of all names on \(Q\) with \(|B|+1\) values and for \(f(z)=z(1)\). It gives sets \(D_1,\ldots,D_k\) of names, which cover all names, and maps \(r_j:D_j\to R\). There is a finite set \(U\subset Q\) such that the values \(z(u)\), \(u\in U\), determine which sets \(D_j\) contain \(z\) and determine the elements \(r_j(z)\). Since \((gz)(v)=z(vg)\), condition (10) says that
 
 \[
-     g\in P,\quad y\in Y_j,\quad gy\in Y_j\quad\Longrightarrow\quad c_j(y)=c_j(gy). \tag{10}
+     z\big(r_j(z)\big)=z\big(r_j(gz)\,g\big)\qquad\text{if }g\in\pi(P)\text{ and }z,gz\in D_j.
 \]
 
-**Lemma 15.** Let a chart for names on \(H\) with one type, \(k\) indices and the moves \(P\) be given that serves \(K\). There are a finite set \(F\subset H\) and a rule with \(k\) indices and the moves \(P\) that covers every subgroup \(K'\) with \(K'\cap F=K\cap F\).
+This is equation (2), but here it holds for all names and not only for valid ones. Put \(C=(R\cup U)\cup(R\cup U)\pi(P)\), and let \(m\) be a number with \(|g|\le m\) for all \(g\in P\). We make the choices of Section 5.1 for \(B\), \(C\) and \(m\).
 
-**Proof.** Let \(R\) be the set of representatives of the chart. By Section 3.2 we may assume that its set \(T\) of tests contains \(RPR^{-1}\). Take its sets \(D_j\) and maps \(r_j\) for names with \(|T|+1\) values, and let \(W\) be the window. Put
+*The first grid.* Apply (K1) to \(D\). As moves in \(D\) we take all elements of \(D\) of the form \(\sigma(v)g\sigma(w)^{-1}\) with \(|g|\le m\) and \(v,w\in W\). In the role of \(S\) we take the set of all \(\sigma(v)g\sigma(w)^{-1}\) with \(g\in P\) and \(v,w\in W\). This gives finite sets \(\Omega\subset D\) and \(\Omega'\subset A\). Take \(M\) as in (9) for this set \(\Omega\), and let \(E\subset A\) be the finite set that (K2) gives for \(M\).
+
+*The second grid.* Let \(D'\le A\) be the group generated by \(E\), and let \(T=(E\cup\{1\})\,\Omega\,\sigma(R)\). Apply (K1) to \(D'\), with the moves \(E\) in \(D'\) and with \(TPT^{-1}\) in the role of \(S\). This gives finite sets \(\Omega_2\subset D'\) and \(\Omega_2'\subset A\).
+
+The finite set for \(\Delta\) and \(P\) is \(\Omega_2\,\Omega\,\sigma(R)\cup\Omega'\sigma(W)\cup\Omega_2'T\).
+
+*Choices for \(X\) and \(f\).* Let \(\Delta\) act on \(X\), and let \(f\) map \(X\) to a finite set. For \(f\) the second grid gives a map \(r^2:X\to\Omega_2\), sets \(X^2_i\) and maps \(r^2_i:X^2_i\to\Omega_2'\) for \(1\le i\le k(D')\). There is a finite set \(O\subset\Delta\) such that the values \(f(ox)\), \(o\in O\), determine \(r^2(x)\). Put \(V=\{1\}\cup O\cup\Omega_2\). Then (K2) for \(f\) and \(V\) gives a coloring \(\chi\) of \(X\) with at most \(p\) colors. Let
 
 \[
-     U=W\cup R,\qquad U'=U\cup UP,\qquad C=U'\cup TU',\qquad F=C^{-1}C .
+     F(x)=\big(\chi(x),\,(f(vx))_{v\in V}\big).
 \]
 
-*Names with \(|T|+1\) values.* Let \(K'\cap F=K\cap F\), let \(z\) be a name with \(|T|+1\) values that is valid for \(K'\) and \(T\), and let \(g\in P\) with \(z,gz\in D_j\). We show that \(r_j(z)^{-1}r_j(gz)g\in K'\). If \(v,w\in C\), then \(vK=wK\) if and only if \(vK'=wK'\). So \(z\) satisfies the two assumptions for the extension of names in Section 3.1, for \(K\) and \(B=T\). Hence there is a name \(z^*\) that is valid for \(K\) and \(T\) and agrees with \(z\) on \(U'\). For \(u\in U\) we get \((gz^*)(u)=z^*(ug)=z(ug)=(gz)(u)\). Since \(U\) contains the window, \(z^*\) and \(gz^*\) lie in \(D_j\), with \(r_j(z^*)=r_j(z)\) and \(r_j(gz^*)=r_j(gz)\). The chart serves \(K\), and \(RPR^{-1}\subset T\). So the element \(r_j(z)^{-1}r_j(gz)g\) lies in \(K\) by Section 3.2. It also lies in \(F\), because \(R\) and \(RP\) are subsets of \(C\). So it lies in \(K'\).
+For \(F\) the first grid gives a map \(r^1:X\to\Omega\), sets \(X^1_i\) and maps \(r^1_i:X^1_i\to\Omega'\) for \(1\le i\le k(D)\). All these sets and maps are computed from \(f\), and so is everything below.
 
-*More values.* Let \(T'=T'^{-1}\) be a finite set that contains \(1\), \(T\) and \(F\), and let \(q>|T'|\). By Section 4.1 there is a greedy coloring \(c\) of the names with \(q\) values, with the colors \(0,\ldots,|T|\) and computed from \(z\mapsto z(1)\), such that \(c(sz)\ne c(z)\) whenever \(s\in T\) and \(z(s)\ne z(1)\). For a name \(z\) with \(q\) values let \(\bar z\) be the name \(v\mapsto c(vz)\) with \(|T|+1\) values. Then \(\overline{gz}=g\bar z\). If \(z\) is valid for \(K'\) and \(T'\), then \(\bar z\) is valid for \(K'\) and \(T\). Indeed, if \(vK'=wK'\), then \(vz=wz\). If \(s\in T\) and \(svK'\ne vK'\), then \((vz)(s)=z(sv)\ne z(v)=(vz)(1)\), and \(\bar z(sv)\ne\bar z(v)\).
+Call \(x\) **clear** if no point \(\sigma(w)x\) with \(w\in W\) lies in one of the sets \(X^1_i\). For \(w\in Q\) let \(h_x(w)=r^1(\sigma(w)x)\,\sigma(w)\) and \(o_x(w)=F(h_x(w)x)\), and let \(\chi_x(w)=\chi(h_x(w)x)\) be the first component of \(o_x(w)\). Let \(\bar x\) be the name on \(Q\) with \(|B|+1\) values that we get from the coloring \(\chi_x\) of \(Q\) by the rule in (3), where \(Q\) acts on itself by left multiplication. So \(\chi_x(sw)\ne\chi_x(w)\) implies \(\bar x(sw)\ne\bar x(w)\) for \(s\in B\). For \(w\in C\) the value \(\bar x(w)\) depends only on the values \(\chi_x(uw)\) for products \(u\) of at most \(\rho\) elements of \(B\), and then \(uw\in W\).
 
-*The rule.* Let \(D'_j\) consist of all names \(z\) with \(q\) values such that \(\bar z\in D_j\), and such that for \(h\in F\) we have \(z(h)=z(1)\) if and only if \(h\in K\). Put \(r'_j(z)=r_j(\bar z)\). All this depends on the values of \(z\) on a finite set. Let \(z\) be valid for \(K'\) and \(T'\). Since \(F\subset T'\), an element \(h\in F\) satisfies \(z(h)=z(1)\) if and only if \(h\in K'\). So if \(z\) lies in some \(D'_j\), then \(K'\cap F=K\cap F\), and the condition for \(z\) follows from the first part for \(\bar z\). Conversely let \(K'\cap F=K\cap F\). Then \(z\) lies in some \(D'_j\), because \(\bar z\) lies in some \(D_j\). \(\square\)
+- **(c)** *Let \(x\) and \(gx\) be clear, where \(g\in P\). If \(v\) and \(v\pi(g)\) lie in \(W\), then \(o_x(v\pi(g))=o_{gx}(v)\). If they lie in \(C\), then also \(\bar x(v\pi(g))=\overline{gx}(v)\).* By (a) the element \(\sigma(v)g\sigma(v\pi(g))^{-1}\) is one of the moves of the first grid. It maps \(\sigma(v\pi(g))x\) to \(\sigma(v)gx\), and neither point lies in a set \(X^1_i\). So (K1) gives the first claim. For the second claim we use the first one for \(uv\) in place of \(v\), where \(u\) is a product of at most \(\rho\) elements of \(B\), and compare the first components.
 
-**Lemma 16.** Let \(P=P^{-1}\subset H\) be finite. Let a rule with \(k\) indices, the moves \(P\) and the representatives \(R_1\) be given, and a second rule with \(k\) indices and the moves \(P\cup PR_1^{-1}R_1P\). Then there is a rule with \(k\) indices and the moves \(P\) that covers every subgroup that one of the two rules covers.
+*The sets.* We define three kinds of sets with their centers.
 
-**Proof.** Let \(T_1\) and \(T_2\) be the tests of the two rules, and let \(R_2\) be the representatives of the second one. Let \(T=T^{-1}\) be a finite set that contains \(1\), \(T_1\), \(T_2\) and \(R_1R_1^{-1}R_1R_1^{-1}\). Let \(q>|T|\), and let \(H\) act on \(Y\) with a coloring \(f\) with \(q\) values that detects \(T\). We write \(Y^1_j\), \(r^1_j\), \(c^1_j\) and \(Y^2_j\), \(r^2_j\), \(c^2_j\) for the sets, maps and centers of the two rules.
+- For \(1\le j\le k\) let \(x\) be clear with \(\bar x\in D_j\). Let \(w=r_j(\bar x)\) and \(c(x)=h_x(w)\,x\). We put \(x\) into \(X_j\) if no point \(t\,c(x)\) with \(t\in E\cup\{1\}\) lies in a set \(X^2_i\). The center of \(x\) is \(r^2(c(x))\,c(x)\).
+- For \(1\le i\le k(D)\) the set \(X'_i\) consists of all \(x\) such that \(\sigma(w)x\in X^1_i\) for some \(w\in W\). We take the first such \(w\) in a fixed order of \(W\). The center of \(x\) is \(r^1_i(\sigma(w)x)\,\sigma(w)x\).
+- For \(1\le i\le k(D')\) the set \(X''_i\) consists of all \(x\) such that \(tx\in X^2_i\) for some \(t\in T\). We take the first such \(t\) in a fixed order of \(T\). The center of \(x\) is \(r^2_i(tx)\,tx\).
 
-Put \(Y_j=Y^1_j\cup Y^2_j\), and define \(c_j\) on \(Y_j\) as follows. For \(y\in Y^2_j\) let \(c_j(y)=c^2_j(y)\). For \(y\in Y^1_j\setminus Y^2_j\) look for \(p\in P\) and \(w\in Y^1_j\) with
+These sets cover \(X\). If \(x\) is not clear, it lies in some \(X'_i\). If \(x\) is clear, then \(\bar x\) lies in some \(D_j\). If \(x\notin X_j\), then \(t\,c(x)\in X^2_i\) for some \(t\in E\cup\{1\}\) and some \(i\). Since \(t\,h_x(w)\in T\), the point \(x\) lies in \(X''_i\). The number of sets is \(k+k(D)+k(D')\le k+2b\), and we can add empty sets.
+
+*Condition (10) for \(X'_i\) and \(X''_i\).* Let \(x,gx\in X'_i\) with \(g\in P\), and let \(w\) and \(w'\) be the chosen elements for \(x\) and \(gx\). Then \(\sigma(w')g\sigma(w)^{-1}\) maps \(\sigma(w)x\) to \(\sigma(w')gx\), and both points lie in \(X^1_i\). So by (K1) the map \(F\) has the same value at both centers. Since \(1\in V\), the same holds for \(f\). For \(X''_i\) let \(t\) and \(t'\) be the chosen elements. Then \(t'gt^{-1}\in TPT^{-1}\) maps \(tx\) to \(t'gx\), and (K1) gives the claim for \(f\).
+
+*Condition (10) for \(X_j\).* Let \(x,gx\in X_j\) with \(g\in P\). Put \(w=r_j(\bar x)\), \(w'=r_j(\overline{gx})\), \(c_1=c(x)\) and \(c_2=c(gx)\). For \(u\in U\) both \(u\) and \(u\pi(g)\) lie in \(C\), so (c) gives
 
 \[
-     c^1_j(w)=c^1_j(y),\qquad pw\in Y^2_j . \tag{11}
+     (\pi(g)\bar x)(u)=\bar x(u\pi(g))=\overline{gx}(u).
 \]
 
-If there are any, let \(c_j(y)=c^2_j(pw)\). Otherwise let \(c_j(y)=c^1_j(y)\).
+Hence \(\pi(g)\bar x\in D_j\) and \(r_j(\pi(g)\bar x)=w'\). By the property of \(Q\) we have \(\bar x(w)=\bar x(w'\pi(g))\). The element \(s=w'\pi(g)w^{-1}\) lies in \(B\), and \(sw=w'\pi(g)\). So \(\chi_x(w)=\chi_x(sw)\). This means that \(\chi\) has the same color at \(c_1=h_x(w)x\) and at \(y=h_x(sw)x\). By (9) we have \(y\in MSM\,c_1\). So (K2) gives an \(e\in E\) with \(f(vy)=f(vec_1)\) for all \(v\in V\). On the other hand \(o_x(sw)=o_{gx}(w')\) by (c), and this says that \(f(vy)=f(vc_2)\) for all \(v\in V\). Together,
 
-*The center \(c_j(y)\) does not depend on the choice of \(p\) and \(w\).* Let \(p'\) and \(w'\) be another choice. Since \(w\) and \(w'\) have the same first center, \(w'\in R_1^{-1}R_1w\). So \(p'w'\in PR_1^{-1}R_1P\,pw\), and \(c^2_j(pw)=c^2_j(p'w')\) by (10) for the second rule.
+\[
+     f(vc_2)=f(vec_1)\qquad(v\in V). \tag{11}
+\]
 
-*The centers satisfy (10) for the moves \(P\).* Let \(g\in P\) and \(y,gy\in Y_j\). If both points lie in \(Y^2_j\), we use (10) for the second rule. Suppose that \(y\notin Y^2_j\) and \(gy\in Y^2_j\). Then \(y\in Y^1_j\), and in (11) we can take \(p=g\) and \(w=y\). So \(c_j(y)=c^2_j(gy)=c_j(gy)\). If \(y\in Y^2_j\) and \(gy\notin Y^2_j\), we argue in the same way with \(g^{-1}\). Finally suppose that neither point lies in \(Y^2_j\). Then both lie in \(Y^1_j\), and \(c^1_j(y)=c^1_j(gy)\) by (10) for the first rule. The definition of \(c_j\) uses only this center, so \(c_j(y)=c_j(gy)\).
+Since \(O\subset V\), we get \(r^2(c_2)=r^2(ec_1)\). By the definition of \(X_j\) neither \(c_1\) nor \(ec_1\) lies in a set \(X^2_i\). Since \(e\) is one of the moves of the second grid, \(f\) has the same value at \(r^2(c_1)\,c_1\) and at \(r^2(ec_1)\,ec_1\). By (11) for \(v=r^2(c_2)\in\Omega_2\) the value at the second point is the one at \(r^2(c_2)\,c_2\). So \(f\) has the same value at the centers of \(x\) and \(gx\). \(\square\)
 
-*This is a rule.* In (11) we have \(w=sy\) with \(s=r^1_j(z_w)^{-1}r^1_j(z_y)\in R_1^{-1}R_1\). So there are only finitely many pairs \((p,s)\) to test, and we take the first one in a fixed order. The name of \(y\) shows which pairs satisfy (11). To see this for the equation, note that the two centers \(c^1_j(sy)\) and \(c^1_j(y)\) differ by the element \(r^1_j(sz_y)\,s\,r^1_j(z_y)^{-1}\) of \(T\). So they are equal if and only if \(f\) has the same value at both, that is, if \(z_y\) has the same value at \(r^1_j(sz_y)s\) and at \(r^1_j(z_y)\). Hence \(Y_j\) and \(c_j\) come from sets of names and from maps \(r_j\) that have a window, with representatives in \(R_2\cup R_2PR_1^{-1}R_1\cup R_1\). If one of the two rules covers the stabilizer of \(y\), then \(y\) lies in some \(Y_j\). \(\square\)
+**Corollary 15.** Let \(H\) be a countable group with normal subgroups \(H\ge M_0\ge\cdots\ge M_m=1\) as in condition (a) of Theorem 2. Put \(e_i=(d_i+1)2^{d_i}\) if \(M_i/M_{i+1}\) is abelian of rational rank \(d_i\), and \(e_i=0\) if it is locally finite with a slow series in \(H/M_{i+1}\). Then \(1+2\sum_{i<m}e_i\) sets suffice for \(H\).
 
-**Proof of Theorem 12.** A polycyclic group is finitely generated, and its subgroups are polycyclic, because we can intersect them with the series. So all subgroups of \(H\) are finitely generated, and there is no infinite strictly increasing chain of subgroups of \(H\). Moreover, \(H\) has a polycyclic normal subgroup \(M\) of finite index. The derived subgroups of \(M\) are normal in \(H\), they reach \(1\), and their factors are finitely generated abelian groups. So \(H\) is of finite Hirsch length. Let \(k=k(H)\) be the number \(c(H)\) of Proposition 14 for this chain.
+**Proof.** We show by induction on \(i\) that \(1+2\sum_{l<i}e_l\) sets suffice for \(H/M_i\). For \(i=m\) this is the claim. The group \(H/M_0\) is finite, and one set suffices for it. For the step we use Proposition 14 with \(\Delta=H/M_{i+1}\), \(Q=H/M_i\) and \(A=M_i/M_{i+1}\). If \(A\) is abelian of rational rank \(d_i\), then it is tractable by Proposition 7. The rational rank of a finitely generated \(D\le A\) is at most \(d_i\), so \(k(D)\le e_i\) by Theorem 6. In the other case \(A\) is tractable with \(k(D)=0\) for all \(D\), by Proposition 10 and its proof. \(\square\)
 
-We claim that for every subgroup \(K\) of \(H\) and every finite \(P\subset H\) there is a rule with \(k\) indices and the moves \(P\) that covers all subgroups \(K'\ge K\). Suppose that this is false. Since there are no infinite increasing chains, there is a \(K\) for which it is false, while it is true for all larger subgroups. Let \(P\) be given. We may assume that \(P=P^{-1}\). By Proposition 14 and Lemma 15 there are a finite set \(F\) and a rule with \(k\) indices and the moves \(P\) that covers all \(K'\) with \(K'\cap F=K\cap F\). Let \(f_1,\ldots,f_l\) be the elements of \(F\setminus K\), and let \(K_i>K\) be generated by \(K\) and \(f_i\). For \(K_i\) there are rules with \(k\) indices for all finite sets of moves, and they cover all \(K'\ge K_i\). By Lemma 16 we can merge our rule with such rules for \(K_1,\ldots,K_l\), one after the other. The moves of each rule are chosen after the merge before it. The result covers all \(K'\ge K\), because \(K'\cap F=K\cap F\) or \(K'\) contains some \(f_i\). This contradicts the choice of \(K\).
+**Lemma 16.** Let \(H\) be a subgroup of a countable group \(Q\) such that \(k\) sets suffice for \(H\). For every finite set \(P\subset H\) there is a chart in \(H\) for names on \(Q\) with one type, \(k\) indices, the moves \(P\) and the only test \(1\) that serves all pairs \(L\le K\) of subgroups of \(Q\).
 
-For \(K=1\) we get a rule that covers all subgroups. Put all names that lie in none of the sets \(D_j\) into \(D_1\), with the representative \(1\). Such a name is not valid for any subgroup, and if \(z\) is valid for \(K\), then \(gz\) is valid for \(gKg^{-1}\). So the condition on \(r_j(z)^{-1}r_j(gz)g\) still holds. It implies (2), because \(z\) is constant on the cosets of \(K\). Hence we have a chart that serves all subgroups of \(H\). \(\square\)
+**Proof.** For the names on \(H\) with a given number of values and for \(f(z)=z(1)\) the property of \(H\) gives sets \(D_j\) and maps \(r_j\) with a window. As in the proof of Proposition 14, condition (10) is equation (2). It holds for all names, whether they are valid or not. So these data are a chart for names on \(H\) that serves all pairs. The last remark in Section 3.2 gives a chart for names on \(Q\). \(\square\)
+
+**Proof of Theorem 12.** By Corollary 15 some number \(k(H)\) of sets suffices for \(H\), and Lemma 16 gives the charts. \(\square\)
 
 ## 6. Records, cells and division
 
@@ -609,7 +617,7 @@ A set \(P\subset X\) is **small** if there are Borel equivalence relations \(R_0
 
 4. If \(x\;R_p\;y\), then \(y=gx\) with \(|g|\le p\). So the classes of \(R_p\) are finite, and \(E\) is the union of these relations. \(\square\)
 
-Hence it is enough to prove that all systems of records over the groups in Theorems 1 and 2 are regular, or at least the records of their actions.
+Hence it is enough to prove that all systems of records over the groups in Theorems 1 and 2 are regular.
 
 ### 6.3. Transfer
 
@@ -696,54 +704,43 @@ Different numbers \(d<d'\) are not charged to the same \(i\). Suppose for exampl
 
 A pair in \(T_n\) is joined by a path of at most \(\ell_n\) steps, each of the form \(B_i\) with \(i\le n\) or \(c_i\) with \(i<n\). The number \(\ell_n\) depends on \(k_1,\ldots,k_{n+1}\) only. So the number of families at stage \(n+1\) has to be known when the families of stage \(n\) are built.
 
-## 7. Locally virtually polycyclic groups
+## 7. The case without kernels
 
-In this section all kernels are trivial. We combine Theorem 12 with Propositions 21 and 22. The difficulty is that Proposition 21 needs one bound for the comparisons \(x\approx_Ngx\) with \(g\in K_x\), while the cost of returning to \(x\) may be unbounded on \(X\).
+In this section we prove Theorem 30 for \(N_0=1\). We combine Theorem 12 with Propositions 21 and 22. Proposition 21 needs one bound for the comparisons \(x\approx_Ngx\) with \(g\in F\cap L\), but the cost of returning to \(x\) may be unbounded on \(X\). The charts in Theorem 12 avoid this difficulty. They serve all pairs of subgroups, so we can take \(L=1\) for every point \(x\).
 
-### 7.1. Returns
+### 7.1. One stage
 
-Let a system of records over \(\Gamma\) on \(X\) be given. For a subgroup \(H\le\Gamma\) let \(m_H(x)\) be the least \(m\) such that \(K_x\cap H\) is generated by the elements \(g\in H\) with \(J_m(x,g,x)\).
+Let a system of records over \(\Gamma\) on \(X\) be given.
 
-**Lemma 23.** Let \(H\) be a subgroup of \(\Gamma\) such that all subgroups of \(H\) are finitely generated.
+**Lemma 23.** Let \(H\) be a subgroup of \(\Gamma\) that has normal subgroups as in condition (a) of Theorem 2. Let \(k(H)\) be the number in Theorem 12, and let \(a\ge0\). There are \(2k(H)\) families on \(X\) that cover \(X\) and a number \(b\) with the following properties.
 
-1. The number \(m_H(x)\) exists for every \(x\).
-2. If \(J_p(x,h,y)\), then \(m_H(y)\le m_{h^{-1}Hh}(x)+2p\). For \(h\in H\) this says \(m_H(y)\le m_H(x)+2p\).
-3. For all \(m\) and all finite \(F\subset H\) there is a \(b\) such that \(J_b(x,g,x)\) whenever \(m_H(x)\le m\) and \(g\in F\cap K_x\).
-4. For all \(m\) and all \(H'\le H\) there is a \(b\) such that \(m_{H'}(x)\le b\) whenever \(m_H(x)\le m\).
+1. If \(x\) and \(y\) lie in the domain of one of the families and \(J_a(x,g,y)\) for some \(g\in H\), then \(x\) and \(y\) lie in one cell.
+2. If \(x\) and \(y\) lie in one cell, then \(J_b(x,g,y)\) for some \(g\in H\).
+
+**Proof.** Let \(P\) be the set of all \(g\in H\) with \(|g|\le a\). It is finite. By Theorem 12 there is a chart in \(H\) for names on \(\Gamma\) with one type, \(k(H)\) indices and the moves \(P\) that serves all pairs. Let \(R\subset H\) be its set of representatives. We apply Proposition 21 with \(Y=X\) and \(N=12^a\), and for every \(x\) we choose \(L=1\). The chart serves the pair \((1,K_x)\), and the condition \(x\approx_Ngx\) for \(g\in F\cap L\) is trivial. So we get \(2k(H)\) families that cover \(X\) and a number \(M\). If \(J_a(x,g,y)\) for some \(g\in H\), then \(x\sim y\), \(g\in P\) and \(y\approx_Ngx\). So statement 1 follows from statement 2 of the proposition. If \(x\) and \(y\) lie in one cell, then \(y\approx_Mgx\) for some \(g\in R^{-1}R\subset H\). Since \(R^{-1}R\) is finite, Lemma 17.4 gives statement 2 with one number \(b\). \(\square\)
+
+### 7.2. All stages
+
+Let \(\Gamma_n\) be the group generated by the elements of \(\Gamma\) of length at most \(n\). We use the relations in Section 6.5 for the home in which every \(H_n\) is the ambient relation. Let collections \(\mathcal F_0,\mathcal F_1,\ldots\) of families on \(X\) be given. We say that the cells of \(\mathcal F_n\) have **bounded cost** if there is a number \(b_n\) such that
+
+\[
+   c_n(x,y)\ \Longrightarrow\ J_{b_n}(x,g,y)\ \text{ for some } g\in\Gamma_n. \tag{15}
+\]
+
+**Lemma 24.** Let \(n\ge0\).
+
+1. If the cells of \(\mathcal F_i\) have bounded cost for all \(i<n\), then there is a number \(a\) such that \(T_n(x,y)\) implies \(J_a(x,g,y)\) for some \(g\in\Gamma_n\).
+2. If the cells of \(\mathcal F_n\) have bounded cost, then \(\mathcal F_n\) is controlled.
 
 **Proof.**
 
-1. The group \(K_x\cap H\) has a finite set of generators. Take the largest of their costs.
+1. A pair in \(T_n\) is joined by a path of at most \(\ell_n\) steps of the form \(B_i\) with \(i\le n\) or \(c_i\) with \(i<n\). Let \(b\) be the largest of the numbers \(n,b_0,\ldots,b_{n-1}\). Each step from \(x'\) to \(y'\) satisfies \(J_b(x',g,y')\) for some \(g\in\Gamma_n\), in the first case because \(J_i(x',g,y')\) implies \(|g|\le i\). By (12) we can take \(a=\ell_nb\).
 
-2. By (12), \(K_y=hK_xh^{-1}\). So conjugation by \(h\) maps \(K_x\cap h^{-1}Hh\) onto \(K_y\cap H\), and \(J_m(x,g,x)\) implies \(J_{m+2p}(y,hgh^{-1},y)\).
+2. By (12), \(J_p(x,\cdot,y)\) and \(c_n(y,z)\) imply \(J_{p+b_n}(x,\cdot,z)\). \(\square\)
 
-3. If \(m_H(x)\le m\), then \(K_x\cap H\) is generated by \(E=\{g\in H:J_m(x,g,x)\}\). All elements of \(E\) have length at most \(m\), so only finitely many sets \(E\) can occur. For each of them, and for each \(g\in F\) in the group that it generates, write \(g\) as a product of elements of \(E\) and their inverses. If there are \(l\) factors, then \(J_{lm}(x,g,x)\). Take the largest of these numbers \(lm\).
+**Proposition 25.** Let \(\Gamma\) be a countable group such that every finitely generated subgroup has normal subgroups as in condition (a) of Theorem 2. Then all systems of records over \(\Gamma\) are regular.
 
-4. For each of the sets \(E\) in part 3, the group \(\langle E\rangle\cap H'\) has a finite set of generators. Use the argument of part 3 for all these generators. \(\square\)
-
-### 7.2. Bands
-
-**Lemma 24.** Let \(T\) be a symmetric relation on \(X\), let \(h:X\to\mathbb N\) be a Borel map, and let \(u_0<u_1<\cdots\) be numbers such that \(T(x,y)\) and \(h(x)\le u_i\) imply \(h(y)\le u_{i+1}\). For each \(i\) let \(k\) families on the set \(\{h\le u_i\}\) be given that cover it and are separated for \(T\). Then there are \(2k\) families that cover \(X\) and are separated for \(T\). Each of their cells lies in a cell of a given family for some \(i\), and for every point \(x\) of the cell \(i\) is the least number with \(h(x)\le u_i\).
-
-**Proof.** Let \(b(x)\) be the least \(i\) with \(h(x)\le u_i\). If \(T(x,y)\), then \(b(x)\) and \(b(y)\) differ by at most \(1\). For \(e\in\{0,1\}\) and \(1\le j\le k\) take the points \(x\) such that \(b(x)-e\) is even and \(x\) is in the domain of the \(j\)-th family for \(i=b(x)\). Two of these points lie in one cell if they have the same \(b\) and lie in one cell of that family. Suppose that \(T(x,y)\) holds for two of them. Then \(b(x)\) and \(b(y)\) differ by at most \(1\) and have the same parity, so they are equal. Since the given families are separated, \(x\) and \(y\) lie in one cell. The definition uses countably many Borel conditions. \(\square\)
-
-### 7.3. Records over these groups
-
-**Proposition 25.** All systems of records over a countable locally virtually polycyclic group \(\Gamma\) are regular.
-
-**Proof.** We use Proposition 22 with the home in which every \(H_n\) is the ambient relation. Let \(\Gamma_n\) be generated by the elements of length at most \(n\). It is virtually polycyclic, so all its subgroups are finitely generated. Let \(k(\Gamma_n)\) be the number of Theorem 12 and put \(k_n=4k(\Gamma_n)\). Write \(m_n\) for the function \(m_{\Gamma_n}\) of Section 7.1. It is Borel, because \(\Gamma\) is countable.
-
-We construct collections \(\mathcal F_0,\mathcal F_1,\ldots\) of \(k_n\) families that cover \(X\) and are separated for the relations \(T_n\) in (13). For each \(n\) there will be a nondecreasing function \(\beta_n\) such that
-
-\[
-   c_n(x,y)\ \Longrightarrow\ J_b(x,g,y)\ \text{ for some } g\in\Gamma_n \text{ and } b=\beta_n(m_n(x)). \tag{15}
-\]
-
-Suppose that this is done below \(n\). Consider a step from \(x\) to \(y\) in a path that belongs to \(T_n\). It has a letter in \(\Gamma_n\). Its cost is at most \(n\), or by (15) at most \(\beta_i(m_i(x))\) for some \(i<n\). By Lemma 23.4, \(m_i(x)\) has a bound that depends on \(m_n(x)\) only. So the same holds for the cost of the step. By Lemma 23.2, the step changes \(m_n\) by at most twice its cost. The path has at most \(\ell_n\) steps. So there are nondecreasing functions \(\varepsilon\) and \(\delta\) such that \(T_n(x,y)\) implies \(m_n(y)\le\varepsilon(m_n(x))\), and also \(J_c(x,g,y)\) for some \(g\in\Gamma_n\) and \(c=\delta(m_n(x))\).
-
-Choose \(u_0<u_1<\cdots\) with \(u_{i+1}\ge\varepsilon(u_i)\), and let \(Y_i=\{m_n\le u_i\}\). Let \(P\) be the finite set of all \(g\in\Gamma_n\) with \(|g|\le\delta(u_i)\). By Theorem 12 there is a chart in \(\Gamma_n\) for names on \(\Gamma\) with \(k(\Gamma_n)\) indices and the moves \(P\) that serves all subgroups of \(\Gamma\). Let \(F\subset\Gamma_n\) be the finite set in Proposition 21 for this chart. By Lemma 23.3 there is a \(b\) with \(J_b(x,g,x)\) for all \(x\in Y_i\) and \(g\in F\cap K_x\). Let \(N=12^a\) with \(a\ge\max(b,\delta(u_i))\). Proposition 21 with \(L=K_x\) gives \(2k(\Gamma_n)\) families that cover \(Y_i\). They are separated for \(T_n\), because a pair of points \(x,y\in Y_i\) in \(T_n\) satisfies \(y\approx_Ngx\) for some \(g\in P\). By part 3 of the proposition and Lemma 17.4, any two points \(x,y\) of a cell satisfy \(J_{b'}(x,g,y)\) for some \(g\in\Gamma_n\), with one bound \(b'\) for all these cells. Lemma 24 joins the families for all \(i\) into \(4k(\Gamma_n)=k_n\) families that cover \(X\) and are separated for \(T_n\). They satisfy (15).
-
-It remains to show that \(\mathcal F_n\) is controlled. Let \(J_p(x,h,y)\) and \(c_n(y,z)\). By Lemma 23.2, \(m_n(y)\le m_{h^{-1}\Gamma_nh}(x)+2p\). Since \(|h|\le p\), only finitely many \(h\) are possible. So \(m_n(y)\) has a bound that depends on \(x\) and \(p\) only, and (15) gives \(J_q(x,\cdot,z)\) with \(q\) depending on \(x\) and \(p\). By Proposition 22 with \(P=X\) the records are regular. \(\square\)
+**Proof.** The groups \(\Gamma_n\) are finitely generated. Let \(k(\Gamma_n)\) be the number in Theorem 12, and put \(k_n=2k(\Gamma_n)\). These numbers are known in advance. We construct the collections \(\mathcal F_0,\mathcal F_1,\ldots\) one after the other. The collection \(\mathcal F_n\) will consist of \(k_n\) families that cover \(X\) and are separated for the relation \(T_n\) in (13), and its cells will have bounded cost. Suppose that this is done below \(n\). Then \(T_n\) is defined, and Lemma 24 gives a number \(a\) for it. Lemma 23 for \(H=\Gamma_n\) and this \(a\) gives the families of \(\mathcal F_n\). They are separated for \(T_n\) by statement 1, and their cells have bounded cost by statement 2. By Lemma 24 all these collections are controlled. So the records are regular by Proposition 22 with \(P=X\). \(\square\)
 
 ## 8. One more normal subgroup: return tests
 
@@ -897,7 +894,7 @@ Let \(y\in C\cap V\). The relation \((x,1)\;R_m\;(y,1)\) gives a \(v\in Q\) with
 
 ## 9. Descent and merging
 
-In this section we pass from \(\Gamma/N_0\) to \(\Gamma\) through finitely many tractable kernels. The charts on \(\Gamma/N_0\) come from Section 5. Lemma 13 turns each of them into a chart for the next group and adds new families. Their number becomes known only after some of the moves have been chosen, and Proposition 22 does not allow this. So all stages of the construction make their passages at the same time, and afterwards the new families are removed again (Section 9.2). Each time the number of the remaining families doubles. So it is known in advance.
+In this section we pass from \(\Gamma/N_0\) to \(\Gamma\) through finitely many tractable kernels. The charts on \(\Gamma/N_0\) come from Section 5. Lemma 13 turns each of them into a chart for the next group and adds new families. Their number becomes known only after some of the moves have been chosen, and Proposition 22 does not allow this. Proposition 14 does not help, because the numbers \(k(D)\) need not be bounded for a kernel below \(N_0\). So all stages of the construction make their passages at the same time, and afterwards the new families are removed again (Section 9.2). Each time the number of the remaining families doubles. So it is known in advance.
 
 ### 9.1. Tasks
 
@@ -1082,7 +1079,7 @@ It follows that \(x\approx_{N'}gx\) for \(N'=\max(N,12^{au})\). So we can apply 
 
 **Proposition 29.** Suppose that for every finitely generated subgroup \(Q'\) of \(\Gamma/N_0\) there is a number \(c(Q')\) such that for every finite \(P\subset Q'\) there is a chart in \(Q'\) for names on \(\Gamma/N_0\) with one type, \(c(Q')\) indices and the moves \(P\) that serves \(\pi_0(K_x)\) for all \(x\in V\). Then \(V\) is small.
 
-By Theorem 12 the assumption holds if \(\Gamma/N_0\) is locally virtually polycyclic. By the remark after Proposition 14 it also holds if every finitely generated subgroup of \(\Gamma/N_0\) is of finite Hirsch length and \(K_x\le N_0\) for all \(x\in V\).
+By Theorem 12 the assumption holds if every finitely generated subgroup of \(\Gamma/N_0\) has normal subgroups as in condition (a) of Theorem 2.
 
 **Proof.** Let \(Q_i\) be generated by the images in \(\Gamma/N_0\) of the elements of \(\Gamma\) of length at most \(i\), and let \(\Gamma_i\) be the preimage of \(Q_i\). Let \(c_i=c(Q_i)\). The numbers \(k_i=2^{n+1}c_i\) are known in advance, and so are the numbers \(\ell_i\) at the end of Section 6.5. Apply Proposition 28 with \(l(i)=i+\ell_i\).
 
@@ -1094,19 +1091,17 @@ By Lemma 19.1 there is an \(E\)-invariant small Borel set \(P\) that contains al
 
 We first treat systems of records, by induction on the number of factors below \(N_0\). Then we apply the result to the records of an action.
 
-**Theorem 30.** Let \(\Gamma\) be a countable group with normal subgroups \(\Gamma\ge N_0\ge N_1\ge\cdots\ge N_n=1\). Suppose that \(\Gamma/N_0\) is locally virtually polycyclic, and that \(N_j/N_{j+1}\) is a tractable normal subgroup of \(\Gamma/N_{j+1}\) for \(0\le j<n\). Then all systems of records over \(\Gamma\) are regular.
+**Theorem 30.** Let \(\Gamma\) be a countable group with normal subgroups \(\Gamma\ge N_0\ge N_1\ge\cdots\ge N_n=1\). Suppose that every finitely generated subgroup of \(\Gamma/N_0\) has normal subgroups as in condition (a) of Theorem 2, and that \(N_j/N_{j+1}\) is a tractable normal subgroup of \(\Gamma/N_{j+1}\) for \(0\le j<n\). Then all systems of records over \(\Gamma\) are regular.
 
 **Proof.** We use induction on \(n\). For \(n=0\) the theorem is Proposition 25. Let \(n\ge1\) and \(A=N_{n-1}\). The groups \(N_j/A\), \(0\le j\le n-1\), form a chain in \(\Gamma/A\) with the same quotients and factors. So by induction all systems of records over \(\Gamma/A\) are regular.
 
 Let a system of records over \(\Gamma\) on \(X\) be given. We apply Proposition 26 to \(A\) and to the sets \(\pi_j^{-1}(u)\) for \(0\le j<n\) and \(u\in\Gamma/N_j\). These are countably many sets. They are invariant under conjugation by \(A\), because \(A\le N_j\). So \(X\) is the union of a small set and of countably many \(E\)-invariant Borel sets \(V\) with homes as in Proposition 26. Every such \(V\) satisfies (B), because \(u\in\pi_j(K_y)\) means that \(\pi_j^{-1}(u)\) meets \(K_y\). So \(V\) is small by Proposition 29, and the theorem follows from Lemma 19.2. \(\square\)
 
-**Proof of Theorem 2.** Suppose that \(G\) has subgroups as in (a) and (b). If a factor \(N_j/N_{j+1}\) is an FC-group, we insert the subgroup from Lemma 11. So we may assume that every factor is abelian, or locally finite with a slow series in \(G/N_{j+1}\). By Propositions 7 and 10 all factors are tractable. Let \(G\) act on a standard Borel space by Borel automorphisms. The records of Lemma 18 are regular by Theorem 30, and the action is hyperfinite by Lemma 19.4.
+**Proof of Theorem 2.** Suppose that \(G\) has subgroups as in (a) and (b). If a factor \(N_j/N_{j+1}\) is an FC-group, we insert the subgroup from Lemma 11. So we may assume that every factor is abelian, or locally finite with a slow series in \(G/N_{j+1}\). By Propositions 7 and 10 all factors are tractable. Let \(G\) act on a standard Borel space by Borel automorphisms. The records of Lemma 18 are regular by Theorem 30, and the action is hyperfinite by Lemma 19.4. \(\square\)
 
-*Free actions.* Now let the action be free. We assume (b), and instead of (a) that the finitely generated subgroups of \(G/N_0\) are of finite Hirsch length. As before we may assume that all factors are tractable. We may also assume that \(n\ge1\), since we can add \(1\) as a last term once more. For the records of Lemma 18 we have \(K_x=1\) for all \(x\). So (B) holds for \(V=X\) and the home in which every \(H_m\) is the ambient relation, with \(g=1\) and \(b=0\). By Proposition 29 and the remark after it the records are regular. \(\square\)
+**Proof of Theorem 1.** Let \(N_j\) be the \(j\)-th derived subgroup of \(N\). It is characteristic in \(N\), so it is normal in \(G\). Since \(N\) is solvable, \(N_n=1\) for some \(n\). The factors \(N_j/N_{j+1}\) are abelian, hence FC-groups. Groups of finite Hirsch length have normal subgroups as in (a). So Theorem 1 follows from Theorem 2. \(\square\)
 
-**Proof of Theorem 1.** Let \(N_j\) be the \(j\)-th derived subgroup of \(N\). It is characteristic in \(N\), so it is normal in \(G\). Since \(N\) is solvable, \(N_n=1\) for some \(n\). The factors \(N_j/N_{j+1}\) are abelian, hence FC-groups. So Theorem 1 follows from Theorem 2. \(\square\)
-
-**Corollary 31.** Let \(Q\) be a countable locally virtually polycyclic group, and let \(A_1,\ldots,A_m\) be countable groups, each of them solvable or locally finite. Then every Borel action of \(A_1\wr(A_2\wr(\cdots\wr(A_m\wr Q)\cdots))\) is hyperfinite.
+**Corollary 31.** Let \(Q\) be a countable group whose finitely generated subgroups have normal subgroups as in condition (a) of Theorem 2, and let \(A_1,\ldots,A_m\) be countable groups, each of them solvable or locally finite. Then every Borel action of \(A_1\wr(A_2\wr(\cdots\wr(A_m\wr Q)\cdots))\) is hyperfinite.
 
 **Proof.** We say that a countable group **has a chain** if it has normal subgroups as in Theorem 30. Borel actions of such a group are hyperfinite, by Lemma 18, Theorem 30 and Lemma 19.4. The group \(Q\) has a chain with \(n=0\).
 
@@ -1126,9 +1121,8 @@ The right side is at most \(E_k(i)\) for a fixed \(k\) and all \(i\). So the ser
 
 For actions [W3] settles all the cases below. They show how far our method reaches.
 
-- **Locally solvable groups in general.** The descent makes the same number \(n\) of passages at every stage, and \(n\) is the length of the chain below \(N_0\). Only the quotient \(G/N_0\) can absorb chains of growing length. It has to be locally virtually polycyclic, or locally of finite Hirsch length if the action is free.
+- **Locally solvable groups in general.** The descent makes the same number \(n\) of passages at every stage, and \(n\) is the length of the chain below \(N_0\). Only the quotient \(G/N_0\) can absorb chains of growing length. There the abelian factors need finite rational rank, because Corollary 15 needs a bound for the numbers \(k(D)\).
 - **Other factors below \(N_0\).** The proof uses only that the factors \(N_j/N_{j+1}\) are tractable. We have shown this for abelian groups and for locally finite groups with a slow series. For a locally finite group without a slow series (K1) still holds, but we do not know whether (K2) does.
-- **Quotients that are locally of finite Hirsch length, for all actions.** For \(N=1\) this case is known [H, S]. Our method uses in two places that all subgroups of the groups \(H\) in the quotient are finitely generated. One is the induction over subgroups in the proof of Theorem 12, the other is the number \(m_H\) in Section 7.1.
 - **Infinite chains below \(N_0\).** [W2] allows infinite ascending chains. We know only its statement, and we do not know whether its proof can be combined with Theorem 12.
 - **Groups without such chains**, for example Grigorchuk's group.
 

@@ -1,6 +1,6 @@
 import PolycyclicQuotients.Audit
-import PolycyclicQuotients.Bands
 import PolycyclicQuotients.Cells
+import PolycyclicQuotients.Centers
 import PolycyclicQuotients.Chains
 import PolycyclicQuotients.Charts
 import PolycyclicQuotients.Descent
@@ -16,19 +16,17 @@ import PolycyclicQuotients.Passage
 import PolycyclicQuotients.Pieces
 import PolycyclicQuotients.Polycyclic
 import PolycyclicQuotients.Returns
-import PolycyclicQuotients.Rules
-import PolycyclicQuotients.Single
 import PolycyclicQuotients.Terms
 import PolycyclicQuotients.Tests
 import PolycyclicQuotients.Window
 import PolycyclicQuotients.Words
 import PolycyclicQuotients.Wreath
+import PolycyclicQuotients.Printed.Centers
 import PolycyclicQuotients.Printed.Charts
 import PolycyclicQuotients.Printed.Examples
 import PolycyclicQuotients.Printed.Introduction
 import PolycyclicQuotients.Printed.Main
 import PolycyclicQuotients.Printed.Merging
-import PolycyclicQuotients.Printed.Polycyclic
 import PolycyclicQuotients.Printed.Quotient
 import PolycyclicQuotients.Printed.Records
 

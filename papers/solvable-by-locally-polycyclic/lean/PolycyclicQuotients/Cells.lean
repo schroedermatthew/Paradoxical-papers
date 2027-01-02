@@ -199,29 +199,6 @@ theorem cells {I : Type} [Finite I] {H : Subgroup Γ} {c : I → ℕ} {P R : I �
       ⟨l,t⟩ hg hx.2.2 hy.2.2⟩
   · exact fun i j x y t => ⟨_,Z.shift_mem W _ i _ t,(Z.move W _ i _ t).2⟩
 
-/-- Proposition 21 for a chart with one type that serves all subgroups, with the costs `J`. -/
-theorem cells_cost {H : Subgroup Γ} {k : ℕ} {P R T : Finset Γ}
-    (h : IsChart H (fun _ : Unit => k) (fun _ => P) (fun _ => R) (Set.diagonal _) T) :
-    ∃ S : Finset Γ, (∀ g ∈ S, g ∈ H) ∧
-      ∀ (Y : X → Prop) (m : ℕ), BM Y → (∀ x, Y x → ∀ g ∈ S, g ∈ D.K x → D.J m x g x) →
-      ∃ (F : Batch D.toAmbient (2*k)) (b : ℕ), (∀ x, F.dom x → Y x) ∧ (∀ x, Y x → F.dom x) ∧
-        F.Apart (fun x y => ∃ g ∈ P, D.J m x g y) ∧
-        ∀ j x y, F.atI j x y → ∃ g ∈ H, D.J b x g y := by
-  obtain ⟨S,hS,cell⟩ := cells D h
-  refine ⟨S,hS,fun Y m hY hm => ?_⟩
-  obtain ⟨W,N,sub,cov,sep,cost⟩ := cell Y (12^m) hY fun x hx => ⟨D.K x,le_rfl,rfl,fun g hg hk =>
-    (hm x hx g hg hk).front.2⟩
-  obtain ⟨b,hb⟩ := D.moves_bounded (R⁻¹*R) N
-  refine ⟨W (),b,sub (),fun x hx => ?_,fun j x y hx hy ⟨g,hg,t⟩ => ?_,fun j x y t => ?_⟩
-  · obtain ⟨⟨⟩,hj⟩ := cov x hx
-    exact hj
-  · exact sep () j x y hx hy t.front.1 ⟨g,hg,t.front.2⟩
-  · obtain ⟨g,hg,p⟩ := cost () j x y t
-    refine ⟨g,?_,hb hg ⟨((W ()).atI j).ambient t,p⟩⟩
-    obtain ⟨u,hu,v,hv,rfl⟩ := Finset.mem_mul.mp hg
-    obtain ⟨u,hu',rfl⟩ := Finset.mem_inv.mp hu
-    exact H.mul_mem (H.inv_mem (h.reps () u hu')) (h.reps () v hv)
-
 end Cells
 
 end PolycyclicQuotients

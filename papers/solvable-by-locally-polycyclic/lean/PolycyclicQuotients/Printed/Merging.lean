@@ -1,5 +1,5 @@
 import PolycyclicQuotients.Merging
-import PolycyclicQuotients.Printed.Polycyclic
+import PolycyclicQuotients.Printed.Centers
 import PolycyclicQuotients.Printed.Quotient
 
 /-! # Section 9: descent and merging
@@ -308,30 +308,15 @@ theorem ChartsFor.charts {N : ℕ → Subgroup Γ} [∀ j, (N j).Normal] {Q : Su
   exact ⟨R,T,ch.sub (by rintro _ ⟨x,hx,rfl⟩; exact hM x hx)⟩
 
 omit [MeasurableEq X] in
-/-- The remark after Proposition 29, for a locally virtually polycyclic group `Γ/N 0`. -/
-theorem charts_polycyclic (N : ℕ → Subgroup Γ) [∀ j, (N j).Normal] (loc : LocalPoly (Γ ⧸ N 0))
+/-- The remark after Proposition 29. By Theorem 12 these charts exist if condition (a) holds for
+`Γ/N 0`. -/
+theorem charts_condA (N : ℕ → Subgroup Γ) [∀ j, (N j).Normal] (a : CondA (Γ ⧸ N 0))
     (Q : Subgroup (Γ ⧸ N 0)) (fg : Group.FG Q) : ∃ c, ChartsFor D V N Q c := by
   have : Countable (Γ ⧸ N 0) := (QuotientGroup.mk'_surjective (N 0)).countable
-  obtain ⟨c,hc⟩ := theorem12 Q (loc Q fg)
+  obtain ⟨c,hc⟩ := theorem12 Q (a Q fg)
   refine ⟨c,fun P hP => ?_⟩
   obtain ⟨R,T,ch⟩ := hc P hP
-  exact ⟨R,T,_,fun _ _ => rfl,ch⟩
-
-omit [MeasurableEq X] in
-/-- The remark after Proposition 29, if the finitely generated subgroups of `Γ/N 0` are of finite
-Hirsch length and the groups `K_x` lie in `N 0`. -/
-theorem charts_hirsch (N : ℕ → Subgroup Γ) [∀ j, (N j).Normal] (loc : LocalHirsch (Γ ⧸ N 0))
-    (low : ∀ x ∈ V, D.K x ≤ N 0) (Q : Subgroup (Γ ⧸ N 0)) (fg : Group.FG Q) :
-    ∃ c, ChartsFor D V N Q c := by
-  have : Countable (Γ ⧸ N 0) := (QuotientGroup.mk'_surjective (N 0)).countable
-  obtain ⟨c,hc⟩ := free_remark Q (loc Q fg)
-  refine ⟨c,fun P hP => ?_⟩
-  obtain ⟨R,T,ch⟩ := hc P hP
-  refine ⟨R,T,_,fun x hx => ?_,ch⟩
-  have e : image D N x = ⊥ := by
-    rw [image,Subgroup.map_eq_bot_iff,QuotientGroup.ker_mk']
-    exact low x hx
-  exact ⟨rfl,by rw [e,bot_inf_eq]⟩
+  exact ⟨R,T,_,fun _ _ => Set.mem_univ _,ch⟩
 
 variable (hV : MeasurableSet V) (n : ℕ) (pos : 1 ≤ n) (N : ℕ → Subgroup Γ) [∀ j, (N j).Normal]
   (bot : N n = ⊥) (down : ∀ j, N (j+1) ≤ N j)
