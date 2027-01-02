@@ -6,11 +6,11 @@ The goal is truth, not credit.
 
 **Use of Humans:** Matthew Schroeder and Nathan Schroeder directed the work. They set the goals and the standards, and had the AI systems check one another.
 
-*30 December 2026*
+*1 January 2027*
 
 ## Abstract
 
-At each time a point forbids a small fraction of a finite alphabet. On an amenable group action, choosing symbols with eventual agreement on related pairs and infinitely many successes somewhere in every orbit is equivalent to hyperfiniteness. Requiring agreement at every time characterizes smoothness, even if we allow countably many attempts and menus of any prescribed finite sizes. A second characterization concerns random averaging of probability rows witnessing Borel amenability. On a nonsmooth Borel amenable relation one witness defeats every averaging scheme whose expected weights are tight on each class. This holds for every nondecreasing loss positive away from zero, however rapidly it tends to zero.
+At each time a point forbids a small fraction of a finite alphabet. On an amenable group action, choosing symbols with eventual agreement on related pairs and infinitely many successes somewhere in every orbit is equivalent to hyperfiniteness. RayjunWang proved on 31 December 2026 that all these actions are hyperfinite, so such a choice always exists. Requiring agreement at every time characterizes smoothness, even if we allow countably many attempts and menus of any prescribed finite sizes. A second characterization concerns random averaging of probability rows witnessing Borel amenability. On a nonsmooth Borel amenable relation one witness defeats every averaging scheme whose expected weights are tight on each class. This holds for every nondecreasing loss positive away from zero, however rapidly it tends to zero.
 
 ## 1. Two agreements
 
@@ -23,6 +23,8 @@ A **list problem** has a finite nonempty alphabet \(D_n\) at each time \(n\ge1\)
 A Borel answer \(s(x)\in\prod_nD_n\) succeeds on a class if for some one point \(x\) of the class we have \(s_n(x)\notin W_n(x)\) infinitely often. It is invariant if its values are equal on related pairs, and coherent if they agree eventually on each related pair.
 
 **Theorem A.** If \(E\) comes from a Borel action of a countable amenable group, then \(E\) is hyperfinite if and only if every list problem has a coherent answer succeeding on every class.
+
+Weiss asked whether \(E\) is hyperfinite for all these actions. RayjunWang proved on 31 December 2026 that it is [W]. So both conditions in Theorem A always hold, and every list problem on such a relation has a coherent answer.
 
 **Theorem B.** Fix any sequence of positive integers \(k_n\). For an arbitrary countable Borel equivalence relation the following are equivalent.
 
@@ -213,7 +215,7 @@ Condition (1) is important. For a hyperfinite exhaustion \(H_k\) and any witness
 
 ## 7. Sources and scope
 
-In Theorem C the requirement on all witnesses and the restriction (1) distinguish the result from the unrestricted pointwise question in [ET, Question 7.2]. These criteria do not settle Weiss’s general question.
+In Theorem C the requirement on all witnesses and the restriction (1) distinguish the result from the unrestricted pointwise question in [ET, Question 7.2]. These criteria do not by themselves answer Weiss’s question, which is settled by [W].
 
 By the theorem of Connes, Feldman and Weiss, a Borel amenable relation is hyperfinite on a conull Borel set for every Borel probability [ET, p. 5]. A preprint of Slutsky [Sl, Theorem 1.1] claims the converse. If this is right, the nonsmooth case of Theorem C concerns exactly the nonsmooth relations with this property. The deposit record of the preprint describes its text as primarily AI-generated and says that no human has checked it. We do not use the claim.
 
@@ -228,3 +230,5 @@ The [Lean guide](lean/README.md) maps the arguments to the checked statements.
 **[K]** Alexander S. Kechris. [*The theory of countable Borel equivalence relations*](https://www.pma.caltech.edu/documents/7948/CBER.pdf). Prepublication version, 2024. Theorems 3.4 and 6.5 and Proposition 3.12.
 
 **[Sl]** Konstantin Slutsky. [*Measure-hyperfiniteness and Borel amenability of countable Borel equivalence relations*](https://hexagonmath.org/2612.00062v1). Hexagon 2612.00062v1, 1 December 2026. Theorem 1.1.
+
+**[W]** RayjunWang. [*The Weiss problem in Lean*](https://github.com/RayjunWang/weiss-problem/tree/783879fd5200cac5414be1d744ae9bbae8bfe975). Lean proof with an explanation, 31 December 2026, theorem `Weiss.weiss`. [Statement on Prove2Me](https://prove2.me/theorems/068ede02-a03f-5539-af26-e7e141904a1f).

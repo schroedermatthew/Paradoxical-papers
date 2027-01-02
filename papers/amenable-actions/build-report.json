@@ -2,11 +2,11 @@
   "source": "PAPER.md",
   "html_output": "offlinepaper.html",
   "latex_output": "latex/main.tex",
-  "built_at_utc": "2026-12-31T20:23:11.296877+00:00",
+  "built_at_utc": "2027-01-02T02:14:03.175983+00:00",
   "status": "passed",
   "math_syntax_errors": [],
   "pdf_compiled": true,
-  "source_sha256": "cc4bb6b2965cae0cc59ffcb9be161a385c33e1ff0990f9b6a582e217c619f8b8",
+  "source_sha256": "aabb73a528daa3626f59a47bf73dec35a834b2d0bdc48b36b77b76b215347581",
   "expected_math_count": 4574,
   "inline_math_count": 4455,
   "display_math_count": 119,
@@ -22824,7 +22824,7 @@
     },
     {
       "line": 1602,
-      "column": 279,
+      "column": 287,
       "display": false
     },
     {
@@ -22834,7 +22834,7 @@
     },
     {
       "line": 1606,
-      "column": 210,
+      "column": 196,
       "display": false
     },
     {
@@ -22949,9 +22949,9 @@
   "latex_math_preserved_verbatim": true,
   "latex_compiled": true,
   "latex_sections_follow_source_numbering": true,
-  "html_sha256": "7185f29bff2e9604c7cb8c5980d38e92a05b6cc68fa166d4c6fe91b1679f9a16",
-  "latex_sha256": "cbe23325018e09f57834d46bd9541fe1b29a1443cdadd2fb32e9ba40fb4ec227",
-  "pdf_sha256": "11b4006fccbca70f5d9a8d0625cd6dbdb39e54940b62057e731773f7d25e9cae",
+  "html_sha256": "f7d83b1cc46bd993e3baf836ad0d00bfddec1d4e0743d6a52ba511aeba12192e",
+  "latex_sha256": "3dc26f6b5093c94287adee09036f5e3f729cd399dcded5964e479726a5527ea9",
+  "pdf_sha256": "61734046a92ac02698824029e577ee2a3c4b5d7a872a8dc102f7885fb6ca3d36",
   "pdf_warnings": [],
   "latex_passes": 2,
   "pdf_output": "Actions-of-amenable-groups.pdf",

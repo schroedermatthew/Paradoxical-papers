@@ -60,7 +60,7 @@
 
 \hypertarget{abstract}{}
 \begin{abstract}
-Weiss asked whether every Borel action of a countable amenable group is hyperfinite. This means that all orbits can be exhausted by finite classes in a Borel way. We prove it for every countable group \(G\) with a solvable normal subgroup \(N\) such that each finitely generated subgroup of \(G/N\) is virtually polycyclic. Stabilizers are arbitrary, and no orbit is left out. In place of \(N\) we also allow a finite chain of normal subgroups in which every factor has finite conjugacy classes, or is locally finite and does not grow too fast. This covers iterated wreath products of solvable and locally finite groups over a locally virtually polycyclic group. For free actions it is enough that the finitely generated subgroups of the quotient are virtually solvable of finite Hirsch length. Already the case of a solvable \(N\) covers the wreath product \(\mathbb Z\wr V\), where \(V\) is a torsion-free locally polycyclic group whose only abelian normal subgroup is the trivial one. We know of no earlier theorem that covers this group. The proof builds on RayjunWang's proof for solvable groups, which constructs the finite classes in stages and descends along the derived series. A locally polycyclic quotient need not have a finite derived series. We show that each of its finitely generated subgroups can be treated in a single step, by a finite rule in which the number of families depends on that subgroup alone. For kernels that are not abelian we show that the descent has to control only a few of the elements that fix a point.
+Weiss asked whether every Borel action of a countable amenable group is hyperfinite. This means that all orbits can be exhausted by finite classes in a Borel way. RayjunWang proved on 31 December 2026 that the answer is yes. We give a different proof for groups with a suitable chain of normal subgroups. It covers every countable group \(G\) with a solvable normal subgroup \(N\) such that each finitely generated subgroup of \(G/N\) is virtually polycyclic. Stabilizers are arbitrary, and no orbit is left out. In place of \(N\) we also allow a finite chain of normal subgroups in which every factor has finite conjugacy classes, or is locally finite and does not grow too fast. This covers iterated wreath products of solvable and locally finite groups over a locally virtually polycyclic group. For free actions it is enough that the finitely generated subgroups of the quotient are virtually solvable of finite Hirsch length. The proof builds on RayjunWang's earlier proof for solvable groups, which constructs the finite classes in stages and descends along the derived series. A locally polycyclic quotient need not have a finite derived series. We show that each of its finitely generated subgroups can be treated in a single step, by a finite rule in which the number of families depends on that subgroup alone. For kernels that are not abelian we show that the descent has to control only a few of the elements that fix a point. The proof also works for systems of records. Their equivalence relations can be larger than the orbit relation of the group, and we do not see how this part follows from the theorem for actions.
 \end{abstract}
 
 
@@ -72,7 +72,7 @@ Weiss asked whether every Borel action of a countable amenable group is hyperfin
 An orbit of \(\mathbb Z^2\) looks like a grid. Cut it into squares of side \(2\), join these to squares of side \(4\), then to squares of side \(8\), and so on. If the corners are well chosen, any two points of the orbit lie in one square from some stage on. Can we do this on all orbits of an action at once, by a rule that is Borel on the whole space? And which groups can take the place of \(\mathbb Z^2\)?
 
 
-Let a countable group \(G\) act by Borel automorphisms on a standard Borel space \(X\), and let \(E_G\) be the orbit relation. The action is \textbf{hyperfinite} if \(E_G\) is the union of an increasing sequence of Borel equivalence relations on \(X\) with finite classes. Weiss asked whether every Borel action of a countable amenable group is hyperfinite [JK, Question 2.1]. The finite classes have to exhaust every orbit, and points may have nontrivial stabilizers.
+Let a countable group \(G\) act by Borel automorphisms on a standard Borel space \(X\), and let \(E_G\) be the orbit relation. The action is \textbf{hyperfinite} if \(E_G\) is the union of an increasing sequence of Borel equivalence relations on \(X\) with finite classes. Weiss asked whether every Borel action of a countable amenable group is hyperfinite [JK, Question 2.1]. The finite classes have to exhaust every orbit, and points may have nontrivial stabilizers. RayjunWang proved on 31 December 2026 that the answer is yes [W3]. Elek and Tim\'{a}r have extended his theorem to all uniformly Borel amenable graphs of bounded degree [ET]. So the two theorems below are special cases of [W3]. We prove them in a different way, by a descent through a chain of normal subgroups.
 
 
 A group is \textbf{polycyclic} if it has a finite subnormal series with cyclic factors, and \textbf{virtually polycyclic} if it has a polycyclic subgroup of finite index. A group is \textbf{locally virtually polycyclic} if each of its finitely generated subgroups is virtually polycyclic. Locally nilpotent groups and locally finite groups have this property.
@@ -81,7 +81,7 @@ A group is \textbf{polycyclic} if it has a finite subnormal series with cyclic f
 {\leavevmode\color{pine}\bfseries Theorem 1.} Let \(G\) be a countable group with a solvable normal subgroup \(N\) such that \(G/N\) is locally virtually polycyclic. Then every Borel action of \(G\) is hyperfinite.
 
 
-Some cases are known. For \(N=G\) the group is solvable, and the theorem is due to RayjunWang [W]. For \(N=1\) it is contained in [H], which allows all groups whose finitely generated subgroups are virtually solvable of finite Hirsch length, and in [S, Corollary D]. The latter also covers the case that \(N\) is abelian and periodic, or solvable of finite exponent. Earlier results treat polycyclic groups and groups that are locally of polynomial growth [CJMST, Corollaries 1.9 and 1.12], and locally nilpotent groups [SS]. For free actions of locally polycyclic groups see [CJMST, Corollary 1.11]. Chen, Dogon, Naryshkin and Seward have announced that all free actions of solvable groups of finite asymptotic dimension are hyperfinite [CDNS]. Section 2 gives a group to which Theorem 1 applies and no earlier theorem that we know.
+Some cases were known before [W3]. For \(N=G\) the group is solvable, and the theorem is due to RayjunWang [W]. For \(N=1\) it is contained in [H], which allows all groups whose finitely generated subgroups are virtually solvable of finite Hirsch length, and in [S, Corollary D]. The latter also covers the case that \(N\) is abelian and periodic, or solvable of finite exponent. Earlier results treat polycyclic groups and groups that are locally of polynomial growth [CJMST, Corollaries 1.9 and 1.12], and locally nilpotent groups [SS]. For free actions of locally polycyclic groups see [CJMST, Corollary 1.11]. Chen, Dogon, Naryshkin and Seward have announced that all free actions of solvable groups of finite asymptotic dimension are hyperfinite [CDNS]. Section 2 gives a group that Theorem 1 covers and none of these earlier theorems does.
 
 
 The second theorem allows more general factors below the quotient. An \textbf{FC-group} is a group in which every conjugacy class is finite. Abelian groups and direct sums of finite groups are examples. A group is \textbf{locally finite} if its finitely generated subgroups are finite. Put \(E_0(a)=a\) and \(E_{k+1}(a)=2^{E_k(a)}\), and let \(\log^*a\) be the least \(k\) with \(a\le E_k(1)\).
@@ -112,7 +112,7 @@ The \textbf{rational rank} of an abelian group is the largest number \(d\) of el
 Then every Borel action of \(G\) is hyperfinite. For free Borel actions it is enough, in place of (a), that every finitely generated subgroup of \(G/N_0\) is of finite Hirsch length.
 
 
-Theorem 1 is the case in which \(N_0,N_1,\ldots\) are the derived subgroups of \(N\). Some other cases of Theorem 2 are known. For \(N_0=G\) it follows from [W2]. Now let \(n=1\), and let \(N_0\) be locally finite. [LF, Theorems 1 and 2] treats quotients \(G/N_0\) that are locally virtually nilpotent. If the series with the two terms \(1\) and \(N_0\) is slow, then [S, Corollary D] gives the result for all quotients as in (a).
+Theorem 1 is the case in which \(N_0,N_1,\ldots\) are the derived subgroups of \(N\). Some other cases of Theorem 2 were also known before [W3]. For \(N_0=G\) it follows from [W2]. Now let \(n=1\), and let \(N_0\) be locally finite. [LF, Theorems 1 and 2] treats quotients \(G/N_0\) that are locally virtually nilpotent. If the series with the two terms \(1\) and \(N_0\) is slow, then [S, Corollary D] gives the result for all quotients as in (a).
 
 
 In (b) the two kinds of factors can follow each other in any order. So the theorem covers many wreath products. We write \(A\wr H\) for the group \(A^{(H)}\rtimes H\), where \(A^{(H)}\) is the direct sum of copies of \(A\) indexed by \(H\), and \(H\) shifts the index. Let \(Q\) be a countable locally virtually polycyclic group, and let \(A_1,\ldots,A_m\) be countable groups, each of them solvable or locally finite. Then every Borel action of
@@ -120,6 +120,9 @@ In (b) the two kinds of factors can follow each other in any order. So the theor
      A_1\wr\big(A_2\wr(\cdots\wr(A_m\wr Q)\cdots)\big)
 \]
 is hyperfinite (Corollary 31). If all groups \(A_i\) are solvable, this follows from Theorem 1. If all of them are locally finite, it is contained in [S, Corollary D]. Section 2.3 looks at a mixed case, in which \(A_1=\mathbb Z\) and \(A_2\) consists of the permutations of \(\mathbb N\) that move only finitely many numbers.
+
+
+\textbf{More than actions.} The proof works with \emph{systems of records} (Section 6). Such a system has an equivalence relation \(E\) that contains the orbit relation of a group \(\Gamma\) and may be larger. Theorem 30 says that \(E\) is exhausted by increasing Borel equivalence relations of bounded cost if \(\Gamma\) has a chain as in Theorem 2. For the records of an action this gives Theorem 2. In general the definition does not provide an action of an amenable group whose orbit relation is \(E\). So we do not see how Theorem 30 could follow from [W3].
 
 
 \textbf{The idea.} [W] constructs the finite classes in stages. A stage provides finitely many families of disjoint Borel cells which cover the space. Within each family, any two points that are joined by one of finitely many prescribed moves lie in the same cell. A counting argument turns such families into increasing equivalence relations. It has to know the number of families at each stage one stage ahead, before the moves of that stage are prescribed. To find the cells, [W] descends along the derived series of the group. So every stage takes the same number of steps, which is the derived length.
@@ -146,7 +149,7 @@ In Theorem 2 the kernels of the steps below \(N_0\) need not be abelian. The pro
 \addcontentsline{toc}{section}{2. Groups outside the earlier results}
 
 
-We first construct a locally polycyclic group \(V\) in which no subgroup of finite index has a nontrivial abelian normal subgroup. Then we compare the group \(\mathbb Z\wr V\) with the earlier theorems. At the end we add locally finite factors.
+We first construct a locally polycyclic group \(V\) in which no subgroup of finite index has a nontrivial abelian normal subgroup. Then we compare the group \(\mathbb Z\wr V\) with the earlier theorems. Here \emph{earlier} means before [W3], which covers all countable amenable groups. At the end we add locally finite factors.
 
 
 
@@ -284,10 +287,10 @@ Let \(A_5\) be the alternating group of degree \(5\), let \(G=\mathbb Z\wr V\) a
 \end{enumerate}
 
 
-No earlier theorem that we know covers \(\Lambda\). The comparison in Section 2.2 uses only that \(G\) contains \(\mathbb Z\wr\mathbb Z\) and maps onto \(V\). The group \(\Lambda\) has both properties.
+Before [W3] no theorem that we know covered \(\Lambda\). The comparison in Section 2.2 uses only that \(G\) contains \(\mathbb Z\wr\mathbb Z\) and maps onto \(V\). The group \(\Lambda\) has both properties.
 
 
-In \(\Lambda\) the locally finite factor \(A_5^{(G)}\) is an FC-group and stands at the end of the chain. Theorem 2 allows more. Let \(S\) be the group of all permutations of \(\mathbb N\) that move only finitely many numbers. It is countable and locally finite. By Corollary 31 every Borel action of \(\mathbb Z\wr(S\wr V)\) is hyperfinite. Here the locally finite factor \(S^{(V)}\) stands between \(V\) and an infinite direct sum of copies of \(\mathbb Z\). It is not an FC-group, because a transposition in one coordinate has infinitely many conjugates. This group also maps onto \(V\) and contains \(\mathbb Z\wr\mathbb Z\). So no earlier theorem that we know covers it.
+In \(\Lambda\) the locally finite factor \(A_5^{(G)}\) is an FC-group and stands at the end of the chain. Theorem 2 allows more. Let \(S\) be the group of all permutations of \(\mathbb N\) that move only finitely many numbers. It is countable and locally finite. By Corollary 31 every Borel action of \(\mathbb Z\wr(S\wr V)\) is hyperfinite. Here the locally finite factor \(S^{(V)}\) stands between \(V\) and an infinite direct sum of copies of \(\mathbb Z\). It is not an FC-group, because a transposition in one coordinate has infinitely many conjugates. This group also maps onto \(V\) and contains \(\mathbb Z\wr\mathbb Z\). So before [W3] no theorem that we know covered it.
 
 
 
@@ -1707,6 +1710,9 @@ The right side is at most \(E_k(i)\) for a fixed \(k\) and all \(i\). So the ser
 \addcontentsline{toc}{section}{11. Where the method stops}
 
 
+For actions [W3] settles all the cases below. They show how far our method reaches.
+
+
 
 \begin{itemize}
 \item \textbf{Locally solvable groups in general.} The descent makes the same number \(n\) of passages at every stage, and \(n\) is the length of the chain below \(N_0\). Only the quotient \(G/N_0\) can absorb chains of growing length. It has to be locally virtually polycyclic, or locally of finite Hirsch length if the action is free.
@@ -1727,6 +1733,9 @@ The right side is at most \(E_k(i)\) for a fixed \(k\) and all \(i\). So the ser
 
 
 \textbf{[CJMST]} Clinton Conley, Steve Jackson, Andrew Marks, Brandon Seward and Robin Tucker-Drob. \href{https://arxiv.org/pdf/2009.06721v3}{\emph{Borel asymptotic dimension and hyperfinite equivalence relations}}. Theorem 1.3 and Corollaries 1.9, 1.11 and 1.12.
+
+
+\textbf{[ET]} G\'{a}bor Elek and \'{A}d\'{a}m Tim\'{a}r. \href{https://github.com/GaborElek/uniform-borel-amenability/tree/b8ef1bfa36a0a4c94d6636c204d3cd8dd348824a}{\emph{Uniform Borel Amenability Implies Borel Hyperfiniteness}}. Lean proof of Theorem 1 of their paper, 1 January 2027, commit \texttt{b8ef1bf}.
 
 
 \textbf{[GMRS]} Jan Greb\'{i}k, Andrew Marks, V\'{a}clav Rozho\v{n} and Forte Shinko. \href{https://arxiv.org/abs/2608.22565}{\emph{Borel dimension growth and hyperfiniteness}}. 2026.
@@ -1757,6 +1766,9 @@ The right side is at most \(E_k(i)\) for a fixed \(k\) and all \(i\). So the ser
 
 
 \textbf{[W2]} Prove2Me. \href{https://prove2.me/theorems/244953a6-a81d-5f4f-b651-44c683c904c4}{\emph{Borel actions along countable ascending normal series}}. Theorem 1.2, recorded as proved on 27 December 2026, with the \href{https://prove2.me/theorems/db020585-b1d5-5ed5-8540-0d51d539e4e0}{condition on the factors}.
+
+
+\textbf{[W3]} RayjunWang. \href{https://github.com/RayjunWang/weiss-problem/tree/783879fd5200cac5414be1d744ae9bbae8bfe975}{\emph{The Weiss problem in Lean}}. Lean proof with an explanation, 31 December 2026, commit \texttt{783879f}, theorem \texttt{Weiss.weiss}. \href{https://prove2.me/theorems/068ede02-a03f-5539-af26-e7e141904a1f}{Statement on Prove2Me}.
 
 
 \end{document}

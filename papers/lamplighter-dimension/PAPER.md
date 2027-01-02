@@ -6,7 +6,7 @@ The goal is truth, not credit.
 
 **Use of Humans:** Matthew Schroeder and Nathan Schroeder directed the work. They set the goals and the standards, and had the AI systems check one another.
 
-*30 December 2026*
+*1 January 2027*
 
 ## Abstract
 
@@ -73,7 +73,7 @@ For the ordinary group metric the colored profile of \(W\) has growth \(\Theta(s
 
 An ordinary cover transfers to a free orbit after choosing an origin. A Borel choice of origins across orbits need not exist. Here the tests use finite neighborhoods and the Borel choices use finite blocks constructed in Section 4.3.
 
-In the notation of Grebík, Marks, Rozhoň and Shinko [GMRS, Definition 2.2], the dimension at scale \(s\) and diameter \(D\) is the least number of families minus one. Theorem B gives a polynomial bound in their Conjecture F(1) for these actions. It also shows why the power criterion of [GMRS, Theorem C] does not apply to this fixed metric on a nonempty free action. For diameter \(O(s^a)\) and dimension \(O(s^b)\) that criterion asks for \(a\ge1\) and \(ab\le1/4\), while the family lower bound forces \(b\ge1\). Hyperfiniteness alone gives no estimates here for the sizes of the cells at prescribed scales.
+In the notation of Grebík, Marks, Rozhoň and Shinko [GMRS, Definition 2.2], the dimension at scale \(s\) and diameter \(D\) is the least number of families minus one. Theorem B gives a polynomial bound in their Conjecture F(1) for these actions. RayjunWang [RW] has a Lean proof of F(1) for all Borel actions of finitely generated amenable groups. His number of families is a polynomial of degree \(160\) in the scale, and he does not estimate the diameters. Theorem B also shows why the power criterion of [GMRS, Theorem C] does not apply to this fixed metric on a nonempty free action. For diameter \(O(s^a)\) and dimension \(O(s^b)\) that criterion asks for \(a\ge1\) and \(ab\le1/4\), while the family lower bound forces \(b\ge1\). Hyperfiniteness alone gives no estimates here for the sizes of the cells at prescribed scales.
 
 **Plan.** Count descriptions of moves, including all the ways of reaching the same destination. Give a destination one ticket for each description reaching it. Number these tickets in order from zero at each destination, so that a larger count keeps all earlier tickets. Most of the tickets available near a point are common to its entire ball. One priority comparison then finds a destination for the whole ball with high probability. Section 2 supplies the Borel choice argument, Sections 3 and 4 construct the list, Section 5 proves the lower bounds for cells and Section 6 settles the height range. Section 7 lists what remains open.
 
@@ -457,5 +457,7 @@ For Borel covers on all free actions there remains a gap between the linear lowe
 [GMRS] Jan Grebík, Andrew S. Marks, Václav Rozhoň and Forte Shinko. [*Borel dimension growth and hyperfiniteness*](https://arxiv.org/abs/2608.22565v1). Definition 2.2, Theorem C and Conjecture F.
 
 [MPX] Gary L. Miller, Richard Peng and Shen Chen Xu. [*Parallel Graph Decompositions Using Random Shifts*](https://arxiv.org/abs/1307.3692).
+
+[RW] RayjunWang. [*The Weiss problem in Lean*](https://github.com/RayjunWang/weiss-problem/tree/783879fd5200cac5414be1d744ae9bbae8bfe975). Lean proof, 31 December 2026, theorem `FOne.polynomial_F_one` in the file `FOne/Theorem.lean`.
 
 [ZW] Jingming Zhu and Yan Wu. [*Asymptotic property C of the wreath product \(\mathbb Z\wr\mathbb Z\)*](https://arxiv.org/abs/1607.07599v4). Groups, Geometry, and Dynamics **17** (2023), 601–612. Lemma 3.1.

@@ -2,13 +2,13 @@
   "source": "PAPER.md",
   "html_output": "offlinepaper.html",
   "latex_output": "latex/main.tex",
-  "built_at_utc": "2026-12-31T20:27:44.778981+00:00",
+  "built_at_utc": "2027-01-02T02:10:16.579712+00:00",
   "status": "passed",
   "math_syntax_errors": [],
   "pdf_compiled": true,
-  "source_sha256": "1e80b09e37ad7c454eb2fefbf5bf0774266b1b38f15df169228565b7ccb13b47",
-  "expected_math_count": 521,
-  "inline_math_count": 493,
+  "source_sha256": "615fb8645f682d9299fea918008c13cc76ec4b175dda43372de3551dd7604f4f",
+  "expected_math_count": 526,
+  "inline_math_count": 498,
   "display_math_count": 28,
   "source_math_delimiters_consumed": true,
   "math_locations": [
@@ -304,7 +304,27 @@
     },
     {
       "line": 64,
-      "column": 51,
+      "column": 21,
+      "display": false
+    },
+    {
+      "line": 64,
+      "column": 139,
+      "display": false
+    },
+    {
+      "line": 64,
+      "column": 362,
+      "display": false
+    },
+    {
+      "line": 64,
+      "column": 426,
+      "display": false
+    },
+    {
+      "line": 64,
+      "column": 647,
       "display": false
     },
     {
@@ -2374,246 +2394,251 @@
     },
     {
       "line": 341,
+      "column": 27,
+      "display": false
+    },
+    {
+      "line": 343,
       "column": 23,
       "display": false
     },
     {
-      "line": 341,
+      "line": 343,
       "column": 64,
       "display": false
     },
     {
-      "line": 341,
+      "line": 343,
       "column": 88,
       "display": false
     },
     {
-      "line": 341,
+      "line": 343,
       "column": 110,
       "display": false
     },
     {
-      "line": 341,
+      "line": 343,
       "column": 143,
       "display": false
     },
     {
-      "line": 341,
+      "line": 343,
       "column": 190,
       "display": false
     },
     {
-      "line": 341,
+      "line": 343,
       "column": 222,
       "display": false
     },
     {
-      "line": 341,
+      "line": 343,
       "column": 239,
       "display": false
     },
     {
-      "line": 341,
+      "line": 343,
       "column": 257,
       "display": false
     },
     {
-      "line": 341,
+      "line": 343,
       "column": 289,
       "display": false
     },
     {
-      "line": 341,
+      "line": 343,
       "column": 339,
       "display": false
     },
     {
-      "line": 341,
+      "line": 343,
       "column": 379,
       "display": false
     },
     {
-      "line": 343,
+      "line": 345,
       "column": 36,
       "display": false
     },
     {
-      "line": 343,
+      "line": 345,
       "column": 143,
       "display": false
     },
     {
-      "line": 343,
+      "line": 345,
       "column": 187,
       "display": false
     },
     {
-      "line": 343,
+      "line": 345,
       "column": 199,
       "display": false
     },
     {
-      "line": 343,
+      "line": 345,
       "column": 224,
       "display": false
     },
     {
-      "line": 343,
+      "line": 345,
       "column": 258,
       "display": false
     },
     {
-      "line": 343,
+      "line": 345,
       "column": 272,
       "display": false
     },
     {
-      "line": 343,
+      "line": 345,
       "column": 283,
       "display": false
     },
     {
-      "line": 343,
+      "line": 345,
       "column": 298,
       "display": false
     },
     {
-      "line": 343,
+      "line": 345,
       "column": 327,
       "display": false
     },
     {
-      "line": 343,
+      "line": 345,
       "column": 343,
       "display": false
     },
     {
-      "line": 343,
+      "line": 345,
       "column": 354,
       "display": false
     },
     {
-      "line": 343,
+      "line": 345,
       "column": 377,
       "display": false
     },
     {
-      "line": 343,
+      "line": 345,
       "column": 461,
       "display": false
     },
     {
-      "line": 343,
+      "line": 345,
       "column": 528,
       "display": false
     },
     {
-      "line": 343,
+      "line": 345,
       "column": 578,
       "display": false
     },
     {
-      "line": 343,
+      "line": 345,
       "column": 612,
       "display": false
     },
     {
-      "line": 345,
+      "line": 347,
       "column": 9,
       "display": false
     },
     {
-      "line": 345,
+      "line": 347,
       "column": 77,
       "display": false
     },
     {
-      "line": 345,
+      "line": 347,
       "column": 101,
       "display": false
     },
     {
-      "line": 345,
+      "line": 347,
       "column": 115,
       "display": false
     },
     {
-      "line": 345,
+      "line": 347,
       "column": 269,
       "display": false
     },
     {
-      "line": 347,
+      "line": 349,
       "column": 123,
       "display": false
     },
     {
-      "line": 347,
+      "line": 349,
       "column": 134,
       "display": false
     },
     {
-      "line": 347,
+      "line": 349,
       "column": 162,
       "display": false
     },
     {
-      "line": 347,
+      "line": 349,
       "column": 258,
       "display": false
     },
     {
-      "line": 347,
+      "line": 349,
       "column": 288,
       "display": false
     },
     {
-      "line": 347,
+      "line": 349,
       "column": 328,
       "display": false
     },
     {
-      "line": 347,
+      "line": 349,
       "column": 357,
       "display": false
     },
     {
-      "line": 347,
+      "line": 349,
       "column": 412,
       "display": false
     },
     {
-      "line": 347,
+      "line": 349,
       "column": 495,
       "display": false
     },
     {
-      "line": 347,
+      "line": 349,
       "column": 542,
       "display": false
     },
     {
-      "line": 349,
+      "line": 351,
       "column": 69,
       "display": false
     },
     {
-      "line": 349,
+      "line": 351,
       "column": 117,
       "display": false
     },
     {
-      "line": 349,
+      "line": 351,
       "column": 133,
       "display": false
     },
     {
-      "line": 349,
+      "line": 351,
       "column": 176,
       "display": false
     },
     {
-      "line": 349,
+      "line": 351,
       "column": 240,
       "display": false
     }
@@ -2621,7 +2646,7 @@
   "non_ascii_math_characters": [],
   "math_syntax_check": "passed: local KaTeX strict rendering",
   "katex_version": "0.18.7",
-  "mathml_expressions": 521,
+  "mathml_expressions": 526,
   "heading_ids": {
     "hyperfinite-subrelations-with-sparse-errors-in-amenable-actions": "Hyperfinite subrelations with sparse errors in amenable actions",
     "abstract": "Abstract",
@@ -2646,14 +2671,14 @@
   "runtime_scripts": false,
   "external_stylesheets": false,
   "browser_layout_verified": false,
-  "latex_inline_math_count": 493,
+  "latex_inline_math_count": 498,
   "latex_display_math_count": 28,
   "latex_math_preserved_verbatim": true,
   "latex_compiled": true,
   "latex_sections_follow_source_numbering": true,
-  "html_sha256": "eb54ea790c5a72efaf8bbc693a174087844f1146e063c9f2c3103903ffe8af0f",
-  "latex_sha256": "726a43a8f18cfba00b76fe59a18cfce1c9ed98be6f56dbe86096ff9637c08121",
-  "pdf_sha256": "430e027dc92e02715551b06c4a95d0ce29dd4a172fe4b128227dc34d07829853",
+  "html_sha256": "959e56be7ff78cc66510d950a7e008f8d059224ccaf87174e0c479b3c441c8cc",
+  "latex_sha256": "a28ac04139bd1d90914288a9703553b9a139952aa4c191d07083a3167c88bc4b",
+  "pdf_sha256": "fe9d62ea428847266b269bcfbeb8694a5aa125ca2e7721eaa9c37ba2be653815",
   "pdf_warnings": [],
   "latex_passes": 2,
   "pdf_output": "Sparse-errors.pdf",

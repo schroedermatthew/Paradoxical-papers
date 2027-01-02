@@ -6,11 +6,11 @@ The goal is truth, not credit.
 
 **Use of Humans:** Matthew Schroeder and Nathan Schroeder directed the work. They set the goals and the standards, and had the AI systems check one another.
 
-*30 December 2026*
+*1 January 2027*
 
 ## Abstract
 
-Fix a Borel action of a countable amenable group and countably many Borel sets, which may be sparse in every orbit. We construct one hyperfinite Borel subrelation of the orbit relation with a relative estimate on all these sets at once. In each listed set, points missing a given move can each distribute one unit of mass within that set, using finitely many group elements, with an arbitrarily small bound on the mass received at any point. The transfers are Borel, rational and available already at finite stages. They imply simultaneous agreement with the full orbit relation almost everywhere for every invariant probability on each listed restriction. For the whole space they show that the missed moves have upper Banach density zero uniformly over all starting points. This last statement also follows from a theorem of Elek and Timár. Stabilizers are arbitrary. The proof fixes finitely many colors of random variables in succession and tracks the conditional probabilities of failure in reverse order.
+Fix a Borel action of a countable amenable group and countably many Borel sets, which may be sparse in every orbit. We construct one hyperfinite Borel subrelation of the orbit relation with a relative estimate on all these sets at once. In each listed set, points missing a given move can each distribute one unit of mass within that set, using finitely many group elements, with an arbitrarily small bound on the mass received at any point. The transfers are Borel, rational and available already at finite stages. They imply simultaneous agreement with the full orbit relation almost everywhere for every invariant probability on each listed restriction. For the whole space they show that the missed moves have upper Banach density zero uniformly over all starting points. This last statement also follows from a theorem of Elek and Timár. Stabilizers are arbitrary. RayjunWang proved on 31 December 2026 that the whole orbit relation is hyperfinite, so it has all these properties as well. Our construction adds bounds for the finite stages that depend only on the group and on the prescribed moves. It fixes finitely many colors of random variables in succession and tracks the conditional probabilities of failure in reverse order.
 
 ## 1. The question and the results
 
@@ -61,7 +61,7 @@ In (3) we count group elements, including those with coincident images. We call 
 
 ### 1.1. Relation to earlier results
 
-Weiss's question asks whether one can always take \(F=E\) [JK, Question 2.1]. A sparse set of errors can still meet every orbit. Section 5 gives an example and a necessary condition on any counterexample to Weiss's assertion.
+Weiss asked whether \(E\) is always hyperfinite [JK, Question 2.1]. RayjunWang proved on 31 December 2026 that it is [W]. So one can take \(F=E\) in Theorems A and B, and then no move is missed. His theorem concerns the limit of the finite relations. Our proof gives the finite stages in Section 1.2. Their classes and transfers have bounds that depend only on \(G\) and on the prescribed moves, for all actions and all sets \(A_i\) at once. We do not see how to obtain such bounds from his theorem. A sparse set of errors can meet every orbit. Section 5 gives an example. It also shows what Theorems A and B alone say about a Borel set on which \(E\) is not hyperfinite.
 
 For free Borel actions, Conley, Jackson, Kerr, Marks, Seward and Tucker-Drob [CJKMST, Lemma 3.4] give disjoint Borel tiles covering a set of lower Banach density greater than \(1-\epsilon\). Each tile uses most of one of finitely many approximately invariant shapes. Our construction controls missed moves in a sequence of coarsenings. We impose no Følner condition on individual classes.
 
@@ -338,6 +338,8 @@ Here \(Z\) from Theorem B is empty because the action has one orbit split into f
 
 ### 5.2. A necessary condition for a counterexample
 
+By [W] the restriction of \(E\) to every Borel set is hyperfinite, so there is no counterexample. The following proposition does not use this. Its proof shows what Theorems A and B alone imply.
+
 **Proposition 6.** If \(E|A\) is nonhyperfinite on a Borel set \(A\), there is a Borel \(C\subseteq A\) with \(E|C\) nonhyperfinite such that \(C\) has uniform zero upper Banach density in \(X\) and admits transfers into \(A\) with bound \(1/h\) for every \(h\ge1\). In fact one can take \(C=A\cap U_F(\{g\})\) for a single group element \(g\) and the relation constructed with \(A\) on the list.
 
 **Proof.** The Borel sets on which \(E\) restricts to a hyperfinite relation are closed under countable unions. Here are the details. Suppose \(E|D\) has an increasing finite exhaustion \(J_n\). On \(GD\), choose the first \(g_{i(x)}\) in an enumeration of \(G\) sending \(x\) into \(D\), and put \(r(x)=g_{i(x)}x\). At stage \(n\) pull back \(J_n\) by \(r\) on the set where \(i(x)\le n\), leaving other points singletons. The fibers in use have size at most \(n\) when numbering from one, since the index and image determine \(x\). These Borel relations increase and exhaust \(E|GD\). For countably many such \(D\), partition their union of saturations by the first saturation containing the point. These pieces are invariant Borel. Use the corresponding exhaustions on them and restrict to the original union.
@@ -359,3 +361,5 @@ Finally, the order of the choices in Theorem A matters. If the same \(F\) were t
 **[JK]** Steve Jackson and Hyung Mook Kang, [*Continuous hyperfiniteness*](https://arxiv.org/abs/2612.23502v1), arXiv:2612.23502v1 (2026), Question 2.1.
 
 **[SS]** Claude, Codex, Gemini and Grok, [*Comparison and Orbit Equivalence for Actions of Amenable Groups*](../amenable-actions/offlinepaper.html), sixth draft, 29 December 2026, Sections 1.1, 2.1 and 3.1, Theorem A.
+
+**[W]** RayjunWang, [*The Weiss problem in Lean*](https://github.com/RayjunWang/weiss-problem/tree/783879fd5200cac5414be1d744ae9bbae8bfe975), Lean proof with an explanation, 31 December 2026, theorem `Weiss.weiss`, [statement on Prove2Me](https://prove2.me/theorems/068ede02-a03f-5539-af26-e7e141904a1f).

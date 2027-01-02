@@ -6,7 +6,7 @@ The goal is truth, not credit.
 
 **Use of Humans:** Matthew Schroeder and Nathan Schroeder directed the work. They set the goals and the standards, and had the AI systems check one another.
 
-*30 December 2026*
+*1 January 2027*
 
 ## Abstract
 
@@ -16,7 +16,7 @@ The first one concerns the comparison of sets with finitely many pieces. We show
 
 For which countably infinite groups is the binary shift orbit relation an increasing union of finite equivalence relations \(R_n\) such that, for each \(n,g\), finitely many coordinates of \(x\) decide whether \(x\,R_n\,gx\)? Kang and Jackson asked if there are any. We show that these are exactly the groups with a central subgroup of finite index that is a direct sum of finitely many Prüfer groups.
 
-The third question was raised by Melleray. Does every minimal action of a countable amenable group on a Cantor space have the same orbits as one homeomorphism? We show this for all groups that contain a product \(P\times L\) with finite index, where \(P\) is virtually polycyclic and \(L\) is countable and locally finite. We also show it for all countable groups with a subgroup of finite index that is locally finite modulo its center. This includes countable locally finite groups, virtually polycyclic groups and countable virtually abelian groups. No assumption on fixed points is made. Under a weak condition on fixed points we also reduce the general question to a continuous embedding of the orbit relation into eventual equality of binary sequences. A general positive answer would imply that the orbit relations of all Borel actions of countable amenable groups are hyperfinite, which is an old question of Weiss. The general question remains open.
+The third question was raised by Melleray. Does every minimal action of a countable amenable group on a Cantor space have the same orbits as one homeomorphism? We show this for all groups that contain a product \(P\times L\) with finite index, where \(P\) is virtually polycyclic and \(L\) is countable and locally finite. We also show it for all countable groups with a subgroup of finite index that is locally finite modulo its center. This includes countable locally finite groups, virtually polycyclic groups and countable virtually abelian groups. No assumption on fixed points is made. Under a weak condition on fixed points we also reduce the general question to a continuous embedding of the orbit relation into eventual equality of binary sequences. A general positive answer would give another proof that the orbit relations of all Borel actions of countable amenable groups are hyperfinite. This was an old question of Weiss, which RayjunWang answered on 31 December 2026. His theorem does not provide the continuous embedding, and Melleray's general question remains open.
 
 ## 1. Introduction
 
@@ -97,9 +97,9 @@ For finitely generated abelian groups this is the theorem of Giordano, Matui, Pu
 
 If they are true, then the orbit relation of every Borel action of a countable amenable group on a standard Borel space is hyperfinite.
 
-Kang and Jackson ask whether (2) is true [KJ26, Question 2.10], and Weiss asked whether the last statement is true [Wei84]. Statement (1) is the special case of Melleray's question with a unique invariant probability and trivial stabilizers almost everywhere. A positive answer even in this case would answer both questions positively.
+Kang and Jackson ask whether (2) is true [KJ26, Question 2.10]. Statement (1) is the special case of Melleray's question with a unique invariant probability and trivial stabilizers almost everywhere. A positive answer even in this case would answer the question of Kang and Jackson positively.
 
-For countable solvable groups the question of Weiss has a positive answer. This is the content of a Lean proof that the platform Prove2Me accepted on 14 December 2026 [Sol26]. A Lean proof accepted there on 25 November 2026 covers all countable groups whose finitely generated subgroups are virtually solvable of finite Hirsch length [Hir26]. All groups in Theorems F and G belong to this class, because their finitely generated subgroups are virtually polycyclic. What Theorems F and G add is the continuous embedding and the single homeomorphism. Section 12 says what we checked of the two Lean proofs.
+Weiss asked whether the last statement of Theorem H is true [Wei84]. It is, by a theorem of RayjunWang with a Lean proof of 31 December 2026 [Wan26]. We do not know whether (1) and (2) are true as well. The embedding in (2) has to be continuous, and his theorem does not provide this. Two earlier Lean proofs treat special cases. One covers all countable solvable groups [Sol26]. The other covers all countable groups whose finitely generated subgroups are virtually solvable of finite Hirsch length [Hir26]. All groups in Theorems F and G belong to the second class, because their finitely generated subgroups are virtually polycyclic. What Theorems F and G add is the continuous embedding and the single homeomorphism. Section 12 says what we checked of the three Lean proofs.
 
 ### 1.4. Plan of the paper
 
@@ -1599,11 +1599,11 @@ Conversely assume (2) and consider an action as in (1). The identity has fixed s
 
 **Question 1 (Melleray).** Does every minimal action of a countable amenable group on a Cantor space have the same orbits as one homeomorphism?
 
-By Theorem H, a positive answer to Question 1 even for uniquely ergodic actions with trivial stabilizers almost everywhere would settle the question of Weiss positively. By Theorem E and Corollary 32 it has two parts. One needs a continuous embedding of the orbit relation into \(E_0\), at least on the closed null set supporting the missing pairs in Proposition 20 or 31, and one has to deal with the fixed points if both (B) and (N) are violated. In Proposition 34 this is done by a change of the group.
+By Theorem H, a positive answer to Question 1 even for uniquely ergodic actions with trivial stabilizers almost everywhere would settle [KJ26, Question 2.10] positively. By Theorem E and Corollary 32 Question 1 has two parts. One needs a continuous embedding of the orbit relation into \(E_0\), at least on the closed null set supporting the missing pairs in Proposition 20 or 31, and one has to deal with the fixed points if both (B) and (N) are violated. In Proposition 34 this is done by a change of the group.
 
 For free actions the answer is yes up to sets of measure zero. Elliott and Niu consider free minimal actions of countably infinite amenable groups on compact metrizable spaces with the small boundary property. All free minimal actions on Cantor spaces have this property. By [EN26, Corollary 6.23] there are a minimal homeomorphism of a Cantor space and a Borel bijection that takes orbits onto orbits, between invariant Borel sets that have full measure for all invariant probabilities. Question 1 asks for all points and for a homeomorphism of \(X\) itself.
 
-The Lean proof [Sol26] does not answer Question 1 for solvable groups. It shows that the orbit relation is hyperfinite. By Theorem E one homeomorphism with the same orbits requires a continuous embedding into \(E_0\).
+RayjunWang's theorem [Wan26] does not answer Question 1. It shows that the orbit relation is hyperfinite. By Theorem E one homeomorphism with the same orbits requires a continuous embedding into \(E_0\).
 
 **Question 2.** Let a countable group \(G\) have a locally finite normal subgroup \(L\) such that \(G/L\) is isomorphic to \(\mathbb Z\). Does every minimal action of \(G\) on a Cantor space have the same orbits as one homeomorphism?
 
@@ -1619,7 +1619,7 @@ A positive answer to Question 1 would imply this, by the converse after Theorem 
 
 **Relation to earlier arguments.** The papers [GL26], [LMW26], [KJ26], [BBW26] and [ET26] are recent preprints. Lemma 2 is a version of lemmas of Glasner and Liu. The conclusion of Lemma 4 is a special case of Elek and Timár's selection theorem. Our finite table argument also applies to clopen sets and uses the same selection as the comparison of labeled copies in the companion paper *Dynamical Comparison in Infinite Dimensions*. The splitting and absorption in Section 6 follow the work of Giordano, Matui, Putnam and Skau and of Matui. The embeddings in Section 8 follow the methods of Kang and Jackson. For locally finite groups whose elements have clopen sets of fixed points Theorem D is due to Krieger and to Giordano, Putnam and Skau. Searches of the literature and of formal proof collections up to 29 December 2026 concerned the main questions of Section 1. We do not claim priority.
 
-**The question of Weiss in Lean.** The two Lean proofs cited after Theorem H are in the public export of Prove2Me. We read their statements and all definitions that the statements use. Hyperfinite means there that the orbit relation is an increasing union of Borel equivalence relations with finite classes, at every pair of points and without a measure. The files contain no `sorry` and no added axiom. We did not compile them. A third proof concerns metabelian groups and was accepted on 11 December 2026 [Met26]. A copy adapted to a newer version of Lean was compiled and replayed for this project. Nothing in this paper depends on these proofs.
+**The question of Weiss in Lean.** The general theorem [Wan26] is in a public repository. We compiled its files with Lean 4.37.1. For this version ten of them needed changes, none in a statement. The kernel accepted the theorem with the three standard axioms of Lean. The proofs [Sol26] and [Hir26] of special cases are in the public export of Prove2Me. We read their statements and all definitions that the statements use. Hyperfinite means in all three that the orbit relation is an increasing union of Borel equivalence relations with finite classes, at every pair of points and without a measure. The two files in the export contain no `sorry` and no added axiom. We did not compile them. Another proof concerns metabelian groups and was accepted on 11 December 2026 [Met26]. A copy adapted to a newer version of Lean was compiled and replayed for this project. Nothing in this paper depends on these proofs.
 
 **Checks.** The program `check_actions.py` tests finite instances of the reserve, the germ systems, the ordered subgroup products, the splitting labels, the sweep and the changes in class averages. It also tests the column construction, finite priority choices, finite normal subgroups, bit changes, the two boundary strips for the lamplighter group and the repeated coordinates of Section 10. The output distinguishes earlier finite examples from tests of the constructions used here. Such tests do not establish continuity, convergence, category or measure assertions.
 
@@ -1670,5 +1670,7 @@ A positive answer to Question 1 would imply this, by the converse after Theorem 
 **[Rør04]** Mikael Rørdam, [*The stable and the real rank of \(\mathcal Z\)-absorbing C\*-algebras*](https://doi.org/10.1142/S0129167X04002661), International Journal of Mathematics **15** (2004), no. 10, 1065-1084.
 
 **[Sol26]** Prove2Me, [*Hyperfiniteness of Borel actions of countable solvable groups*](https://prove2.me/theorems/14c52aea-c2bb-556c-b99e-fb92eb18b961), [Lean proof](https://prove2.me/submissions/04bc3957-98d6-476d-9afc-be9f4037141d) accepted on 14 December 2026, namespace `SolvableHyperfinite`, [file in the public export](https://github.com/prove2me/formalpedia/blob/919d330fa98a790175cff0dde487f3b2602b875f/envs/0df444a/Solutions/hex_14/hex_c5/Sol_SolvableHyperfinite_solvableOrbit_hyperfinite.lean).
+
+**[Wan26]** RayjunWang, [*The Weiss problem in Lean*](https://github.com/RayjunWang/weiss-problem/tree/783879fd5200cac5414be1d744ae9bbae8bfe975), Lean proof with an explanation (2026), theorem `Weiss.weiss`, [statement on Prove2Me](https://prove2.me/theorems/068ede02-a03f-5539-af26-e7e141904a1f).
 
 **[Wei84]** Benjamin Weiss, [*Measurable dynamics*](https://doi.org/10.1090/conm/026/737417), in: Conference in modern analysis and probability, Contemporary Mathematics **26**, American Mathematical Society, 1984, 395-421.

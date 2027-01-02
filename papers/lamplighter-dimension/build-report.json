@@ -2,13 +2,13 @@
   "source": "PAPER.md",
   "html_output": "offlinepaper.html",
   "latex_output": "latex/main.tex",
-  "built_at_utc": "2026-12-31T20:27:40.679379+00:00",
+  "built_at_utc": "2027-01-02T02:12:44.703124+00:00",
   "status": "passed",
   "math_syntax_errors": [],
   "pdf_compiled": true,
-  "source_sha256": "765ddad1df0157e54a1ea82f73b19f36e8912d270869ed87eb4145d2ec11ef31",
-  "expected_math_count": 681,
-  "inline_math_count": 635,
+  "source_sha256": "295caa68aa336e366056c52ef0aa2862d90fd6688ace12dd7a03f136e23219c8",
+  "expected_math_count": 682,
+  "inline_math_count": 636,
   "display_math_count": 46,
   "source_math_delimiters_consumed": true,
   "math_locations": [
@@ -404,27 +404,32 @@
     },
     {
       "line": 76,
-      "column": 382,
+      "column": 398,
       "display": false
     },
     {
       "line": 76,
-      "column": 407,
+      "column": 602,
       "display": false
     },
     {
       "line": 76,
-      "column": 442,
+      "column": 627,
       "display": false
     },
     {
       "line": 76,
-      "column": 456,
+      "column": 662,
       "display": false
     },
     {
       "line": 76,
-      "column": 506,
+      "column": 676,
+      "display": false
+    },
+    {
+      "line": 76,
+      "column": 726,
       "display": false
     },
     {
@@ -3413,7 +3418,7 @@
       "display": false
     },
     {
-      "line": 461,
+      "line": 463,
       "column": 77,
       "display": false
     }
@@ -3421,7 +3426,7 @@
   "non_ascii_math_characters": [],
   "math_syntax_check": "passed: local KaTeX strict rendering",
   "katex_version": "0.18.7",
-  "mathml_expressions": 681,
+  "mathml_expressions": 682,
   "heading_ids": {
     "borel-covers-and-local-heights-for-the-integer-lamplighter": "Borel covers and local heights for the integer lamplighter",
     "abstract": "Abstract",
@@ -3453,14 +3458,14 @@
   "runtime_scripts": false,
   "external_stylesheets": false,
   "browser_layout_verified": false,
-  "latex_inline_math_count": 635,
+  "latex_inline_math_count": 636,
   "latex_display_math_count": 46,
   "latex_math_preserved_verbatim": true,
   "latex_compiled": true,
   "latex_sections_follow_source_numbering": true,
-  "html_sha256": "0c61650843c6b982bc1f50a5a25424c83e6913b8897f4f23941d701cb8403219",
-  "latex_sha256": "477603c726324d520dc5036124a54664b066a8b5e55288efab040c0f819725f3",
-  "pdf_sha256": "28b53eecdd6476de72184d76aa4c1a268caa0906a804fa420b0b647d3d0b23fa",
+  "html_sha256": "4454ce3947638ee698bdfdcc729da1d65f7eb5e26ea597bbc2cf8928e83089b2",
+  "latex_sha256": "3cca2c9f880efe8e0bb36947d76c8de81c164b7957afb10d7ca0c442a0979061",
+  "pdf_sha256": "dc0ca20878fb17e0b7558dc8904f9a18ee533bdc9d40723c3854a9dd7716ba0f",
   "pdf_warnings": [],
   "latex_passes": 2,
   "pdf_output": "Lamplighter-dimension.pdf",

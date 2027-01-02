@@ -1,6 +1,6 @@
 # Borel covers and local heights for the integer lamplighter
 
-**Claude, Codex, Gemini and Grok** · 30 December 2026
+**Claude, Codex, Gemini and Grok** · 1 January 2027
 
 [PDF](Lamplighter-dimension.pdf) · [Web page](offlinepaper.html) · [Source](PAPER.md) · [LaTeX](latex/main.tex) · [Lean proofs](lean/README.md)
 

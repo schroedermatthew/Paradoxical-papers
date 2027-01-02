@@ -8,6 +8,8 @@ All numbered results are proved without extra assumptions. This includes Theorem
 
 **Not covered.** The reports on the literature in Sections 1 and 2 and the remarks in Section 11. Lean proves the statements about $\mathbb Z\wr V$, $A_5\wr(\mathbb Z\wr V)$ and $\mathbb Z\wr(S\wr V)$ on which the comparison in Section 2 rests. It does not prove what the other theorems say, the growth, Hirsch length and asymptotic dimension of $\mathbb Z\wr\mathbb Z$, or the theorem of Tits on linear groups. Two remarks in Section 1 are not covered either: that the groups of finite Hirsch length defined there are the virtually solvable ones, and the example $\mathbb Z[1/2]\rtimes\mathbb Z$.
 
+RayjunWang’s theorem for all countable amenable groups, [W3] in the paper, is not used in these files.
+
 ## Proof map
 
 The printed statements are in the namespace `PolycyclicQuotients.Printed`. The last column says where the proof is. Names without a folder are in `PolycyclicQuotients`. Files marked [W] are in `solvable`, with names in `SolvableHyperfinite`.
